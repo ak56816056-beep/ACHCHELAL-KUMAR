@@ -581,4 +581,52 @@ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('o
   <span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span>
 </a>
 
+
+<style id="pull-to-refresh-style">
+html{overscroll-behavior-y:contain}
+#janaralPullRefresh{position:fixed;top:0;left:50%;z-index:100000;transform:translate(-50%,-120%);display:flex;align-items:center;gap:9px;padding:10px 17px;border-radius:0 0 18px 18px;background:#123b50;color:#fff;border:1px solid #286b68;border-top:0;box-shadow:0 5px 18px #0004;font:600 13px Arial,sans-serif;transition:transform .16s ease;pointer-events:none;white-space:nowrap}
+#janaralPullRefresh.visible{transform:translate(-50%,0)}
+#janaralPullRefresh .ptr-icon{font-size:18px;display:inline-block;transition:transform .16s ease}
+#janaralPullRefresh.ready .ptr-icon{transform:rotate(180deg)}
+#janaralPullRefresh.loading .ptr-icon{animation:ptr-spin .8s linear infinite}
+@keyframes ptr-spin{to{transform:rotate(360deg)}}
+</style>
+<div id="janaralPullRefresh" role="status" aria-live="polite"><span class="ptr-icon">↓</span><span id="janaralPullRefreshText">Refresh ke liye neeche kheenchein</span></div>
+<script id="janaral-pull-to-refresh">
+(()=>{
+ const indicator=document.getElementById('janaralPullRefresh');
+ const label=document.getElementById('janaralPullRefreshText');
+ if(!indicator||!label||!('ontouchstart' in window))return;
+ let startY=0, distance=0, tracking=false, refreshing=false;
+ const threshold=82, maxPull=125;
+ const atTop=()=>Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0)<=2;
+ document.addEventListener('touchstart',e=>{
+   if(refreshing||e.touches.length!==1||!atTop())return;
+   startY=e.touches[0].clientY;distance=0;tracking=startY<100;
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+   if(!tracking||refreshing||e.touches.length!==1)return;
+   const delta=e.touches[0].clientY-startY;
+   if(delta<=0){distance=0;indicator.classList.remove('visible','ready');return;}
+   if(!atTop()){tracking=false;return;}
+   distance=Math.min(maxPull,delta*.55);
+   indicator.style.transform=`translate(-50%,${Math.max(-120,-120+distance)}%)`;
+   indicator.classList.add('visible');
+   const ready=delta>=threshold;
+   indicator.classList.toggle('ready',ready);
+   label.textContent=ready?'Chhod dein — Refresh hoga':'Refresh ke liye neeche kheenchein';
+ },{passive:true});
+ document.addEventListener('touchend',()=>{
+   if(!tracking)return;tracking=false;
+   if(distance>=threshold*.55&&!refreshing){
+     refreshing=true;indicator.classList.add('visible','loading');indicator.classList.remove('ready');
+     indicator.style.transform='translate(-50%,0)';label.textContent='Refreshing...';
+     window.location.reload();
+   }else{indicator.classList.remove('visible','ready');indicator.style.transform='';}
+   distance=0;
+ },{passive:true});
+ document.addEventListener('touchcancel',()=>{tracking=false;distance=0;indicator.classList.remove('visible','ready');indicator.style.transform='';},{passive:true});
+})();
+</script>
+
 </body></html>
