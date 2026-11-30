@@ -644,9 +644,6 @@ $('cancelEdit').onclick=resetForm;['filterMarket','filterSetup','fromDate','toDa
 ['rulesFromDate','rulesToDate','rulesCategoryFilter'].forEach(id=>$(id)?.addEventListener('change',renderRulesDashboard));
 $('exportBtn').onclick=()=>{if(!window.XLSX){alert('Excel library load nahi hui. Internet on karke refresh karein.');return}const list=filtered();if(!list.length){alert('Download ke liye trade nahi hai.');return}const rows=list.map(t=>({'Date':t.trade_date,'DAY':dayName(t),'Market':market(t),'Index/Asset':asset(t),'Trade Side / Option':t.trade_type,'Setup':t.setup,'Entry Time':t.entry_time,'Exit Time':t.exit_time,'Entry Price':t.entry_price,'Exit Price':t.exit_price,'Quantity':t.quantity,'Gross P&L':pnl(t),'Profit':t.profit??Math.max(pnl(t),0),'Loss':t.loss??Math.max(-pnl(t),0),'Result':t.result,'MARKET-OP':t.market_op}));const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Trading Journal');XLSX.writeFile(wb,'THE_JANARAL_TRADE.xlsx')};
 
-.upi-copy-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0}
-.upi-copy-row p{margin:0!important;overflow-wrap:anywhere}
-.upi-copy-btn{width:auto!important;min-height:38px!important;padding:8px 16px!important;white-space:nowrap}
 const ADMIN_EMAIL='ak56816056@gmail.com',PAYMENT_UPI_ID='achchelal.kumar79@kotak';
 const SUBSCRIPTION_PLANS={monthly:{name:'Monthly',amount:199,days:30},quarterly:{name:'Quarterly',amount:597,days:90},yearly:{name:'Yearly',amount:2388,days:365}};
 let selectedPaymentPlan=null,isSiteAdmin=false,subscriptionActive=false;
@@ -717,6 +714,11 @@ html{overscroll-behavior-y:contain}
 #janaralPullRefresh.ready .ptr-icon{transform:rotate(180deg)}
 #janaralPullRefresh.loading .ptr-icon{animation:ptr-spin .8s linear infinite}
 @keyframes ptr-spin{to{transform:rotate(360deg)}}
+
+/* UPI copy button layout */
+.upi-copy-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.upi-copy-row p{margin:0!important;overflow-wrap:anywhere}
+.upi-copy-btn{width:auto!important;min-height:38px!important;padding:8px 16px!important;white-space:nowrap}
 </style>
 <div id="janaralPullRefresh" role="status" aria-live="polite"><span class="ptr-icon">↓</span><span id="janaralPullRefreshText">Refresh ke liye neeche kheenchein</span></div>
 <script id="janaral-pull-to-refresh">
