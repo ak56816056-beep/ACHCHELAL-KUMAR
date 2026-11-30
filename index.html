@@ -265,6 +265,20 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 #page-reports>h2{font-size:clamp(22px,3vw,30px)}
 @media(max-width:520px){.page>h2,.page>.topline>h2,.page>.topline>div>h2,#formTitle{padding:10px 12px;font-size:21px}.rule-date-item summary{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style id="subscription-gate-layout">
+/* After login, unpaid/expired accounts see only the subscription page. */
+#app.subscription-only .nav{display:none!important}
+#app.subscription-only .app-content{width:100%;min-width:0}
+#page-subscription{max-width:100%;}
+#page-subscription .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+#page-subscription .panel{min-width:0}
+#paymentQr{max-width:100%;overflow:hidden}
+#paymentQr img,#paymentQr canvas{max-width:100%;height:auto!important}
+#paymentSubmitForm button{width:100%;min-height:46px}
+@media(max-width:600px){#page-subscription{padding:4px 0 22px}#page-subscription .cards{grid-template-columns:1fr!important}#page-subscription .panel{padding:15px}#page-subscription h2{font-size:24px}}
+</style>
+
 </head>
 <body>
 <header><div><h1>THE JANARAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span></div><button id="logout" class="secondary">Logout</button></div></header>
@@ -355,7 +369,7 @@ const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateM
 const ms=['INDIAN','BITCOIN','GOLD'],mv=ms.map(m=>a.filter(t=>market(t)===m).reduce((s,t)=>s+pnl(t),0));chart('marketChart','bar',['Indian Market','Bitcoin','Gold'],mv);
 const monthly={};a.forEach(t=>{const k=String(t.trade_date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(k))monthly[k]=(monthly[k]||0)+pnl(t)});const mkeys=Object.keys(monthly).sort();chart('monthlyPnlChart','bar',mkeys.map(k=>new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})),mkeys.map(k=>monthly[k]),'Monthly Net P&L');const selected=$('dashMonth').value,selectedTrades=a,selectedNet=selectedTrades.reduce((sum,t)=>sum+pnl(t),0),monthLabel=selected==='ALL'?'All available data':`Last ${selected} month${selected==='1'?'':'s'}`;$('selectedMonthSummary').innerHTML=`<div><strong>${esc(monthLabel)}</strong> · ${selectedTrades.length} trades · <b class=\"${selectedNet>=0?'green':'red'}\">${money(selectedNet)}</b></div><div style=\"margin-top:4px\">Winning: ${selectedTrades.filter(t=>pnl(t)>0).length} · Losing: ${selectedTrades.filter(t=>pnl(t)<0).length}</div>`;
 $('marketSummary').innerHTML=ms.map(m=>{const list=a.filter(t=>market(t)===m),v=list.reduce((s,t)=>s+pnl(t),0);return `<div class="statline"><span>${marketBadge({market_category:m})}</span><b class="${v>=0?'green':'red'}">${money(v)} · ${list.length} trades</b></div>`}).join('');const recent=[...a].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||'')).slice(0,5);$('recentSummary').innerHTML=recent.length?recent.map(t=>`<div class="statline"><span>${esc(t.trade_date)} · ${setupBadge(t.setup)}</span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`).join(''):'<p class="muted">No trades yet.</p>'}
-function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&!['subscription'].includes(name)){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin')loadAdminPayments();if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
+function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin')loadAdminPayments();if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('dashMarket').addEventListener('change',renderDashboard);$('dashMonth').addEventListener('change',renderDashboard);
 function filtered(){const m=$('filterMarket').value,setup=$('filterSetup')?.value||'ALL',from=$('fromDate').value,to=$('toDate').value,q=$('searchText').value.trim().toLowerCase(),d=$('filterDay')?.value||'ALL';return trades.filter(t=>matchesMarketFilter(t,m)&&(setup==='ALL'||String(t.setup||'')===setup)&&(!from||t.trade_date>=from)&&(!to||t.trade_date<=to)&&(d==='ALL'||dayName(t)===d)&&(!q||`${t.setup||''} ${asset(t)} ${market(t)}`.toLowerCase().includes(q)))}
@@ -515,17 +529,21 @@ let appLoadUserId=null;
 async function showApp(user){
  if(!user?.id)return;
  currentUser=user;const uid=user.id;hide('authBox');show('app');show('userBar');
- await loadSubscriptionStatus();await loadMyPayments();if(isAdminUser())await loadAdminPayments();
  const email=user.email||'User';$('userEmail').textContent=email;$('profileName').textContent=(email.split('@')[0]||'My Profile').replace(/[._-]+/g,' ');$('profileAvatar').textContent=(email[0]||'U').toUpperCase();
- // Load the essential dashboard data immediately; custom rules load in parallel.
+ // Resolve membership before choosing the first page. Never flash the trading dashboard to unpaid users.
+ await loadSubscriptionStatus();
+ if(isAdminUser()||subscriptionActive){page('dashboard');}
+ else{page('subscription');}
+ await loadMyPayments();if(isAdminUser())await loadAdminPayments();
+ // Load private trading records only after membership is active (admin is always active).
+ if(!isAdminUser()&&!subscriptionActive){return;}
  if(appLoadUserId===uid)return;appLoadUserId=uid;
  renderCustomRules();renderEntryRules();
  const coreLoad=Promise.allSettled([loadMySetups(),loadTrades()]);
  const rulesLoad=syncCustomRules().then(()=>{if(currentUser?.id!==uid)return;renderCustomRules();renderEntryRules();renderRulesDashboard();});
  await coreLoad;
- // Do not block the first dashboard render on custom-rule queries.
  rulesLoad.catch(err=>console.warn('Background rules refresh:',err));
- if(currentUser?.id===uid){renderDashboard();renderJournal();}
+ if(currentUser?.id===uid&&subscriptionActive){renderDashboard();renderJournal();page('dashboard');}
 }
 function initDateParts(){const d=$('tradeDay'),m=$('tradeMonth'),y=$('tradeYear');if(!d||d.options.length>1)return;for(let i=1;i<=31;i++)d.add(new Option(String(i).padStart(2,'0'),String(i).padStart(2,'0')));const months=['January','February','March','April','May','June','July','August','September','October','November','December'];months.forEach((name,i)=>m.add(new Option(name,String(i+1).padStart(2,'0'))));const current=new Date().getFullYear();for(let yr=current+1;yr>=current-10;yr--)y.add(new Option(String(yr),String(yr)));[d,m,y].forEach(el=>el.addEventListener('change',syncDateParts));}function syncDateParts(){const day=$('tradeDay').value,month=$('tradeMonth').value,year=$('tradeYear').value;if(day&&month&&year){const max=new Date(Number(year),Number(month),0).getDate();if(Number(day)>max){$('tradeDay').value='';$('tradeDate').value='';return}$('tradeDate').value=`${year}-${month}-${day}`}else $('tradeDate').value='';}function setDateParts(iso){initDateParts();const [year,month,day]=(iso||'').split('-');$('tradeDay').value=day||'';$('tradeMonth').value=month||'';$('tradeYear').value=year||'';syncDateParts();}
 function resetForm(){$('tradeForm').reset();$('tradeScreenshotPreview').textContent='';$('editId').value='';$('formTitle').textContent='Add New Trade';$('saveButton').textContent='Save Trade';hide('cancelEdit');$('marketType').value='INDIAN';$('instrument').value='SENSEX';configureTradeType('INDIAN');renderEntryRules();setDateParts(localISODate());updateEntryRiskReward();hide('tradeMessage')}
@@ -584,7 +602,7 @@ $('switchAuth').onclick=()=>setAuthFlow(authFlow==='signup'?'login':'signup');
 $('forgotPassword').onclick=async()=>{try{hide('authMessage');if(!client)throw new Error('Login service load nahi hua. Page refresh karein.');await startForgot()}catch(e){message('authMessage',e.message||'OTP nahi bheja ja saka.','error')}};
 $('resendOtp').onclick=async()=>{try{if(authFlow==='signup_otp'){const r=await client.auth.resend({type:'signup',email:pendingIdentifier});if(r.error)throw r.error;}else if(authFlow==='forgot_otp'){const r=await client.auth.resetPasswordForEmail(pendingIdentifier);if(r.error)throw r.error;}message('authMessage','Email par naya OTP/reset email bhej diya gaya.','good')}catch(e){message('authMessage',e.message||'Email resend nahi hua.','error')}};
 $('authButton').onclick=async()=>{hide('authMessage');if(!client){message('authMessage','Supabase connection is not ready. Refresh the page and try again.','error');return}authBusy(true,'Please wait...');try{if(authFlow==='signup'){await sendSignupOtp()}else if(authFlow==='signup_otp'){await verifySignupOtp()}else if(authFlow==='forgot_otp'){await verifyForgotOtp()}else if(authFlow==='reset_password'){const p=$('newPassword').value;if(p.length<6)throw new Error('Naya password kam se kam 6 characters ka rakhein.');const {error}=await client.auth.updateUser({password:p});if(error)throw error;await client.auth.signOut();setAuthFlow('login');message('authMessage','Password successfully change ho gaya. Ab naye password se Login karein.','good')}else{const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');const {data,error}=await client.auth.signInWithPassword({email:id.value,password});if(error)throw error;if(data.user)await showApp(data.user)}}catch(e){message('authMessage',e.message||'Authentication nahi ho paya.','error')}finally{authBusy(false)}};
-$('logout').onclick=async()=>{await client.auth.signOut();currentUser=null;appLoadUserId=null;trades=[];mySetups=[];hide('app');hide('userBar');show('authBox')};
+$('logout').onclick=async()=>{await client.auth.signOut();currentUser=null;appLoadUserId=null;trades=[];mySetups=[];subscriptionActive=false;$('app').classList.remove('subscription-only');hide('app');hide('userBar');show('authBox')};
 (async()=>{if(!window.supabase){message('setupNotice','Login service load nahi hua. Internet check karke page refresh karein.','error');show('setupNotice');return}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);initDateParts();setDateParts(localISODate());try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session)showApp(data.session.user);client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||!session){hide('app');hide('userBar');show('authBox')}})}catch(err){message('setupNotice','App start nahi ho paya: '+(err.message||err), 'error');show('setupNotice')}})().catch(err=>{const n=document.getElementById('setupNotice');if(n){n.textContent='App mein error aaya: '+(err.message||err);n.classList.remove('hidden');n.classList.add('error')}});
 </script>
 
