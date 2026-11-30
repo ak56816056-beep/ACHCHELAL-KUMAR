@@ -270,15 +270,37 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 /* After login, unpaid/expired accounts see only the subscription page. */
 #app.subscription-only .nav{display:none!important}
 #app.subscription-only .app-content{width:100%;min-width:0}
-#page-subscription{max-width:100%;}
-#page-subscription .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
-#page-subscription .panel{min-width:0}
-#paymentQr{max-width:100%;overflow:hidden}
+#page-subscription{width:min(100%,1120px);max-width:1120px;margin:0 auto;padding:24px 22px 42px;text-align:center;}
+#page-subscription>.kicker{display:inline-flex;margin:0 auto 10px;padding:7px 15px;border:1px solid #2dd4bf66;border-radius:999px;background:linear-gradient(90deg,#0d9488,#2563eb);color:#fff;letter-spacing:1.5px;font-weight:800}
+#page-subscription>h2{display:block;width:max-content;max-width:100%;margin:0 auto 12px;padding:15px 25px;border:1px solid #60a5fa66;border-radius:18px;background:linear-gradient(115deg,#0f766e,#2563eb 55%,#7c3aed);color:#fff;font-size:clamp(25px,3vw,36px);box-shadow:0 12px 32px #02061766}
+#page-subscription>p{max-width:650px;margin:0 auto 26px;font-size:15px;line-height:1.7}
+#page-subscription .cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px;width:100%;margin:0 auto 24px}
+#page-subscription .cards>.panel{display:flex;min-width:0;min-height:245px;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;border:1px solid #60a5fa55;border-radius:22px;background:linear-gradient(145deg,#172554,#123b55 55%,#164e63);box-shadow:0 14px 32px #02061766;transition:transform .2s ease,border-color .2s ease}
+#page-subscription .cards>.panel:nth-child(2){background:linear-gradient(145deg,#312e81,#1d4ed8 55%,#0e7490)}
+#page-subscription .cards>.panel:nth-child(3){background:linear-gradient(145deg,#581c87,#6d28d9 55%,#1d4ed8)}
+#page-subscription .cards>.panel:hover{transform:translateY(-5px);border-color:#5eead4}
+#page-subscription .cards>.panel h3{display:inline-flex;margin:0 0 16px;padding:8px 15px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff18;color:#fff}
+#page-subscription .cards>.panel h2{margin:0 0 8px;padding:0;border:0;background:none;box-shadow:none;color:#fff;font-size:34px}
+#page-subscription .cards>.panel p{margin:0 0 18px;color:#dbeafe}
+#page-subscription .cards>.panel button{min-height:46px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(90deg,#14b8a6,#0d9488);color:#fff;font-weight:800;box-shadow:0 6px 18px #02061755}
+#page-subscription>.panel{width:min(100%,760px);margin:22px auto 0!important;padding:25px;text-align:left;border:1px solid #60a5fa55;border-radius:20px;background:linear-gradient(145deg,#142b45,#172554);box-shadow:0 14px 32px #02061766}
+#page-subscription>.panel h3{color:#e0f2fe}
+#page-subscription>#paymentSubmitForm,#page-subscription .panel form{width:100%;max-width:540px;margin:16px auto 0}
+#paymentQr{max-width:100%;overflow:hidden;margin:8px auto 14px}
 #paymentQr img,#paymentQr canvas{max-width:100%;height:auto!important}
-#paymentSubmitForm button{width:100%;min-height:46px}
-@media(max-width:600px){#page-subscription{padding:4px 0 22px}#page-subscription .cards{grid-template-columns:1fr!important}#page-subscription .panel{padding:15px}#page-subscription h2{font-size:24px}}
+#paymentSubmitForm button{width:100%;min-height:48px;border-radius:12px}
+@media(max-width:760px){#page-subscription{padding:18px 12px 30px}#page-subscription .cards{grid-template-columns:1fr!important;max-width:440px}#page-subscription .cards>.panel{min-height:215px;padding:22px 16px}#page-subscription>.panel{padding:18px}}
+@media(min-width:761px) and (max-width:1000px){#page-subscription .cards{gap:14px}#page-subscription .cards>.panel{padding:20px 12px}}
 </style>
 
+
+<style id="subscription-discount-style">
+#page-subscription .offer-price{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:9px;margin:4px 0 10px}
+#page-subscription .current-price{color:#fff;font-size:clamp(27px,3vw,34px);font-weight:900;letter-spacing:-.7px}
+#page-subscription .old-price{color:#aebdce;font-size:17px;font-weight:700;text-decoration:line-through;text-decoration-color:#ff7185;text-decoration-thickness:2px}
+#page-subscription .discount-tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:5px;background:#16a34a;color:#fff;font-size:12px;font-weight:900;letter-spacing:.2px;box-shadow:none}
+#page-subscription .cards>.panel h2{margin-top:2px}
+</style>
 </head>
 <body>
 <header><div><h1>THE JANARAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span></div><button id="logout" class="secondary">Logout</button></div></header>
@@ -328,9 +350,9 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 <section id="page-subscription" class="page">
  <div class="kicker">MEMBERSHIP</div><h2>Choose Your Subscription</h2><p class="muted">UPI se payment karein. UTR submit karne ke baad admin verify karega.</p>
  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
- <div class="panel"><h3>Monthly</h3><h2>₹199</h2><p class="muted">30 days</p><button type="button" data-plan="monthly">Choose Monthly</button></div>
- <div class="panel"><h3>Quarterly</h3><h2>₹597</h2><p class="muted">90 days</p><button type="button" data-plan="quarterly">Choose Quarterly</button></div>
- <div class="panel"><h3>Yearly</h3><h2>₹2,388</h2><p class="muted">365 days</p><button type="button" data-plan="yearly">Choose Yearly</button></div></div>
+ <div class="panel"><h3>1 Month</h3><div class="offer-price"><span class="current-price">₹199</span><span class="old-price">₹504</span><span class="discount-tag">₹305 off</span></div><p class="muted">30 days</p><button type="button" data-plan="monthly">Choose 1 Month</button></div>
+ <div class="panel"><h3>3 Months</h3><div class="offer-price"><span class="current-price">₹597</span><span class="old-price">₹1,194</span><span class="discount-tag">50% off</span></div><p class="muted">90 days</p><button type="button" data-plan="quarterly">Choose 3 Months</button></div>
+ <div class="panel"><h3>12 Months</h3><div class="offer-price"><span class="current-price">₹2,388</span><span class="old-price">₹7,960</span><span class="discount-tag">70% off</span></div><p class="muted">365 days</p><button type="button" data-plan="yearly">Choose 12 Months</button></div></div>
  <div class="panel" style="max-width:760px;margin-top:16px"><h3 id="payPlanTitle">UPI Payment</h3><p id="payPlanInfo" class="muted">Pehle plan select karein.</p><div id="paymentQr" style="background:#fff;padding:14px;display:inline-block;border-radius:12px"></div>
  <p><b>UPI ID:</b> <span>achchelal.kumar79@kotak</span></p><p class="muted">QR scan karke selected amount pay karein. Phir UTR number bharein.</p>
  <form id="paymentSubmitForm"><div class="field"><label>UTR / UPI Transaction ID</label><input id="paymentUtr" required minlength="6" maxlength="40" placeholder="Enter transaction ID"></div><div class="field"><label>Payment Screenshot (optional)</label><input id="paymentProof" type="file" accept="image/png,image/jpeg,image/webp"><small class="muted">JPG / PNG / WEBP · Max 5 MB</small></div><button type="submit" id="paymentSubmitBtn">Submit for Verification</button></form><div id="paymentMessage" class="notice hidden"></div></div>
