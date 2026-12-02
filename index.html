@@ -367,6 +367,172 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 }
 </style>
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style id="reference-design-headings-and-dashboard">
+/* Reference look: Poppins ExtraBold headings in blue-purple gradient boxes. */
+#app .page { color: #17233a; }
+#app .app-content { background: #f3f6ff; }
+
+#app .page > h2,
+#app .page > .topline h2,
+#app .page > .mistake-dashboard-heading h2,
+#app .page > .kicker + h2,
+#app .page > .topline > div > h2,
+#app .page > .topline > div > div + h2,
+#app .page .panel > h3,
+#app .page .chart-panel > h3,
+#app .page .mistake-dashboard-heading h2,
+#app .page .topline h3 {
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  background: linear-gradient(105deg, #087cf0 0%, #4935e8 55%, #a21bea 100%);
+  border: 1px solid rgba(132,165,255,.65);
+  border-radius: 11px;
+  padding: 10px 15px;
+  line-height: 1.3;
+  letter-spacing: .1px;
+  text-shadow: 0 2px 7px rgba(0,0,0,.2);
+  box-shadow: 0 6px 16px rgba(64,75,190,.18);
+}
+#app .page > h2,
+#app .page > .topline h2,
+#app .page > .kicker + h2,
+#app .page > .topline > div > h2,
+#app .page > .topline > div > div + h2 {
+  display: inline-block;
+  font-size: clamp(19px, 2.1vw, 26px);
+  margin: 4px 0 14px;
+}
+#app .page .panel > h3,
+#app .page .chart-panel > h3,
+#app .page .topline h3 {
+  display: block;
+  font-size: clamp(15px, 1.6vw, 19px);
+  margin: -19px -21px 15px;
+  border-radius: 14px 14px 0 0;
+  padding: 12px 17px;
+}
+#app .page .mistake-dashboard-heading {
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(105deg,#087cf0 0%,#4935e8 55%,#a21bea 100%) !important;
+  border: 1px solid #9bb3ff !important;
+  box-shadow: 0 10px 26px rgba(55,75,190,.22) !important;
+}
+#app .page .mistake-dashboard-heading h2 {
+  display: inline-block;
+  margin: 8px 0;
+  font-size: clamp(25px,3vw,38px);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+#app .page .mistake-dashboard-heading .kicker,
+#app .page .mistake-dashboard-heading p { color: #fff !important; }
+
+/* KPI values remain plain numbers; they are not heading banners. */
+#app .page .metric h2,
+#app .page .panel .cards h2,
+#app .page .cards .panel h2 {
+  display: block;
+  color: inherit !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  padding: 0 !important;
+  margin: 9px 0 0 !important;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 800 !important;
+}
+#app .page .metric h2 { font-size: clamp(22px,2.2vw,29px); }
+#app .page .cards .panel h2 { font-size: 25px; }
+
+/* Bright dashboard KPI cards, matching the supplied reference palette. */
+#page-dashboard .metric,
+#page-mistakes .metric,
+#page-rules .metric {
+  color: #17233a !important;
+  border: 1px solid rgba(120,145,190,.22) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 7px 18px rgba(34,54,100,.10) !important;
+}
+#page-dashboard .metric:nth-child(1),
+#page-mistakes .metric:nth-child(1),
+#page-rules .metric:nth-child(1) { background: linear-gradient(135deg,#ffe1e5,#ffcbd2) !important; }
+#page-dashboard .metric:nth-child(2),
+#page-mistakes .metric:nth-child(2),
+#page-rules .metric:nth-child(2) { background: linear-gradient(135deg,#d9fff2,#c4f5e5) !important; }
+#page-dashboard .metric:nth-child(3),
+#page-mistakes .metric:nth-child(3),
+#page-rules .metric:nth-child(3) { background: linear-gradient(135deg,#fff0d3,#ffe1ad) !important; }
+#page-dashboard .metric:nth-child(4),
+#page-mistakes .metric:nth-child(4),
+#page-rules .metric:nth-child(4) { background: linear-gradient(135deg,#eee4ff,#ddd0ff) !important; }
+#page-dashboard .metric:nth-child(5),
+#page-mistakes .metric:nth-child(5),
+#page-rules .metric:nth-child(5) { background: linear-gradient(135deg,#dcecff,#c9e2ff) !important; }
+#page-dashboard .metric p,
+#page-mistakes .metric p,
+#page-rules .metric p { color: #25334d !important; font-weight: 700; }
+
+/* White chart and content panels with vivid blue/purple chart headers. */
+#page-dashboard .chart-panel,
+#page-mistakes .chart-panel,
+#page-rules .chart-panel,
+#page-dashboard .summary-grid > .panel,
+#page-mistakes .panel,
+#page-rules .panel,
+#page-reports .panel,
+#page-setups .panel,
+#page-subscription .panel,
+#page-admin .panel {
+  color: #17233a !important;
+  background: #fff !important;
+  border: 1px solid #dce5f5 !important;
+  border-radius: 15px !important;
+  box-shadow: 0 7px 20px rgba(35,55,100,.08) !important;
+}
+#page-dashboard .chart-panel p,
+#page-mistakes .chart-panel p,
+#page-mistakes .panel p,
+#page-rules .panel p,
+#page-reports .panel p,
+#page-setups .panel p,
+#page-subscription .panel p,
+#page-admin .panel p { color: #65738d; }
+#page-dashboard .chart-panel:before,
+#page-mistakes .chart-panel:before,
+#page-rules .chart-panel:before {
+  height: 4px;
+  background: linear-gradient(90deg,#087cf0,#4935e8,#a21bea) !important;
+}
+
+/* Keep form fields and data tables readable on the brighter dashboard surfaces. */
+#app .page input,
+#app .page select,
+#app .page textarea {
+  background: #fff;
+  color: #17233a;
+  border-color: #cbd7eb;
+}
+#app .page table { color: #17233a; }
+#app .page th { background: #eaf0ff; color: #243657; }
+#app .page td { border-color: #e3eaf5; }
+#app .page .muted { color: #65738d; }
+
+@media(max-width:600px) {
+  #app .page > h2,
+  #app .page > .topline h2,
+  #app .page .panel > h3,
+  #app .page .chart-panel > h3 { padding: 9px 11px; }
+}
+</style>
+
 </head>
 <body>
 <header><div><h1>THE JANARAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span></div><button id="logout" class="secondary">Logout</button></div></header>
