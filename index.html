@@ -369,7 +369,7 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<style id="reference-design-headings-only-original-colors">
+<style id="reference-design-headings-text-width-only">
 /* Reference look: Poppins ExtraBold headings in blue-purple gradient boxes. */
 
 #app .page > h2,
@@ -406,27 +406,34 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 #app .page .panel > h3,
 #app .page .chart-panel > h3,
 #app .page .topline h3 {
-  display: block;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   font-size: clamp(15px, 1.6vw, 19px);
-  margin: -19px -21px 15px;
-  border-radius: 14px 14px 0 0;
-  padding: 12px 17px;
+  margin: 0 0 15px;
+  border-radius: 11px;
+  padding: 10px 15px;
+  vertical-align: top;
 }
 #app .page .mistake-dashboard-heading {
-  padding: 20px;
-  border-radius: 16px;
-  background: linear-gradient(105deg,#087cf0 0%,#4935e8 55%,#a21bea 100%) !important;
-  border: 1px solid #9bb3ff !important;
-  box-shadow: 0 10px 26px rgba(55,75,190,.22) !important;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 #app .page .mistake-dashboard-heading h2 {
   display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 8px 0;
   font-size: clamp(25px,3vw,38px);
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
+  border: 1px solid rgba(132,165,255,.65);
+  border-radius: 11px;
+  background: linear-gradient(105deg,#087cf0 0%,#4935e8 55%,#a21bea 100%);
+  box-shadow: 0 6px 16px rgba(64,75,190,.18);
+  padding: 10px 15px;
 }
 #app .page .mistake-dashboard-heading .kicker,
 #app .page .mistake-dashboard-heading p { color: #fff !important; }
@@ -953,4 +960,18 @@ html{overscroll-behavior-y:contain}
 })();
 </script>
 
+
+<style id="all-page-headings-uppercase">
+/* Keep heading boxes sized to their text and capitalize all app page headings. */
+#app .page > h2,
+#app .page > .topline h2,
+#app .page .panel > h3,
+#app .page .chart-panel > h3,
+#app .page .topline h3,
+#app .page .mistake-dashboard-heading h2 {
+  text-transform: uppercase !important;
+  width: fit-content;
+  max-width: 100%;
+}
+</style>
 </body></html>
