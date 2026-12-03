@@ -1061,4 +1061,21 @@ html{overscroll-behavior-y:contain}
  #app #trainingVideoPanel {max-height:68vh!important;}
 }
 </style>
+
+<script>
+(function(){
+  const selectors = '#app .panel, #app .chart-panel, #app .rule-panel, #app .review-card, #app .payment-request, #app .dashboard-mistake-list, #app .rule-list, #app .rule-date-item, #app .rule-date-trade, #app #adminPaymentsList, #app #trainingVideoPanel';
+  document.addEventListener('wheel', function(e){
+    const card=e.target.closest(selectors);
+    if(!card) return;
+    if(card.scrollHeight<=card.clientHeight+1) return;
+    const canDown=card.scrollTop+card.clientHeight<card.scrollHeight-1;
+    const canUp=card.scrollTop>0;
+    if((e.deltaY>0&&canDown)||(e.deltaY<0&&canUp)){
+      card.scrollTop+=e.deltaY;
+      e.preventDefault();
+    }
+  },{passive:false});
+})();
+</script>
 </body></html>
