@@ -131,6 +131,14 @@ body{background:#0b1726!important}
 .dashboard-mistake-item span{overflow-wrap:anywhere}
 .dashboard-mistake-item button{flex:0 0 auto}
 @media(max-width:520px){.mistake-dashboard-heading{padding:18px 12px}.dashboard-mistake-item{align-items:flex-start}}
+/* Correct/Wrong rule checkbox layout */
+.rule-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rule-check-card{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #35516d;border-radius:11px;background:#142a40;color:#e8f0fa;min-height:58px;cursor:pointer;font-weight:700}
+.rule-check-card.correct{border-left:3px solid #21c58b}.rule-check-card.wrong{border-left:3px solid #ff626d}
+.rule-check-card input{width:21px;height:21px;accent-color:#21c58b;flex:0 0 auto}
+.rule-category-block{margin:12px 0;padding:14px;border:1px solid #304b68;border-radius:13px;background:#102238}
+.rule-category-block h4{margin:0 0 10px}
+@media(max-width:700px){.rule-check-grid{grid-template-columns:1fr}}
 </style>
 <style>
 /* Additive mobile safety: keep every existing section and control intact. */
@@ -535,10 +543,10 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 <section id="page-reports" class="page"><h2>Setup-wise &amp; Day-wise Reports</h2><div class="report-grid"><div class="panel"><h3>Setup-wise P&amp;L</h3><div id="setupReport"></div></div><div class="panel"><h3>Date-wise Trades &amp; P&amp;L</h3><div id="dateReport"></div></div><div class="panel"><h3>Weekday-wise P&amp;L</h3><div id="dayReport"></div></div><div class="panel"><h3>🏆 Weekday-wise Best Setup</h3><p class="muted">Har weekday par sabse zyada trades kis setup mein liye gaye aur total trades mein unka percentage kitna raha.</p><div id="weekdayBestSetupReport"></div></div><div class="panel"><h3>Setup-wise Holding Time</h3><p class="muted">Har setup par total, average, minimum aur maximum holding duration</p><div id="setupHoldingReport"></div></div></div></section>
 <section id="page-rules" class="page">
 <div class="topline"><div><div class="kicker">DISCIPLINE & RULE ANALYTICS</div><h2>Rules Performance</h2><p class="muted">Trade Entry mein save kiye gaye rule percentages ka date-wise analysis.</p></div><button type="button" class="secondary" onclick="renderRulesDashboard()">Refresh</button></div>
-<div class="panel" style="margin:14px 0"><div class="topline"><div><h3>⚙️ My Personal Rules</h3><p class="muted">Wrong = galti ka percentage, Correct = rule follow karne ka percentage.</p></div></div><div class="grid"><div class="field"><label>Rule ka naam</label><input id="customRuleText" placeholder="Jaise: Stop loss follow karna"></div><div class="field"><label>Rule category</label><select id="customRuleType"><option value="mistake">❌ Wrong — Galti</option><option value="good">✅ Correct — Sahi behaviour</option></select></div></div><div class="actions"><button type="button" id="addCustomRule">➕ Add Rule</button><button type="button" class="secondary" id="cancelCustomRule" style="display:none">Cancel Edit</button></div><div id="customRulesList" style="margin-top:12px"></div></div>
-<div class="panel" style="margin:14px 0"><h3>📅 Analysis Filters</h3><div class="grid"><div class="field"><label>From Date</label><input type="date" id="rulesFromDate"></div><div class="field"><label>To Date</label><input type="date" id="rulesToDate"></div><div class="field"><label>Rule Category</label><select id="rulesCategoryFilter"><option value="ALL">All Rules</option><option value="mistake">Wrong — Galti</option><option value="good">Correct — Followed</option></select></div></div></div>
-<div class="cards rules-summary-cards"><div class="metric"><p>⚠️ Sabse Zyada Ki Gayi Galti</p><h2 id="rulesMistakes">—</h2></div><div class="metric"><p>🏆 Sabse Achha Follow Kiya Rule</p><h2 id="rulesBestSetup">—</h2></div></div>
-<div class="chart-grid"><div class="chart-panel"><h3>Rule-wise Percentage</h3><p>Correct rules: followed %. Wrong rules: mistake %.</p><div class="chart-wrap"><canvas id="rulePerformanceChart"></canvas></div></div><div class="chart-panel"><h3>Date-wise Mistakes</h3><p>Selected date range mein galti ka percentage.</p><div class="chart-wrap"><canvas id="ruleMistakeTrendChart"></canvas></div></div></div>
+<div class="panel" style="margin:14px 0"><div class="topline"><div><h3>⚙️ My Personal Rules</h3><p class="muted">Yahan Correct Rules aur Wrong Rules alag add karein. Personal Mistakes Mistake Dashboard mein alag rahengi.</p></div></div><div class="grid"><div class="field"><label>Rule ka naam</label><input id="customRuleText" placeholder="Jaise: Stop loss follow karna"></div><div class="field"><label>Rule Category</label><select id="customRuleType"><option value="good">✅ Correct Rule</option><option value="wrong">❌ Wrong Rule</option></select></div></div><div class="actions"><button type="button" id="addCustomRule">➕ Add Rule</button><button type="button" class="secondary" id="cancelCustomRule" style="display:none">Cancel Edit</button></div><div id="customRulesList" style="margin-top:12px"></div></div>
+<div class="panel" style="margin:14px 0"><h3>📅 Analysis Filters</h3><div class="grid"><div class="field"><label>From Date</label><input type="date" id="rulesFromDate"></div><div class="field"><label>To Date</label><input type="date" id="rulesToDate"></div><div class="field"><label>Rule Category</label><select id="rulesCategoryFilter"><option value="ALL">All Rules</option><option value="good">Correct Rules</option><option value="wrong">Wrong Rules</option></select></div></div></div>
+<div class="cards rules-summary-cards"><div class="metric"><p>🏆 Sabse Achha Follow Kiya Rule</p><h2 id="rulesBestSetup">—</h2></div></div>
+<div class="chart-grid"><div class="chart-panel"><h3>Rule-wise Percentage</h3><p>Correct rules: followed %. Wrong rules: mistake %.</p><div class="chart-wrap"><canvas id="rulePerformanceChart"></canvas></div></div><div class="chart-panel"><h3>Date-wise Rule Following</h3><p>Selected date range mein rules follow karne ka percentage.</p><div class="chart-wrap"><canvas id="ruleMistakeTrendChart"></canvas></div></div></div>
 <div class="panel" style="margin:14px 0"><h3>Rule-wise Performance Details</h3><div id="rulePerformanceReport"></div></div><div class="panel" style="margin:14px 0"><h3>Date-wise Rule Review</h3><div id="ruleDateReport"></div></div></section>
 <section id="page-mistakes" class="page">
 <div class="mistake-dashboard-heading"><div class="kicker">TRADING BEHAVIOUR ANALYTICS</div><h2>⚠️ Mistake Dashboard</h2><p>Aapki personal mistakes, unki frequency aur P&amp;L analysis ek jagah.</p></div>
@@ -633,6 +641,9 @@ function ruleEmoji(label,type){
  const found=map.find(([re])=>re.test(t));return found?found[1]:(type==='mistake'?'⚠️':'✅');
 }
 function refreshUserRules(){REVIEW_RULES=loadCustomRules();}
+function GOOD_RULES(){return REVIEW_RULES.filter(r=>r.type==='good')}
+function WRONG_RULES(){return REVIEW_RULES.filter(r=>r.type==='wrong')}
+function MISTAKE_RULES(){return REVIEW_RULES.filter(r=>r.type==='mistake')}
 async function getVerifiedUserId(){
  const {data,error}=await client.auth.getUser();
  if(error||!data?.user?.id)throw new Error('Login session verify nahi ho paya. Logout karke dobara Login karein.');
@@ -656,13 +667,16 @@ function setReview(id,data){const trade=trades.find(x=>String(x.id)===String(id)
 function ruleValueKey(rule){return 'rule_'+rule.id}
 function rulePctKey(rule){return 'rulePct_'+rule.id}
 function readRulePercent(data,rule){const k=rulePctKey(rule);if(data&&Object.prototype.hasOwnProperty.call(data,k))return Math.max(0,Math.min(100,Number(data[k])||0));const old=ruleValueKey(rule);if(data&&Object.prototype.hasOwnProperty.call(data,old))return data[old]?100:0;return 0}
-function disciplineFromData(data){if(!REVIEW_RULES.length)return 100;return REVIEW_RULES.map(rule=>{const v=readRulePercent(data,rule);return rule.type==='mistake'?100-v:v}).reduce((a,v)=>a+v,0)/REVIEW_RULES.length}
-function reviewMistakes(data){return REVIEW_RULES.filter(rule=>rule.type==='mistake'&&readRulePercent(data,rule)>0).length}
+function disciplineFromData(data){const rules=GOOD_RULES();if(!rules.length)return 100;return rules.filter(rule=>readRulePercent(data,rule)>0).length/rules.length*100}
+function reviewMistakes(data){return MISTAKE_RULES().filter(rule=>readRulePercent(data,rule)>0).length}
 function reviewScore(data){return disciplineFromData(data)}
-function entryRuleData(){const data={};REVIEW_RULES.forEach(rule=>{let value=Number($('entryRule_'+rule.id)?.value??0);if(rule.type==='mistake'){const cb=[...document.querySelectorAll('#entryMistakes input[type="checkbox"]')].find(x=>x.value===rule.label);if(cb)value=cb.checked?100:0;}data[rulePctKey(rule)]=value;});data.discipline=disciplineFromData(data);return data}
+function entryRuleData(){const data={};[...GOOD_RULES(),...WRONG_RULES()].forEach(rule=>{data[rulePctKey(rule)]=$('entryRule_'+rule.id)?.checked?100:0;});data.discipline=disciplineFromData(data);return data}
 function updateEntryRuleScore(){if($('entryDisciplineScore'))$('entryDisciplineScore').textContent='Discipline: '+disciplineFromData(entryRuleData()).toFixed(1)+'%'}
-function renderEntryRules(saved={}){$('entryRules').innerHTML=REVIEW_RULES.map(rule=>{const value=readRulePercent(saved,rule),label=rule.type==='mistake'?'Mistake %':'Followed %';return `<div class="entry-rule-slider ${rule.type==='mistake'?'wrong-rule':'correct-rule'}"><div class="entry-rule-top"><span>${rule.emoji} ${esc(rule.label)}</span><b id="entryRuleValue_${esc(rule.id)}">${value}%</b></div><div class="entry-rule-meta"><span>${rule.type==='mistake'?'❌ Wrong':'✅ Correct'}</span><span>${label}</span></div><input type="range" min="0" max="100" step="1" value="${value}" id="entryRule_${esc(rule.id)}" aria-label="${esc(rule.label)} ${label}"></div>`}).join('')||'<p class="muted">Abhi aapne koi rule add nahi kiya. Rules Dashboard mein apne rules add karein.</p>';REVIEW_RULES.forEach(rule=>$('entryRule_'+rule.id)?.addEventListener('input',e=>{$('entryRuleValue_'+rule.id).textContent=e.target.value+'%';updateEntryRuleScore()}));updateEntryRuleScore()}
-
+function renderEntryRules(saved={}){
+ const render=(rules,type)=>rules.map(rule=>{const checked=readRulePercent(saved,rule)>0;return `<label class="rule-check-card ${type}"><input type="checkbox" id="entryRule_${esc(rule.id)}" ${checked?'checked':''}><span>${rule.emoji} ${esc(rule.label)}</span></label>`}).join('')||'<p class="muted">Abhi koi rule add nahi hai.</p>';
+ $('entryRules').innerHTML=`<div class="rule-category-block"><h4>✅ Correct Rules</h4><div class="rule-check-grid">${render(GOOD_RULES(),'correct')}</div></div><div class="rule-category-block"><h4>❌ Wrong Rules</h4><div class="rule-check-grid">${render(WRONG_RULES(),'wrong')}</div></div>`;
+ [...GOOD_RULES(),...WRONG_RULES()].forEach(rule=>$('entryRule_'+rule.id)?.addEventListener('change',updateEntryRuleScore));updateEntryRuleScore();
+}
 
 function selectedMistakesFromEntry(){
  return [...document.querySelectorAll('#entryMistakes input[type="checkbox"]:checked')].map(x=>x.value);
@@ -670,14 +684,14 @@ function selectedMistakesFromEntry(){
 function renderEntryMistakes(saved=[]){
  const box=$('entryMistakes'),empty=$('entryMistakesEmpty');
  if(!box)return;
- const mistakes=REVIEW_RULES.filter(r=>r.type==='mistake');
+ const mistakes=MISTAKE_RULES();
  box.innerHTML=mistakes.map((r,i)=>{
   const checked=(saved||[]).includes(r.label);
   return `<label class="rule-item"><input type="checkbox" value="${esc(r.label)}" ${checked?'checked':''}><span>${r.emoji} ${esc(r.label)}</span></label>`;
  }).join('');
  empty.style.display=mistakes.length?'none':'block';
  box.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.addEventListener('change',()=>{
-  const rule=REVIEW_RULES.find(r=>r.type==='mistake'&&r.label===cb.value);
+  const rule=MISTAKE_RULES().find(r=>r.label===cb.value);
   if(rule){const slider=$('entryRule_'+rule.id),value=cb.checked?100:0;if(slider)slider.value=String(value);const output=$('entryRuleValue_'+rule.id);if(output)output.textContent=value+'%';}
   updateEntryRuleScore();
  }));
@@ -687,13 +701,13 @@ function renderEntryMistakes(saved=[]){
 }
 function renderDashboardMistakeList(){
  const box=$('dashboardMistakeList');if(!box)return;
- const items=customRulesCache.filter(r=>r.type==='mistake');
+ const items=MISTAKE_RULES();
  box.innerHTML=items.length?items.map(r=>`<div class="dashboard-mistake-item"><span>⚠️ ${esc(r.label)}</span><button type="button" class="danger small" data-delete-dashboard-mistake="${esc(r.id)}">🗑 Delete</button></div>`).join(''):'<p class="muted">Abhi aapki koi personal mistake add nahi hai.</p>';
 }
 async function addMistakeFromDashboard(){
  const input=$('dashboardNewMistake'),btn=$('addDashboardMistake'),msg=$('dashboardMistakeMessage'),label=input.value.trim();
  if(!label){msg.textContent='Pehle mistake ka naam likhein.';return;}if(!currentUser){msg.textContent='Pehle login karein.';return;}
- if(REVIEW_RULES.some(r=>r.type==='mistake'&&r.label.toLowerCase()===label.toLowerCase())){msg.textContent='Yeh mistake pehle se aapki list mein hai.';return;}
+ if(MISTAKE_RULES().some(r=>r.label.toLowerCase()===label.toLowerCase())){msg.textContent='Yeh mistake pehle se aapki list mein hai.';return;}
  btn.disabled=true;btn.textContent='Adding...';
  try{const uid=await getVerifiedUserId(),result=await client.from('user_custom_rules').insert({user_id:uid,label,type:'mistake',emoji:ruleEmoji(label,'mistake')}).select('id').single();if(result.error)throw result.error;input.value='';const err=await syncCustomRules();if(err)throw err;renderDashboardMistakeList();renderEntryMistakes(selectedMistakesFromEntry());renderCustomRules();renderRulesDashboard();renderMistakeDashboard();msg.textContent='Mistake aapki personal list mein add ho gayi.';}
  catch(error){msg.textContent='Mistake save nahi hui: '+error.message+' (Supabase user_custom_rules table / RLS check karein)';}
@@ -707,13 +721,13 @@ async function deleteDashboardMistake(id){
 }
 
 function updateRiskRewardRatio(){const saved=activeReviewTrade?getReview(activeReviewTrade.id):{},risk=Number(saved.risk),reward=Number(saved.reward);$('riskRewardRatio').textContent=(risk>0&&reward>=0)?`Risk : Reward = 1 : ${(reward/risk).toFixed(2)}`:'Risk : Reward —'}
-async function openReview(id){const t=trades.find(x=>String(x.id)===String(id));if(!t)return;activeReviewTrade=t;const saved=getReview(id);$('reviewTitle').textContent='Trade Review — '+(t.setup||'Setup');$('reviewTradeInfo').textContent=`${formatJournalDate(t.trade_date)} · ${asset(t)} · ${t.entry_time||'—'} to ${t.exit_time||'—'}`;$('reviewRiskDisplay').textContent=saved.risk==null?'—':money(saved.risk);$('reviewRewardDisplay').textContent=saved.reward==null?'—':money(saved.reward);updateRiskRewardRatio();$('reviewRules').innerHTML=REVIEW_RULES.map(rule=>{const v=readRulePercent(saved,rule),wrong=rule.type==='mistake';return `<div class="rule-item review-rule-readonly"><span>${rule.emoji} ${esc(rule.label)}<small>${wrong?'Wrong · Mistake':'Correct · Followed'}</small></span><b class="${wrong?(v>0?'red':'green'):(v>=70?'green':'red')}">${v}%</b></div>`}).join('')||'<p class="muted">Is trade ke liye abhi koi rule save nahi hai.</p>';$('reviewMistakesList').innerHTML=(saved.selectedMistakes||[]).length?(saved.selectedMistakes||[]).map(m=>`<div class="rule-item"><span>⚠️ ${esc(m)}</span></div>`).join(''):'<p class="muted">Is trade mein koi mistake mark nahi ki gayi.</p>';const score=disciplineFromData(saved);$('disciplineScore').textContent='Discipline: '+Number(score).toFixed(1)+'%';$('disciplineStatus').textContent=score>=90?'Excellent discipline':score>=75?'Good discipline':score>=50?'Needs improvement':'Review your trading rules';$('disciplineStatus').className='muted '+(score>=75?'green':score<50?'red':'');$('holdingPreview').textContent='Holding Time: '+holdingDuration(t);const shot=saved.screenshot_path||t.rule_review?.screenshot_path;if(shot){$('reviewScreenshot').textContent='Loading screenshot...';const {data,error}=await client.storage.from('trade-screenshots').createSignedUrl(shot,3600);$('reviewScreenshot').innerHTML=error?'<span class="red">Screenshot load nahi hua. Storage setup check karein.</span>':`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="Trade screenshot" style="display:block;max-width:100%;max-height:520px;border-radius:12px;border:1px solid #35516e;margin-top:8px"></a>`}else $('reviewScreenshot').textContent='Is trade ke saath screenshot upload nahi kiya gaya.';$('tradeReviewModal').classList.add('open')}
+async function openReview(id){const t=trades.find(x=>String(x.id)===String(id));if(!t)return;activeReviewTrade=t;const saved=getReview(id);$('reviewTitle').textContent='Trade Review — '+(t.setup||'Setup');$('reviewTradeInfo').textContent=`${formatJournalDate(t.trade_date)} · ${asset(t)} · ${t.entry_time||'—'} to ${t.exit_time||'—'}`;$('reviewRiskDisplay').textContent=saved.risk==null?'—':money(saved.risk);$('reviewRewardDisplay').textContent=saved.reward==null?'—':money(saved.reward);updateRiskRewardRatio();$('reviewRules').innerHTML=[...GOOD_RULES(),...WRONG_RULES()].map(rule=>{const v=readRulePercent(saved,rule);return `<div class="rule-item review-rule-readonly"><span>${rule.emoji} ${esc(rule.label)}<small>${rule.type==='wrong'?'Wrong · Marked':'Correct · Followed'}</small></span><b class="${v>=70?'green':'red'}">${v}%</b></div>`}).join('')||'<p class="muted">Is trade ke liye abhi koi rule save nahi hai.</p>';$('reviewMistakesList').innerHTML=(saved.selectedMistakes||[]).length?(saved.selectedMistakes||[]).map(m=>`<div class="rule-item"><span>⚠️ ${esc(m)}</span></div>`).join(''):'<p class="muted">Is trade mein koi mistake mark nahi ki gayi.</p>';const score=disciplineFromData(saved);$('disciplineScore').textContent='Discipline: '+Number(score).toFixed(1)+'%';$('disciplineStatus').textContent=score>=90?'Excellent discipline':score>=75?'Good discipline':score>=50?'Needs improvement':'Review your trading rules';$('disciplineStatus').className='muted '+(score>=75?'green':score<50?'red':'');$('holdingPreview').textContent='Holding Time: '+holdingDuration(t);const shot=saved.screenshot_path||t.rule_review?.screenshot_path;if(shot){$('reviewScreenshot').textContent='Loading screenshot...';const {data,error}=await client.storage.from('trade-screenshots').createSignedUrl(shot,3600);$('reviewScreenshot').innerHTML=error?'<span class="red">Screenshot load nahi hua. Storage setup check karein.</span>':`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="Trade screenshot" style="display:block;max-width:100%;max-height:520px;border-radius:12px;border:1px solid #35516e;margin-top:8px"></a>`}else $('reviewScreenshot').textContent='Is trade ke saath screenshot upload nahi kiya gaya.';$('tradeReviewModal').classList.add('open')}
 function closeReview(){$('tradeReviewModal').classList.remove('open');activeReviewTrade=null}
 $('closeReview').onclick=closeReview;$('cancelReview').onclick=closeReview;
-function renderCustomRules(){const list=$('customRulesList');if(!list)return;const items=loadCustomRules();list.innerHTML=items.length?items.map((r,i)=>`<div class="statline"><span>${r.emoji} ${r.type==='mistake'?'❌ Galti':'✅ Sahi behaviour'} · ${esc(r.label)}</span><span><button type="button" class="secondary" data-edit-custom-rule="${i}">✏️ Edit</button> <button type="button" class="secondary" data-delete-custom-rule="${i}">🗑️ Delete</button></span></div>`).join(''):'<p class="muted">Abhi koi personal rule nahi hai. Neeche apna pehla rule add karein.</p>';}
+function renderCustomRules(){const list=$('customRulesList');if(!list)return;const group=(items,type,title)=>`<div class="rule-category-block"><h4>${title}</h4>${items.length?items.map(r=>{const i=customRulesCache.findIndex(x=>String(x.id)===String(r.id));return `<div class="statline"><span>${type==='good'?'✅':'❌'} ${esc(r.label)}</span><span><button type="button" class="secondary" data-edit-custom-rule="${i}">✏️ Edit</button> <button type="button" class="secondary" data-delete-custom-rule="${i}">🗑️ Delete</button></span></div>`}).join(''):'<p class="muted">Abhi koi rule add nahi hai.</p>'}</div>`;list.innerHTML=group(GOOD_RULES(),'good','✅ Correct Rules')+group(WRONG_RULES(),'wrong','❌ Wrong Rules');}
 let editingCustomRule=-1;
 async function saveCustomRule(){
- const label=$('customRuleText').value.trim(),type=$('customRuleType').value;
+ const label=$('customRuleText').value.trim(),type=$('customRuleType').value==='wrong'?'wrong':'good';
  if(!label){alert('Pehle rule ka naam likhein.');return}if(!currentUser){alert('Pehle login karein.');return}
  const btn=$('addCustomRule');if(btn.disabled)return;btn.disabled=true;const oldText=btn.textContent;btn.textContent='Saving...';
  try{
@@ -721,7 +735,7 @@ async function saveCustomRule(){
   if(editingCustomRule>=0){const old=customRulesCache[editingCustomRule];if(!old)throw new Error('Edit wala rule nahi mila.');result=await client.from('user_custom_rules').update({label,type,emoji}).eq('id',old.id).eq('user_id',uid).select('id').single();}
   else{result=await client.from('user_custom_rules').insert({user_id:uid,label,type,emoji}).select('id').single();}
   if(result.error)throw result.error;
-  editingCustomRule=-1;$('customRuleText').value='';$('customRuleType').value='mistake';btn.textContent='➕ Add Rule';$('cancelCustomRule').style.display='none';
+  editingCustomRule=-1;$('customRuleText').value='';$('customRuleType').value='good';btn.textContent='➕ Add Rule';$('cancelCustomRule').style.display='none';
   const syncError=await syncCustomRules();if(syncError)throw syncError;renderCustomRules();renderRulesDashboard();renderEntryRules();
  }catch(error){alert('Rule save nahi hua: '+error.message+'\nSupabase SQL Editor mein updated RLS setup script run karein.');}
  finally{btn.disabled=false;if(btn.textContent==='Saving...')btn.textContent=oldText;}
@@ -733,41 +747,41 @@ function renderRulesDashboard(){
  refreshUserRules();renderCustomRules();
  const from=$('rulesFromDate')?.value||'',to=$('rulesToDate')?.value||'',category=$('rulesCategoryFilter')?.value||'ALL';
  const reviewed=trades.map(trade=>({trade,review:getReview(trade.id)})).filter(x=>x.review&&x.review.discipline!==undefined&&(!from||x.trade.trade_date>=from)&&(!to||x.trade.trade_date<=to));
- const rules=REVIEW_RULES.filter(r=>category==='ALL'||r.type===category);
- const stats=rules.map(rule=>{
+ const rules=[...GOOD_RULES(),...WRONG_RULES()];
+ const stats=rules.filter(rule=>category==='ALL'||rule.type===category).map(rule=>{
   const values=reviewed.filter(x=>Object.prototype.hasOwnProperty.call(x.review,rulePctKey(rule))||Object.prototype.hasOwnProperty.call(x.review,ruleValueKey(rule))).map(x=>readRulePercent(x.review,rule));
   return {rule,value:values.length?values.reduce((a,v)=>a+v,0)/values.length:0,count:values.length};
  });
  const best=stats.filter(x=>x.rule.type==='good'&&x.count).sort((a,b)=>b.value-a.value)[0];
- const worst=stats.filter(x=>x.rule.type==='mistake'&&x.count).sort((a,b)=>b.value-a.value)[0];
+ const worst=null;
  $('rulesBestSetup').textContent=best?best.rule.label+' ('+best.value.toFixed(0)+'%)':'—';
- $('rulesMistakes').textContent=worst?worst.rule.label+' ('+worst.value.toFixed(0)+'%)':'—';
+ if($('rulesMistakes'))$('rulesMistakes').textContent='—';
  $('rulePerformanceReport').innerHTML=stats.map(x=>{
-  const wrong=x.rule.type==='mistake',pct=x.value;
+  const wrong=x.rule.type==='wrong',pct=x.value;
   return `<div class="rule-performance-row"><div><b>${x.rule.emoji} ${esc(x.rule.label)}</b><small>${wrong?'❌ Wrong · mistake percentage':'✅ Correct · followed percentage'} · ${x.count} trades</small></div><div class="rule-progress"><span style="width:${pct}%;background:${wrong?'#ff626d':'#21c58b'}"></span></div><strong class="${wrong?(pct>0?'red':'green'):(pct>=70?'green':'red')}">${pct.toFixed(1)}%</strong></div>`;
  }).join('')||'<p class="muted">Selected filter mein rules ya reviewed trades nahi mile.</p>';
  chart('rulePerformanceChart','bar',stats.map(x=>x.rule.label),stats.map(x=>Number(x.value.toFixed(1))),'Average %');
  const byDate={};
  reviewed.forEach(x=>{
   const d=x.trade.trade_date||'Unknown';
-  if(!byDate[d])byDate[d]={mistakes:[],trades:[]};
+  if(!byDate[d])byDate[d]={followed:[],trades:[]};
   byDate[d].trades.push(x);
-  const wrongRules=REVIEW_RULES.filter(r=>r.type==='mistake');
-  if(wrongRules.length)byDate[d].mistakes.push(wrongRules.reduce((sum,r)=>sum+readRulePercent(x.review,r),0)/wrongRules.length);
+  const goodRules=GOOD_RULES();
+  if(goodRules.length)byDate[d].followed.push(goodRules.reduce((sum,r)=>sum+readRulePercent(x.review,r),0)/goodRules.length);
  });
  const dates=Object.keys(byDate).sort();
- const dateAvg=dates.map(d=>byDate[d].mistakes.length?byDate[d].mistakes.reduce((a,v)=>a+v,0)/byDate[d].mistakes.length:0);
- chart('ruleMistakeTrendChart','line',dates,dateAvg.map(v=>Number(v.toFixed(1))),'Average mistake %');
+ const dateAvg=dates.map(d=>byDate[d].followed.length?byDate[d].followed.reduce((a,v)=>a+v,0)/byDate[d].followed.length:0);
+ chart('ruleMistakeTrendChart','line',dates,dateAvg.map(v=>Number(v.toFixed(1))),'Average followed %');
  $('ruleDateReport').innerHTML=dates.slice().reverse().map(d=>{
-  const v=byDate[d],mistakeAvg=v.mistakes.length?v.mistakes.reduce((a,n)=>a+n,0)/v.mistakes.length:0;
+  const v=byDate[d],followedAvg=v.followed.length?v.followed.reduce((a,n)=>a+n,0)/v.followed.length:0;
   const detail=v.trades.map(({trade,review})=>{
-   const perRule=REVIEW_RULES.filter(r=>category==='ALL'||r.type===category).map(r=>{
+   const perRule=[...GOOD_RULES(),...WRONG_RULES()].map(r=>{
     const value=readRulePercent(review,r);
     return `<div class="statline"><span>${r.emoji} ${esc(r.label)} <small class="muted">${r.type==='mistake'?'Wrong / Mistake':'Correct / Followed'}</small></span><b class="${r.type==='mistake'?(value>0?'red':'green'):(value>=70?'green':'red')}">${value}%</b></div>`;
    }).join('');
    return `<div class="rule-date-trade"><b>${esc(trade.setup||'Trade')} · ${esc(asset(trade))}</b>${perRule}</div>`;
   }).join('');
-  return `<details class="rule-date-item"><summary><span><b>${formatJournalDate(d)}</b><small>${v.trades.length} trades</small></span><strong class="${mistakeAvg>0?'red':'green'}">Average mistakes ${mistakeAvg.toFixed(1)}%</strong></summary>${detail}</details>`;
+  return `<details class="rule-date-item"><summary><span><b>${formatJournalDate(d)}</b><small>${v.trades.length} trades</small></span><strong class="${followedAvg>=70?'green':'red'}">Average rules followed ${followedAvg.toFixed(1)}%</strong></summary>${detail}</details>`;
  }).join('')||'<p class="muted">Selected date range mein koi saved rule review nahi hai.</p>';
 }
 
