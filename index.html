@@ -1075,30 +1075,5 @@ html{overscroll-behavior-y:contain}
   -webkit-overflow-scrolling:touch;
 }
 </style>
-<script id="wheel-scroll-final-handler">
-(function(){
-  if(window.__journalWheelScrollFixInstalled) return;
-  window.__journalWheelScrollFixInstalled=true;
-  const selector='.panel,.chart-panel,.rule-panel,.review-card,.payment-request,.dashboard-mistake-list,.rule-list,.rule-date-item,.rule-date-trade,#adminPaymentsList,#trainingVideoPanel,.scroll-card,.panel-scroll,.card-scroll';
-  /* Disable wheel/trackpad scrolling inside cards. The native scrollbar remains
-     available, so users can scroll by dragging its thumb or clicking its track. */
-  document.addEventListener('wheel',function(e){
-    if(e.ctrlKey) return; // preserve browser zoom gesture
-    const path=typeof e.composedPath==='function'?e.composedPath():[];
-    let inside=false;
-    for(const n of path){
-      if(n===document||n===window) break;
-      if(n && n.nodeType===1 && n.matches && n.matches(selector)){inside=true;break;}
-    }
-    if(!inside){
-      let n=e.target;
-      while(n&&n!==document.body){
-        if(n.matches&&n.matches(selector)){inside=true;break;}
-        n=n.parentElement;
-      }
-    }
-    if(inside){e.preventDefault();e.stopPropagation();}
-  },{capture:true,passive:false});
-})();
-</script>
+
 </body></html>
