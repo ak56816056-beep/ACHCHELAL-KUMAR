@@ -1048,7 +1048,7 @@ html{overscroll-behavior-y:contain}
   min-height:0!important;
   max-height:65vh!important;
   overflow-y:auto!important;
-  overflow-x:auto!important;
+  overflow-x:hidden!important;
   overscroll-behavior:contain!important;
   scrollbar-gutter:stable;
 }
@@ -1066,18 +1066,27 @@ html{overscroll-behavior-y:contain}
 (function(){
   const cardSelector = '.panel, .chart-panel, .rule-panel, .review-card, .payment-request, .dashboard-mistake-list, .rule-list, .rule-date-item, .rule-date-trade, #adminPaymentsList, #trainingVideoPanel, .scroll-card, .panel-scroll, .card-scroll';
   document.addEventListener('wheel', function(e){
+    if (e.ctrlKey) return; // preserve browser zoom gestures
     let node = e.target;
-    while(node && node !== document.body){
-      if(node.matches && node.matches(cardSelector) && node.scrollHeight > node.clientHeight + 2){
-        const down = e.deltaY > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 1;
-        const up = e.deltaY < 0 && node.scrollTop > 1;
-        if(down || up){
-          node.scrollTop += e.deltaY;
-          e.preventDefault();
-        }
+    let candidates = [];
+    while(node && node !== document.body && node !== document.documentElement){
+      if(node.matches && node.matches(cardSelector)) candidates.push(node);
+      node = node.parentElement;
+    }
+    // Prefer the closest container that can scroll in the wheel's direction.
+    for (const card of candidates) {
+      const style = window.getComputedStyle(card);
+      const oy = style.overflowY;
+      const canOverflow = card.scrollHeight > card.clientHeight + 2 && (oy === 'auto' || oy === 'scroll' || oy === 'overlay');
+      if (!canOverflow) continue;
+      const down = e.deltaY > 0 && card.scrollTop + card.clientHeight < card.scrollHeight - 1;
+      const up = e.deltaY < 0 && card.scrollTop > 1;
+      if (down || up) {
+        card.scrollTop += e.deltaY;
+        e.preventDefault();
         return;
       }
-      node = node.parentElement;
+      // At the edge, let an outer scrollable card handle the same gesture.
     }
   }, {passive:false});
 })();
