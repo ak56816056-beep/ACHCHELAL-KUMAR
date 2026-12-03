@@ -1062,33 +1062,43 @@ html{overscroll-behavior-y:contain}
 }
 </style>
 
-<script>
+<style id="wheel-scroll-final-fix">
+/* Scrollable cards use native overflow; wheel handler below supports nested cards too. */
+#app .panel,#app .chart-panel,#app .rule-panel,#app .review-card,
+#app .payment-request,#app .dashboard-mistake-list,#app .rule-list,
+#app .rule-date-item,#app .rule-date-trade,#app #adminPaymentsList,
+#app #trainingVideoPanel,#app .scroll-card,#app .panel-scroll,#app .card-scroll {
+  min-height:0!important;
+  max-height:min(68vh,760px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+}
+</style>
+<script id="wheel-scroll-final-handler">
 (function(){
-  const cardSelector = '.panel, .chart-panel, .rule-panel, .review-card, .payment-request, .dashboard-mistake-list, .rule-list, .rule-date-item, .rule-date-trade, #adminPaymentsList, #trainingVideoPanel, .scroll-card, .panel-scroll, .card-scroll';
-  document.addEventListener('wheel', function(e){
-    if (e.ctrlKey) return; // preserve browser zoom gestures
-    let node = e.target;
-    let candidates = [];
-    while(node && node !== document.body && node !== document.documentElement){
-      if(node.matches && node.matches(cardSelector)) candidates.push(node);
-      node = node.parentElement;
+  if(window.__journalWheelScrollFixInstalled) return;
+  window.__journalWheelScrollFixInstalled=true;
+  const selector='.panel,.chart-panel,.rule-panel,.review-card,.payment-request,.dashboard-mistake-list,.rule-list,.rule-date-item,.rule-date-trade,#adminPaymentsList,#trainingVideoPanel,.scroll-card,.panel-scroll,.card-scroll';
+  document.addEventListener('wheel',function(e){
+    if(e.ctrlKey || !e.deltaY) return;
+    const delta=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
+    const path=typeof e.composedPath==='function'?e.composedPath():[];
+    let nodes=[];
+    for(const n of path){
+      if(n===document||n===window) break;
+      if(n && n.nodeType===1 && n.matches && n.matches(selector)) nodes.push(n);
     }
-    // Prefer the closest container that can scroll in the wheel's direction.
-    for (const card of candidates) {
-      const style = window.getComputedStyle(card);
-      const oy = style.overflowY;
-      const canOverflow = card.scrollHeight > card.clientHeight + 2 && (oy === 'auto' || oy === 'scroll' || oy === 'overlay');
-      if (!canOverflow) continue;
-      const down = e.deltaY > 0 && card.scrollTop + card.clientHeight < card.scrollHeight - 1;
-      const up = e.deltaY < 0 && card.scrollTop > 1;
-      if (down || up) {
-        card.scrollTop += e.deltaY;
-        e.preventDefault();
-        return;
-      }
-      // At the edge, let an outer scrollable card handle the same gesture.
+    if(!nodes.length){let n=e.target;while(n&&n!==document.body){if(n.matches&&n.matches(selector))nodes.push(n);n=n.parentElement;}}
+    for(const el of nodes){
+      const st=getComputedStyle(el), oy=st.overflowY;
+      if(!(oy==='auto'||oy==='scroll'||oy==='overlay')) continue;
+      if(el.scrollHeight<=el.clientHeight+1) continue;
+      const max=el.scrollHeight-el.clientHeight, before=el.scrollTop;
+      const next=Math.max(0,Math.min(max,before+delta));
+      if(Math.abs(next-before)>0.5){el.scrollTop=next;e.preventDefault();e.stopPropagation();return;}
     }
-  }, {passive:false});
+  },{capture:true,passive:false});
 })();
 </script>
 </body></html>
