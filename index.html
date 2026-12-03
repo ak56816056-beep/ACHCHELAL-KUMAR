@@ -1012,5 +1012,53 @@ html{overscroll-behavior-y:contain}
   max-height:65vh;
  }
 }
+
+/* Global bounded scrolling for actual app card containers */
+.panel{
+  max-height:68vh;
+  overflow:auto;
+  overflow-x:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+.chart-panel{
+  max-height:68vh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+.metric{min-width:0;overflow-wrap:anywhere;}
+@media(max-width:700px){
+  .panel,.chart-panel{max-height:62vh;}
+}
+
+/* FORCE bounded inner scrolling on real content cards */
+#app .panel,
+#app .chart-panel,
+#app .rule-panel,
+#app .review-card,
+#app .payment-request,
+#app .dashboard-mistake-list,
+#app .rule-list,
+#app .rule-date-item,
+#app .rule-date-trade,
+#app #adminPaymentsList,
+#app #trainingVideoPanel {
+  box-sizing:border-box!important;
+  min-height:0!important;
+  max-height:65vh!important;
+  overflow-y:auto!important;
+  overflow-x:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable;
+}
+#app .panel .panel,
+#app .chart-panel .panel { max-height:inherit!important; }
+@media(min-width:761px){
+ #app .panel,#app .chart-panel,#app .rule-panel,#app .review-card,
+ #app .payment-request,#app .dashboard-mistake-list,#app .rule-list,
+ #app .rule-date-item,#app .rule-date-trade,#app #adminPaymentsList,
+ #app #trainingVideoPanel {max-height:68vh!important;}
+}
 </style>
 </body></html>
