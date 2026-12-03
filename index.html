@@ -503,12 +503,25 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
  #page-rules .panel:has(> #ruleDateReport){max-height:62vh}
 }
 </style>
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#0b111e">
+
+
+<style id="janaral-logo-header">
+.brand-header{display:flex;align-items:center;gap:12px}
+.brand-header img{width:48px;height:48px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,190,55,.55)}
+@media(max-width:480px){.brand-header img{width:40px;height:40px}}
+</style>
+
 </head>
 <body>
-<header><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
+<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
 <main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
-<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JOURNAL%20TRADE.apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
+<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JANARAL%20TRADE%20(1).apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
   <div class="demo-heading"><h2>🚀 Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JOURNAL TRADE</strong> can do for you — sample preview only</p></div>
   <div class="demo-grid">
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">📊</span><h3>Dashboard</h3></div><p>Track overall performance with clear charts and key metrics.</p><div class="demo-mini"><div class="demo-bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:66%"></i></div><div class="demo-stat">WIN RATE<br><b>68.5%</b><br>NET P&amp;L <b>+₹8,450</b></div></div><button class="demo-btn" data-demo="Dashboard">View Demo →</button></article>
@@ -671,14 +684,12 @@ function readRulePercent(data,rule){const k=rulePctKey(rule);if(data&&Object.pro
 function disciplineFromData(data){
  const good=GOOD_RULES(),wrong=WRONG_RULES(),mistakes=MISTAKE_RULES();
  const correctCount=good.filter(r=>readRulePercent(data,r)>0).length;
- // Correct rules positively contribute (0-100); marked wrong rules and selected mistakes deduct up to 30 and 20 points.
- const positive=good.length?correctCount/good.length*100:100;
  const wrongCount=wrong.filter(r=>readRulePercent(data,r)>0).length;
  const selectedMistakes=Array.isArray(data?.selectedMistakes)?data.selectedMistakes:[];
  const mistakeCount=mistakes.filter(r=>selectedMistakes.includes(r.label)).length;
- const wrongPenalty=wrong.length?wrongCount/wrong.length*30:0;
- const mistakePenalty=mistakes.length?mistakeCount/mistakes.length*20:0;
- return Math.max(0,Math.min(100,positive-wrongPenalty-mistakePenalty));
+ // Every available correct rule is part of the base; selected wrong rules and mistakes add deductions.
+ const denominator=good.length+wrongCount+mistakeCount;
+ return denominator?Math.max(0,Math.min(100,correctCount/denominator*100)):0;
 }
 function reviewMistakes(data){return MISTAKE_RULES().filter(rule=>readRulePercent(data,rule)>0).length}
 function reviewScore(data){return disciplineFromData(data)}
@@ -1059,4 +1070,13 @@ html{overscroll-behavior-y:contain}
   max-width: 100%;
 }
 </style>
+
+<script id="janaral-service-worker-registration">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Service worker registration failed:', err));
+  });
+}
+</script>
+
 </body></html>
