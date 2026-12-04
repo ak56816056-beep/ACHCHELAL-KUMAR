@@ -594,23 +594,17 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 </div></section>
 
 <section id="page-notebook" class="page">
-<div class="topline"><div><div class="kicker">PLAN BEFORE THE MARKET OPENS</div><h2>📓 Trading Notebook</h2><p class="muted">Aaj market analyse karein aur kal ka trading plan likh kar save karein.</p></div><button type="button" class="secondary" id="notebookNewBtn">＋ New Plan</button></div>
-<form id="notebookForm" class="panel notebook-form">
-<input type="hidden" id="notebookEditId">
-<div class="grid">
- <div class="field"><label for="notebookDate">Plan Date (jis din trade karna hai)</label><input type="date" id="notebookDate" required></div>
- <div class="field"><label for="notebookMarket">Market</label><select id="notebookMarket"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div>
- <div class="field"><label for="notebookTitle">Plan Title</label><input id="notebookTitle" maxlength="120" placeholder="Jaise: NIFTY Monday Plan" required></div>
-</div>
-<div class="notebook-section"><h3>📊 Market Analysis</h3><label for="notebookAnalysis">Market ka trend, global cues, news aur important observations</label><textarea id="notebookAnalysis" rows="4" placeholder="Market bullish / bearish / sideways kyon lag raha hai?"></textarea></div>
-<div class="notebook-section"><h3>🎯 Next Day Plan</h3><label for="notebookPlan">Kal market mein kya karna hai?</label><textarea id="notebookPlan" rows="4" placeholder="Opening ke baad kis condition mein trade lena hai? Kab trade avoid karna hai?"></textarea></div>
-<div class="notebook-section"><h3>📍 Important Levels</h3><div class="grid"><div class="field"><label>Support</label><input id="notebookSupport" placeholder="Support level"></div><div class="field"><label>Resistance</label><input id="notebookResistance" placeholder="Resistance level"></div><div class="field"><label>Entry Level / Trigger</label><input id="notebookEntry" placeholder="Entry level"></div><div class="field"><label>Stop Loss</label><input id="notebookStop" placeholder="Stop loss"></div></div></div>
-<div class="notebook-section"><h3>✅ Rules & Checklist</h3><label for="notebookChecklist">Kal follow karne wale rules</label><textarea id="notebookChecklist" rows="3" placeholder="1. 9:15 candle breakout confirm hone par hi entry..."></textarea></div>
-<div class="notebook-section"><h3>📝 Final Review</h3><label for="notebookReview">Apne plan ka final note / risk reminder</label><textarea id="notebookReview" rows="3" placeholder="Aaj ka sabse important reminder..."></textarea></div>
-<div class="actions"><button type="submit" id="notebookSaveBtn">💾 Save Plan</button><button type="button" class="secondary" id="notebookCancelBtn">Clear</button></div><div id="notebookMessage" class="notice hidden"></div>
-</form>
-<div class="panel" style="margin-top:16px"><div class="topline"><h3>📚 Your Saved Notes</h3><div class="field" style="min-width:170px"><label>Filter Market</label><select id="notebookFilter"><option value="ALL">All Markets</option><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div></div><div class="wrap"><table class="notebook-table"><thead><tr><th>Plan Date</th><th>Market</th><th>Plan Title</th><th>Saved</th><th>Actions</th></tr></thead><tbody id="notebookRows"></tbody></table></div><div id="notebookEmpty" class="empty hidden">Abhi koi plan save nahi hai.</div></div>
+<div class="topline"><div><div class="kicker">DATA-BASED DAILY GUIDANCE</div><h2>🤖 Auto Trading Plan</h2><p class="muted">Aapke saved trades aur review ke basis par aaj ke liye setup aur rules ki recommendation.</p></div><button type="button" class="secondary" id="refreshAutoPlan">↻ Refresh Analysis</button></div>
+<div class="panel" style="margin-bottom:14px"><div class="grid"><div class="field"><label for="autoPlanMarket">Market</label><select id="autoPlanMarket"><option value="ALL">All Markets</option><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label>Analysis basis</label><div class="muted" style="padding:12px 0">Aapke saved historical trades</div></div></div></div>
+<div id="autoPlanSummary" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px">
+ <div class="panel"><h3>🏆 Recommended Setups</h3><p class="muted">Setup-wise win rate aur net P&amp;L ke basis par.</p><div id="autoSetupRecommendations"></div></div>
+ <div class="panel"><h3>📅 Weekday Analysis</h3><p class="muted">Aapke records mein weekday-wise performance.</p><div id="autoWeekdayRecommendations"></div></div>
+ <div class="panel"><h3>✅ Aaj Follow Karne Wale Rules</h3><p class="muted">Aapke saved review aur repeat mistakes ke hisaab se.</p><div id="autoRuleRecommendations"></div></div>
+ <div class="panel"><h3>⚠️ Caution / Mistakes</h3><p class="muted">Jin setups ya mistakes par extra dhyan dena chahiye.</p><div id="autoMistakeRecommendations"></div></div>
+</div><p class="muted" style="margin-top:14px;font-size:12px">Note: Ye historical data par based guidance hai, guaranteed prediction nahi. Live 9:15 candle ya real-time market analysis is version mein include nahi hai.</p>
 </section>
+
 <section id="page-subscription" class="page">
  <div class="kicker">MEMBERSHIP</div><h2>Choose Your Subscription</h2><p class="muted">UPI se payment karein. UTR submit karne ke baad admin verify karega.</p>
  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
@@ -1102,47 +1096,32 @@ html{overscroll-behavior-y:contain}
 <script id="trading-notebook-functionality">
 (()=>{
  const $=id=>document.getElementById(id);
- const table='trading_notebook_plans';
- const fields=['notebookDate','notebookMarket','notebookTitle','notebookAnalysis','notebookPlan','notebookSupport','notebookResistance','notebookEntry','notebookStop','notebookChecklist','notebookReview'];
- let plans=[];
- const val=id=>($(id)?.value||'').trim();
- const set=(id,v)=>{if($(id))$(id).value=v??''};
- const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const msg=(t,kind='')=>{const e=$('notebookMessage');e.textContent=t;e.className='notice '+kind;e.classList.remove('hidden')};
- function clearForm(){ $('notebookForm').reset();$('notebookEditId').value='';const d=new Date();d.setDate(d.getDate()+1);set('notebookDate',d.toISOString().slice(0,10));$('notebookSaveBtn').textContent='💾 Save Plan';$('notebookMessage').classList.add('hidden');}
- function marketName(v){return v==='INDIAN'?'Indian Market':v==='BITCOIN'?'Bitcoin':'Gold'}
- async function loadNotebookPlans(){
-   if(typeof client==='undefined'||!client||typeof currentUser==='undefined'||!currentUser){return;}
-   const {data,error}=await client.from(table).select('*').eq('user_id',currentUser.id).order('plan_date',{ascending:false});
-   if(error){$('notebookRows').innerHTML='';$('notebookEmpty').classList.remove('hidden');msg('Notebook load nahi hua: '+error.message+' | Supabase mein table setup karein.','error');return;}
-   plans=data||[];renderRows();
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+ const weekday=t=>{if(!t.trade_date)return 'Unknown';return new Date(t.trade_date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long'})};
+ function analyze(){
+  if(!Array.isArray(trades)||!trades.length){['autoPlanSummary','autoSetupRecommendations','autoWeekdayRecommendations','autoRuleRecommendations','autoMistakeRecommendations'].forEach(id=>$(id).innerHTML='<p class="muted">Abhi saved trades nahi mile. Pehle Trade Entry mein trades save karein.</p>');return;}
+  const chosen=$('autoPlanMarket').value;
+  const rows=trades.filter(t=>chosen==='ALL'||(typeof market==='function'?market(t):String(t.market_category||'').toUpperCase())===chosen);
+  const total=rows.length,net=rows.reduce((a,t)=>a+(typeof pnl==='function'?pnl(t):Number(t.pnl||0)),0),wins=rows.filter(t=>(typeof pnl==='function'?pnl(t):Number(t.pnl||0))>0).length;
+  $('autoPlanSummary').innerHTML=[['Analysed Trades',total],['Historical Win Rate',total?Math.round(wins/total*100)+'%':'—'],['Net P&amp;L',money(net)]].map(x=>`<div class="panel"><div class="muted">${x[0]}</div><h2>${x[1]}</h2></div>`).join('');
+  const group=(keyFn)=>{const m={};rows.forEach(t=>{const k=keyFn(t)||'Unknown';(m[k]??=[]).push(t)});return Object.entries(m).map(([name,a])=>({name,n:a.length,w:a.filter(t=>(typeof pnl==='function'?pnl(t):Number(t.pnl||0))>0).length,p:a.reduce((v,t)=>v+(typeof pnl==='function'?pnl(t):Number(t.pnl||0)),0)})).map(x=>({...x,rate:x.n?x.w/x.n*100:0}));};
+  const setups=group(t=>t.setup||'Unnamed Setup').filter(x=>x.name!=='Unknown').sort((a,b)=>b.p-a.p);
+  $('autoSetupRecommendations').innerHTML=setups.length?setups.slice(0,5).map((x,i)=>`<div class="trade-row" style="padding:10px 0"><b>${i===0?'⭐ ':''}${esc(x.name)}</b><div class="muted">${x.n} trades · Win rate ${Math.round(x.rate)}%</div><b class="${x.p>=0?'green':'red'}">${money(x.p)}</b></div>`).join(''):'<p class="muted">Setup data available nahi hai.</p>';
+  const days=group(weekday).filter(x=>x.name!=='Unknown').sort((a,b)=>b.p-a.p);
+  $('autoWeekdayRecommendations').innerHTML=days.length?days.map(x=>`<div class="trade-row" style="padding:8px 0"><b>${esc(x.name)}</b><span class="muted">${x.n} trades · ${Math.round(x.rate)}% wins</span><b class="${x.p>=0?'green':'red'}">${money(x.p)}</b></div>`).join(''):'<p class="muted">Weekday data available nahi hai.</p>';
+  const rulesMap={};
+  rows.forEach(t=>{let r=t.rule_review||{};if(typeof r==='string'){try{r=JSON.parse(r)}catch(e){r={}}}Object.entries(r).forEach(([k,v])=>{if(k.startsWith('rulePct_')){const name=k.replace('rulePct_','Rule ');const n=Number(v)||0;(rulesMap[name]??={sum:0,count:0}).sum+=n;rulesMap[name].count++;}});});
+  const ruleItems=Object.entries(rulesMap).map(([name,x])=>({name,avg:x.sum/x.count})).sort((a,b)=>a.avg-b.avg);
+  $('autoRuleRecommendations').innerHTML='<ul><li>9:15 candle ka breakout/breakdown confirm hone ke baad hi entry.</li><li>Entry se pehle Stop Loss aur risk decide karein.</li><li>FOMO aur revenge trading se bachein.</li><li>Apne saved rule-review mein kam percentage wale rules ko priority se follow karein.</li></ul>'+(ruleItems.length?'<div class="muted">Review mein kam adherence:</div>'+ruleItems.slice(0,3).map(x=>`<div>${esc(x.name)} — ${Math.round(x.avg)}% average</div>`).join(''):'');
+  const bad=setups.filter(x=>x.p<0).sort((a,b)=>a.p-b.p);
+  $('autoMistakeRecommendations').innerHTML=(bad.length?'<b>Loss-making setups par caution:</b>'+bad.slice(0,3).map(x=>`<div>${esc(x.name)} — ${money(x.p)} (${x.n} trades)</div>`).join(''):'<p class="muted">Selected data mein loss-making setup nahi mila.</p>')+'<p class="muted">Trade Review mein mistake tracking regular rakhein; repeated mistakes ko next session mein avoid karein.</p>';
  }
- function renderRows(){
-   const f=$('notebookFilter').value;
-   const rows=plans.filter(p=>f==='ALL'||p.market===f);
-   $('notebookRows').innerHTML=rows.map(p=>`<tr><td>${safe(p.plan_date)}</td><td>${safe(marketName(p.market))}</td><td>${safe(p.plan_title)}</td><td>${safe((p.created_at||'').slice(0,10))}</td><td><button class="small" data-nb-edit="${safe(p.id)}">View / Edit</button> <button class="small danger" data-nb-delete="${safe(p.id)}">Delete</button></td></tr>`).join('');
-   $('notebookEmpty').classList.toggle('hidden',rows.length>0);
- }
- function loadIntoForm(p){$('notebookEditId').value=p.id;set('notebookDate',p.plan_date);set('notebookMarket',p.market);set('notebookTitle',p.plan_title);set('notebookAnalysis',p.analysis);set('notebookPlan',p.next_day_plan);set('notebookSupport',p.support_level);set('notebookResistance',p.resistance_level);set('notebookEntry',p.entry_level);set('notebookStop',p.stop_loss);set('notebookChecklist',p.checklist);set('notebookReview',p.final_review);$('notebookSaveBtn').textContent='Update Plan';$('notebookForm').scrollIntoView({behavior:'smooth',block:'start'});}
- async function savePlan(e){
-   e.preventDefault();if(typeof client==='undefined'||!client||typeof currentUser==='undefined'||!currentUser){msg('Pehle login karein.','error');return;}
-   const payload={user_id:currentUser.id,plan_date:val('notebookDate'),market:val('notebookMarket'),plan_title:val('notebookTitle'),analysis:val('notebookAnalysis'),next_day_plan:val('notebookPlan'),support_level:val('notebookSupport'),resistance_level:val('notebookResistance'),entry_level:val('notebookEntry'),stop_loss:val('notebookStop'),checklist:val('notebookChecklist'),final_review:val('notebookReview'),updated_at:new Date().toISOString()};
-   const id=$('notebookEditId').value;const b=$('notebookSaveBtn');b.disabled=true;b.textContent='Please Wait...';
-   try{const q=id?client.from(table).update(payload).eq('id',id).eq('user_id',currentUser.id):client.from(table).insert(payload);const {error}=await q;if(error)throw error;msg(id?'Plan update ho gaya.':'Plan save ho gaya.','good');clearForm();await loadNotebookPlans();}
-   catch(err){msg('Save nahi hua: '+err.message,'error');}
-   finally{b.disabled=false;b.textContent=$('notebookEditId').value?'Update Plan':'💾 Save Plan';}
- }
- $('notebookForm').addEventListener('submit',savePlan);
- $('notebookNewBtn').addEventListener('click',clearForm);
- $('notebookCancelBtn').addEventListener('click',clearForm);
- $('notebookFilter').addEventListener('change',renderRows);
- $('notebookRows').addEventListener('click',async e=>{
-   const edit=e.target.closest('[data-nb-edit]');const del=e.target.closest('[data-nb-delete]');
-   if(edit){const p=plans.find(x=>String(x.id)===edit.dataset.nbEdit);if(p)loadIntoForm(p);}
-   if(del&&confirm('Kya aap ye notebook plan delete karna chahte hain?')){const {error}=await client.from(table).delete().eq('id',del.dataset.nbDelete).eq('user_id',currentUser.id);if(error)msg('Delete nahi hua: '+error.message,'error');else{msg('Plan delete ho gaya.','good');await loadNotebookPlans();}}
- });
- document.querySelector('.nav button[data-page="notebook"]')?.addEventListener('click',()=>{if(!$('notebookDate').value)clearForm();});
- clearForm();
+ $('refreshAutoPlan')?.addEventListener('click',analyze);$('autoPlanMarket')?.addEventListener('change',analyze);
+ const oldPage=window.page;
+ if(typeof oldPage==='function'){window.page=function(name){oldPage(name);if(name==='notebook')analyze();};}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-page="notebook"]');if(b)setTimeout(analyze,100)});
+ setTimeout(analyze,900);
 })();
 </script>
 <script id="janaral-service-worker-registration">
