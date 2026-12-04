@@ -222,6 +222,7 @@ body{background:#0b1726!important}
 #app>.nav button[data-page="dashboard"]:before{content:"⌂"}
 #app>.nav button[data-page="entry"]:before{content:"✎"}
 #app>.nav button[data-page="journal"]:before{content:"▤"}
+#app>.nav button[data-page="notebook"]:before{content:"▣"}
 #app>.nav button[data-page="reports"]:before{content:"▥"}
 #app>.nav button[data-page="rules"]:before{content:"✓"}
 #app>.nav button[data-page="mistakes"]:before{content:"⚠"}
@@ -516,6 +517,15 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 @media(max-width:480px){.brand-header img{width:40px;height:40px}}
 </style>
 
+<style id="trading-notebook-styles">
+#page-notebook .notebook-form{padding:clamp(14px,2vw,22px);background:linear-gradient(145deg,#10263d,#0b1b2d);border-color:#28506b}
+#page-notebook .notebook-section{margin:14px 0;padding:16px;border:1px solid #294b68;border-radius:13px;background:#0c1c2e}
+#page-notebook .notebook-section h3{margin:0 0 12px}
+#page-notebook textarea{width:100%;max-width:100%;min-height:84px;resize:vertical;background:#091626;color:#f4f7fb;border:1px solid #2a405d;border-radius:9px;padding:12px;font:inherit}
+#page-notebook .notebook-section>label{display:block;margin:8px 0;color:#b7c8db;font-size:12px;font-weight:700}
+#page-notebook .notebook-table{min-width:650px}
+@media(max-width:760px){#page-notebook .notebook-section{padding:12px}#page-notebook .topline{align-items:flex-start}}
+</style>
 </head>
 <body>
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
@@ -540,7 +550,7 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 </section>
 
 <section id="app" class="hidden">
-<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="entry">✏️ Trade Entry</button><button data-page="journal">📖 Trading Journal</button><button data-page="reports">📊 Setup & Day Reports</button><button data-page="rules">🛡️ Rules Dashboard</button><button data-page="mistakes">⚠️ Mistake Dashboard</button><button data-page="setups">⚙️ My Setups</button><button data-page="subscription">💳 Subscription</button><button data-page="training">🎬 Training Videos</button><button data-page="admin" id="adminNav" class="hidden">🛠 Admin Panel</button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>🐂</span><span>🐻</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">📈　💹　🎯</div></div></aside><div class="app-content">
+<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="entry">✏️ Trade Entry</button><button data-page="journal">📖 Trading Journal</button><button data-page="notebook">📓 Trading Notebook</button><button data-page="reports">📊 Setup & Day Reports</button><button data-page="rules">🛡️ Rules Dashboard</button><button data-page="mistakes">⚠️ Mistake Dashboard</button><button data-page="setups">⚙️ My Setups</button><button data-page="subscription">💳 Subscription</button><button data-page="training">🎬 Training Videos</button><button data-page="admin" id="adminNav" class="hidden">🛠 Admin Panel</button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>🐂</span><span>🐻</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">📈　💹　🎯</div></div></aside><div class="app-content">
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
 <div class="cards"><div class="metric"><p><span class="metric-emoji">📊</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">🏆</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">❌</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">🎯</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">💰</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">🛡️</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
 <div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide"><h3>Daily P&amp;L Trend</h3><p>Daily net result based on saved trades</p><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div></div>
@@ -583,6 +593,24 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 <div id="setupManagerMessage" class="notice hidden"></div><div id="mySetupList"></div>
 </div></section>
 
+<section id="page-notebook" class="page">
+<div class="topline"><div><div class="kicker">PLAN BEFORE THE MARKET OPENS</div><h2>📓 Trading Notebook</h2><p class="muted">Aaj market analyse karein aur kal ka trading plan likh kar save karein.</p></div><button type="button" class="secondary" id="notebookNewBtn">＋ New Plan</button></div>
+<form id="notebookForm" class="panel notebook-form">
+<input type="hidden" id="notebookEditId">
+<div class="grid">
+ <div class="field"><label for="notebookDate">Plan Date (jis din trade karna hai)</label><input type="date" id="notebookDate" required></div>
+ <div class="field"><label for="notebookMarket">Market</label><select id="notebookMarket"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div>
+ <div class="field"><label for="notebookTitle">Plan Title</label><input id="notebookTitle" maxlength="120" placeholder="Jaise: NIFTY Monday Plan" required></div>
+</div>
+<div class="notebook-section"><h3>📊 Market Analysis</h3><label for="notebookAnalysis">Market ka trend, global cues, news aur important observations</label><textarea id="notebookAnalysis" rows="4" placeholder="Market bullish / bearish / sideways kyon lag raha hai?"></textarea></div>
+<div class="notebook-section"><h3>🎯 Next Day Plan</h3><label for="notebookPlan">Kal market mein kya karna hai?</label><textarea id="notebookPlan" rows="4" placeholder="Opening ke baad kis condition mein trade lena hai? Kab trade avoid karna hai?"></textarea></div>
+<div class="notebook-section"><h3>📍 Important Levels</h3><div class="grid"><div class="field"><label>Support</label><input id="notebookSupport" placeholder="Support level"></div><div class="field"><label>Resistance</label><input id="notebookResistance" placeholder="Resistance level"></div><div class="field"><label>Entry Level / Trigger</label><input id="notebookEntry" placeholder="Entry level"></div><div class="field"><label>Stop Loss</label><input id="notebookStop" placeholder="Stop loss"></div></div></div>
+<div class="notebook-section"><h3>✅ Rules & Checklist</h3><label for="notebookChecklist">Kal follow karne wale rules</label><textarea id="notebookChecklist" rows="3" placeholder="1. 9:15 candle breakout confirm hone par hi entry..."></textarea></div>
+<div class="notebook-section"><h3>📝 Final Review</h3><label for="notebookReview">Apne plan ka final note / risk reminder</label><textarea id="notebookReview" rows="3" placeholder="Aaj ka sabse important reminder..."></textarea></div>
+<div class="actions"><button type="submit" id="notebookSaveBtn">💾 Save Plan</button><button type="button" class="secondary" id="notebookCancelBtn">Clear</button></div><div id="notebookMessage" class="notice hidden"></div>
+</form>
+<div class="panel" style="margin-top:16px"><div class="topline"><h3>📚 Your Saved Notes</h3><div class="field" style="min-width:170px"><label>Filter Market</label><select id="notebookFilter"><option value="ALL">All Markets</option><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div></div><div class="wrap"><table class="notebook-table"><thead><tr><th>Plan Date</th><th>Market</th><th>Plan Title</th><th>Saved</th><th>Actions</th></tr></thead><tbody id="notebookRows"></tbody></table></div><div id="notebookEmpty" class="empty hidden">Abhi koi plan save nahi hai.</div></div>
+</section>
 <section id="page-subscription" class="page">
  <div class="kicker">MEMBERSHIP</div><h2>Choose Your Subscription</h2><p class="muted">UPI se payment karein. UTR submit karne ke baad admin verify karega.</p>
  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
@@ -631,7 +659,7 @@ const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateM
 const ms=['INDIAN','BITCOIN','GOLD'],mv=ms.map(m=>a.filter(t=>market(t)===m).reduce((s,t)=>s+pnl(t),0));chart('marketChart','bar',['Indian Market','Bitcoin','Gold'],mv);
 const monthly={};a.forEach(t=>{const k=String(t.trade_date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(k))monthly[k]=(monthly[k]||0)+pnl(t)});const mkeys=Object.keys(monthly).sort();chart('monthlyPnlChart','bar',mkeys.map(k=>new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})),mkeys.map(k=>monthly[k]),'Monthly Net P&L');const selected=$('dashMonth').value,selectedTrades=a,selectedNet=selectedTrades.reduce((sum,t)=>sum+pnl(t),0),monthLabel=selected==='ALL'?'All available data':`Last ${selected} month${selected==='1'?'':'s'}`;$('selectedMonthSummary').innerHTML=`<div><strong>${esc(monthLabel)}</strong> · ${selectedTrades.length} trades · <b class=\"${selectedNet>=0?'green':'red'}\">${money(selectedNet)}</b></div><div style=\"margin-top:4px\">Winning: ${selectedTrades.filter(t=>pnl(t)>0).length} · Losing: ${selectedTrades.filter(t=>pnl(t)<0).length}</div>`;
 $('marketSummary').innerHTML=ms.map(m=>{const list=a.filter(t=>market(t)===m),v=list.reduce((s,t)=>s+pnl(t),0);return `<div class="statline"><span>${marketBadge({market_category:m})}</span><b class="${v>=0?'green':'red'}">${money(v)} · ${list.length} trades</b></div>`}).join('');const recent=[...a].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||'')).slice(0,5);$('recentSummary').innerHTML=recent.length?recent.map(t=>`<div class="statline"><span>${esc(t.trade_date)} · ${setupBadge(t.setup)}</span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`).join(''):'<p class="muted">No trades yet.</p>'}
-function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='mistakes')renderMistakeDashboard();if(name==='entry'&&$('editId').value==='')renderEntryMistakes([]);if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin'){loadAdminPayments();loadAdminCoupons();loadTrainingVideo();}if(name==='training')loadTrainingVideo();if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
+function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='notebook')loadNotebookPlans();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='mistakes')renderMistakeDashboard();if(name==='entry'&&$('editId').value==='')renderEntryMistakes([]);if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin'){loadAdminPayments();loadAdminCoupons();loadTrainingVideo();}if(name==='training')loadTrainingVideo();if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('dashMarket').addEventListener('change',renderDashboard);$('dashMonth').addEventListener('change',renderDashboard);
 function filtered(){const m=$('filterMarket').value,setup=$('filterSetup')?.value||'ALL',from=$('fromDate').value,to=$('toDate').value,q=$('searchText').value.trim().toLowerCase(),d=$('filterDay')?.value||'ALL';return trades.filter(t=>matchesMarketFilter(t,m)&&(setup==='ALL'||String(t.setup||'')===setup)&&(!from||t.trade_date>=from)&&(!to||t.trade_date<=to)&&(d==='ALL'||dayName(t)===d)&&(!q||`${t.setup||''} ${asset(t)} ${market(t)}`.toLowerCase().includes(q)))}
@@ -1071,6 +1099,52 @@ html{overscroll-behavior-y:contain}
 }
 </style>
 
+<script id="trading-notebook-functionality">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const table='trading_notebook_plans';
+ const fields=['notebookDate','notebookMarket','notebookTitle','notebookAnalysis','notebookPlan','notebookSupport','notebookResistance','notebookEntry','notebookStop','notebookChecklist','notebookReview'];
+ let plans=[];
+ const val=id=>($(id)?.value||'').trim();
+ const set=(id,v)=>{if($(id))$(id).value=v??''};
+ const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const msg=(t,kind='')=>{const e=$('notebookMessage');e.textContent=t;e.className='notice '+kind;e.classList.remove('hidden')};
+ function clearForm(){ $('notebookForm').reset();$('notebookEditId').value='';const d=new Date();d.setDate(d.getDate()+1);set('notebookDate',d.toISOString().slice(0,10));$('notebookSaveBtn').textContent='💾 Save Plan';$('notebookMessage').classList.add('hidden');}
+ function marketName(v){return v==='INDIAN'?'Indian Market':v==='BITCOIN'?'Bitcoin':'Gold'}
+ async function loadNotebookPlans(){
+   if(typeof client==='undefined'||!client||typeof currentUser==='undefined'||!currentUser){return;}
+   const {data,error}=await client.from(table).select('*').eq('user_id',currentUser.id).order('plan_date',{ascending:false});
+   if(error){$('notebookRows').innerHTML='';$('notebookEmpty').classList.remove('hidden');msg('Notebook load nahi hua: '+error.message+' | Supabase mein table setup karein.','error');return;}
+   plans=data||[];renderRows();
+ }
+ function renderRows(){
+   const f=$('notebookFilter').value;
+   const rows=plans.filter(p=>f==='ALL'||p.market===f);
+   $('notebookRows').innerHTML=rows.map(p=>`<tr><td>${safe(p.plan_date)}</td><td>${safe(marketName(p.market))}</td><td>${safe(p.plan_title)}</td><td>${safe((p.created_at||'').slice(0,10))}</td><td><button class="small" data-nb-edit="${safe(p.id)}">View / Edit</button> <button class="small danger" data-nb-delete="${safe(p.id)}">Delete</button></td></tr>`).join('');
+   $('notebookEmpty').classList.toggle('hidden',rows.length>0);
+ }
+ function loadIntoForm(p){$('notebookEditId').value=p.id;set('notebookDate',p.plan_date);set('notebookMarket',p.market);set('notebookTitle',p.plan_title);set('notebookAnalysis',p.analysis);set('notebookPlan',p.next_day_plan);set('notebookSupport',p.support_level);set('notebookResistance',p.resistance_level);set('notebookEntry',p.entry_level);set('notebookStop',p.stop_loss);set('notebookChecklist',p.checklist);set('notebookReview',p.final_review);$('notebookSaveBtn').textContent='Update Plan';$('notebookForm').scrollIntoView({behavior:'smooth',block:'start'});}
+ async function savePlan(e){
+   e.preventDefault();if(typeof client==='undefined'||!client||typeof currentUser==='undefined'||!currentUser){msg('Pehle login karein.','error');return;}
+   const payload={user_id:currentUser.id,plan_date:val('notebookDate'),market:val('notebookMarket'),plan_title:val('notebookTitle'),analysis:val('notebookAnalysis'),next_day_plan:val('notebookPlan'),support_level:val('notebookSupport'),resistance_level:val('notebookResistance'),entry_level:val('notebookEntry'),stop_loss:val('notebookStop'),checklist:val('notebookChecklist'),final_review:val('notebookReview'),updated_at:new Date().toISOString()};
+   const id=$('notebookEditId').value;const b=$('notebookSaveBtn');b.disabled=true;b.textContent='Please Wait...';
+   try{const q=id?client.from(table).update(payload).eq('id',id).eq('user_id',currentUser.id):client.from(table).insert(payload);const {error}=await q;if(error)throw error;msg(id?'Plan update ho gaya.':'Plan save ho gaya.','good');clearForm();await loadNotebookPlans();}
+   catch(err){msg('Save nahi hua: '+err.message,'error');}
+   finally{b.disabled=false;b.textContent=$('notebookEditId').value?'Update Plan':'💾 Save Plan';}
+ }
+ $('notebookForm').addEventListener('submit',savePlan);
+ $('notebookNewBtn').addEventListener('click',clearForm);
+ $('notebookCancelBtn').addEventListener('click',clearForm);
+ $('notebookFilter').addEventListener('change',renderRows);
+ $('notebookRows').addEventListener('click',async e=>{
+   const edit=e.target.closest('[data-nb-edit]');const del=e.target.closest('[data-nb-delete]');
+   if(edit){const p=plans.find(x=>String(x.id)===edit.dataset.nbEdit);if(p)loadIntoForm(p);}
+   if(del&&confirm('Kya aap ye notebook plan delete karna chahte hain?')){const {error}=await client.from(table).delete().eq('id',del.dataset.nbDelete).eq('user_id',currentUser.id);if(error)msg('Delete nahi hua: '+error.message,'error');else{msg('Plan delete ho gaya.','good');await loadNotebookPlans();}}
+ });
+ document.querySelector('.nav button[data-page="notebook"]')?.addEventListener('click',()=>{if(!$('notebookDate').value)clearForm();});
+ clearForm();
+})();
+</script>
 <script id="janaral-service-worker-registration">
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
