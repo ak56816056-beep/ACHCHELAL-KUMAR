@@ -525,6 +525,19 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 #page-notebook .notebook-section>label{display:block;margin:8px 0;color:#b7c8db;font-size:12px;font-weight:700}
 #page-notebook .notebook-table{min-width:650px}
 @media(max-width:760px){#page-notebook .notebook-section{padding:12px}#page-notebook .topline{align-items:flex-start}}
+
+#page-notebook .auto-plan-filters{background:linear-gradient(135deg,#102b3a,#102238);border-color:#28566a;margin-bottom:16px}
+#page-notebook .auto-plan-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px}
+#page-notebook .auto-plan-live-label{font-size:11px;color:#7ee6b8;border:1px solid #246c55;border-radius:30px;padding:7px 11px}
+#page-notebook .auto-plan-metrics{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:14px}
+#page-notebook .auto-plan-metric{background:linear-gradient(145deg,#132d42,#0d1d30);border-color:#25465e}
+#page-notebook .auto-plan-metric h2{margin:8px 0 3px;font-size:25px}
+#page-notebook .auto-recommended-panel{border-color:#267457;background:linear-gradient(145deg,#102c2b,#102238);margin-bottom:14px}
+#page-notebook .auto-plan-detail-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#page-notebook .auto-plan-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(145,170,195,.15)}
+#page-notebook .auto-plan-row:last-child{border-bottom:0}
+#page-notebook .auto-plan-row-right{text-align:right;display:flex;flex-direction:column;gap:3px}
+@media(max-width:600px){#page-notebook .auto-plan-section-title{align-items:flex-start;flex-direction:column}#page-notebook .auto-plan-row{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -550,7 +563,7 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 </section>
 
 <section id="app" class="hidden">
-<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="entry">✏️ Trade Entry</button><button data-page="journal">📖 Trading Journal</button><button data-page="notebook">📓 Trading Notebook</button><button data-page="reports">📊 Setup & Day Reports</button><button data-page="rules">🛡️ Rules Dashboard</button><button data-page="mistakes">⚠️ Mistake Dashboard</button><button data-page="setups">⚙️ My Setups</button><button data-page="subscription">💳 Subscription</button><button data-page="training">🎬 Training Videos</button><button data-page="admin" id="adminNav" class="hidden">🛠 Admin Panel</button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>🐂</span><span>🐻</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">📈　💹　🎯</div></div></aside><div class="app-content">
+<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="entry">✏️ Trade Entry</button><button data-page="journal">📖 Trading Journal</button><button data-page="notebook">🤖 Auto Trading Plan</button><button data-page="reports">📊 Setup & Day Reports</button><button data-page="rules">🛡️ Rules Dashboard</button><button data-page="mistakes">⚠️ Mistake Dashboard</button><button data-page="setups">⚙️ My Setups</button><button data-page="subscription">💳 Subscription</button><button data-page="training">🎬 Training Videos</button><button data-page="admin" id="adminNav" class="hidden">🛠 Admin Panel</button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>🐂</span><span>🐻</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">📈　💹　🎯</div></div></aside><div class="app-content">
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
 <div class="cards"><div class="metric"><p><span class="metric-emoji">📊</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">🏆</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">❌</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">🎯</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">💰</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">🛡️</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
 <div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide"><h3>Daily P&amp;L Trend</h3><p>Daily net result based on saved trades</p><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div></div>
@@ -593,18 +606,16 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 <div id="setupManagerMessage" class="notice hidden"></div><div id="mySetupList"></div>
 </div></section>
 
-<section id="page-notebook" class="page">
-<div class="topline"><div><div class="kicker">DATA-BASED DAILY GUIDANCE</div><h2>🤖 Auto Trading Plan</h2><p class="muted">Aapke saved trades aur review ke basis par aaj ke liye setup aur rules ki recommendation.</p></div><button type="button" class="secondary" id="refreshAutoPlan">↻ Refresh Analysis</button></div>
-<div class="panel" style="margin-bottom:14px"><div class="grid"><div class="field"><label for="autoPlanMarket">Market</label><select id="autoPlanMarket"><option value="ALL">All Markets</option><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label>Analysis basis</label><div class="muted" style="padding:12px 0">Aapke saved historical trades</div></div></div></div>
-<div id="autoPlanSummary" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px"></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px">
- <div class="panel"><h3>🏆 Recommended Setups</h3><p class="muted">Setup-wise win rate aur net P&amp;L ke basis par.</p><div id="autoSetupRecommendations"></div></div>
- <div class="panel"><h3>📅 Weekday Analysis</h3><p class="muted">Aapke records mein weekday-wise performance.</p><div id="autoWeekdayRecommendations"></div></div>
- <div class="panel"><h3>✅ Aaj Follow Karne Wale Rules</h3><p class="muted">Aapke saved review aur repeat mistakes ke hisaab se.</p><div id="autoRuleRecommendations"></div></div>
- <div class="panel"><h3>⚠️ Caution / Mistakes</h3><p class="muted">Jin setups ya mistakes par extra dhyan dena chahiye.</p><div id="autoMistakeRecommendations"></div></div>
-</div><p class="muted" style="margin-top:14px;font-size:12px">Note: Ye historical data par based guidance hai, guaranteed prediction nahi. Live 9:15 candle ya real-time market analysis is version mein include nahi hai.</p>
+<section id="page-notebook" class="page auto-plan-page">
+<div class="topline"><div><div class="kicker">PERSONAL DATA-DRIVEN MARKET GUIDE</div><h2>🤖 Auto Trading Plan</h2><p class="muted">Weekday aur market select karein. Aapke apne saved trades, selected rules aur mistakes se plan taiyar hoga.</p></div><button type="button" class="secondary" id="refreshAutoPlan">↻ Refresh Plan</button></div>
+<div class="panel auto-plan-filters"><div class="grid"><div class="field"><label for="autoPlanDay">Trading Day</label><select id="autoPlanDay"><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option><option value="Saturday">Saturday</option><option value="Sunday">Sunday</option></select></div><div class="field"><label for="autoPlanMarket">Market</label><select id="autoPlanMarket"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label for="autoPlanInstrument">Index / Asset</label><select id="autoPlanInstrument"><option value="ALL">All instruments</option></select></div></div><p class="muted" style="font-size:12px;margin:8px 0 0">Indian Market mein SENSEX, NIFTY, BANKNIFTY aur aapke records mein maujood har index ka analysis alag hoga.</p></div>
+<div class="auto-plan-section-title"><div><div class="kicker">YOUR SELECTED DAY</div><h3 id="autoPlanHeading">Monday Trading Plan</h3></div><span class="auto-plan-live-label">Historical Data Analysis</span></div>
+<div id="autoPlanSummary" class="grid auto-plan-metrics"></div>
+<div class="panel auto-recommended-panel"><div class="topline"><div><div class="kicker">PERFORMANCE BASED RANKING</div><h3>🏆 Recommended Setups</h3><p class="muted">Selected weekday + selected index ke purane trades ke basis par.</p></div></div><div id="autoSetupRecommendations"></div></div>
+<div class="grid auto-plan-detail-grid"><div class="panel"><h3>✅ Aaj Follow Karne Wale Rules</h3><p class="muted">Sirf aapke add kiye aur trades mein select kiye gaye rules.</p><div id="autoRuleRecommendations"></div></div><div class="panel"><h3>⚠️ Aaj Avoid Karne Wali Mistakes</h3><p class="muted">Sirf aapki personal mistake list aur selected trade history.</p><div id="autoMistakeRecommendations"></div></div></div>
+<div class="panel" style="margin-top:14px"><h3>📊 Selected Day Performance</h3><div id="autoWeekdayRecommendations"></div></div>
+<p class="muted" style="margin-top:14px;font-size:12px">Yeh salah sirf aapke historical trading records par aadharit hai. Kam trades hone par recommendation ki reliability kam ho sakti hai. Yeh profit guarantee ya live market prediction nahi hai.</p>
 </section>
-
 <section id="page-subscription" class="page">
  <div class="kicker">MEMBERSHIP</div><h2>Choose Your Subscription</h2><p class="muted">UPI se payment karein. UTR submit karne ke baad admin verify karega.</p>
  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
@@ -1098,30 +1109,37 @@ html{overscroll-behavior-y:contain}
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
- const weekday=t=>{if(!t.trade_date)return 'Unknown';return new Date(t.trade_date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long'})};
- function analyze(){
-  if(!Array.isArray(trades)||!trades.length){['autoPlanSummary','autoSetupRecommendations','autoWeekdayRecommendations','autoRuleRecommendations','autoMistakeRecommendations'].forEach(id=>$(id).innerHTML='<p class="muted">Abhi saved trades nahi mile. Pehle Trade Entry mein trades save karein.</p>');return;}
-  const chosen=$('autoPlanMarket').value;
-  const rows=trades.filter(t=>chosen==='ALL'||(typeof market==='function'?market(t):String(t.market_category||'').toUpperCase())===chosen);
-  const total=rows.length,net=rows.reduce((a,t)=>a+(typeof pnl==='function'?pnl(t):Number(t.pnl||0)),0),wins=rows.filter(t=>(typeof pnl==='function'?pnl(t):Number(t.pnl||0))>0).length;
-  $('autoPlanSummary').innerHTML=[['Analysed Trades',total],['Historical Win Rate',total?Math.round(wins/total*100)+'%':'—'],['Net P&amp;L',money(net)]].map(x=>`<div class="panel"><div class="muted">${x[0]}</div><h2>${x[1]}</h2></div>`).join('');
-  const group=(keyFn)=>{const m={};rows.forEach(t=>{const k=keyFn(t)||'Unknown';(m[k]??=[]).push(t)});return Object.entries(m).map(([name,a])=>({name,n:a.length,w:a.filter(t=>(typeof pnl==='function'?pnl(t):Number(t.pnl||0))>0).length,p:a.reduce((v,t)=>v+(typeof pnl==='function'?pnl(t):Number(t.pnl||0)),0)})).map(x=>({...x,rate:x.n?x.w/x.n*100:0}));};
-  const setups=group(t=>t.setup||'Unnamed Setup').filter(x=>x.name!=='Unknown').sort((a,b)=>b.p-a.p);
-  $('autoSetupRecommendations').innerHTML=setups.length?setups.slice(0,5).map((x,i)=>`<div class="trade-row" style="padding:10px 0"><b>${i===0?'⭐ ':''}${esc(x.name)}</b><div class="muted">${x.n} trades · Win rate ${Math.round(x.rate)}%</div><b class="${x.p>=0?'green':'red'}">${money(x.p)}</b></div>`).join(''):'<p class="muted">Setup data available nahi hai.</p>';
-  const days=group(weekday).filter(x=>x.name!=='Unknown').sort((a,b)=>b.p-a.p);
-  $('autoWeekdayRecommendations').innerHTML=days.length?days.map(x=>`<div class="trade-row" style="padding:8px 0"><b>${esc(x.name)}</b><span class="muted">${x.n} trades · ${Math.round(x.rate)}% wins</span><b class="${x.p>=0?'green':'red'}">${money(x.p)}</b></div>`).join(''):'<p class="muted">Weekday data available nahi hai.</p>';
-  const rulesMap={};
-  rows.forEach(t=>{let r=t.rule_review||{};if(typeof r==='string'){try{r=JSON.parse(r)}catch(e){r={}}}Object.entries(r).forEach(([k,v])=>{if(k.startsWith('rulePct_')){const name=k.replace('rulePct_','Rule ');const n=Number(v)||0;(rulesMap[name]??={sum:0,count:0}).sum+=n;rulesMap[name].count++;}});});
-  const ruleItems=Object.entries(rulesMap).map(([name,x])=>({name,avg:x.sum/x.count})).sort((a,b)=>a.avg-b.avg);
-  $('autoRuleRecommendations').innerHTML='<ul><li>9:15 candle ka breakout/breakdown confirm hone ke baad hi entry.</li><li>Entry se pehle Stop Loss aur risk decide karein.</li><li>FOMO aur revenge trading se bachein.</li><li>Apne saved rule-review mein kam percentage wale rules ko priority se follow karein.</li></ul>'+(ruleItems.length?'<div class="muted">Review mein kam adherence:</div>'+ruleItems.slice(0,3).map(x=>`<div>${esc(x.name)} — ${Math.round(x.avg)}% average</div>`).join(''):'');
-  const bad=setups.filter(x=>x.p<0).sort((a,b)=>a.p-b.p);
-  $('autoMistakeRecommendations').innerHTML=(bad.length?'<b>Loss-making setups par caution:</b>'+bad.slice(0,3).map(x=>`<div>${esc(x.name)} — ${money(x.p)} (${x.n} trades)</div>`).join(''):'<p class="muted">Selected data mein loss-making setup nahi mila.</p>')+'<p class="muted">Trade Review mein mistake tracking regular rakhein; repeated mistakes ko next session mein avoid karein.</p>';
+ const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const clean=v=>String(v||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ const getReview=t=>{let r=t.rule_review||{};if(typeof r==='string'){try{r=JSON.parse(r)}catch(e){r={}}}return r&&typeof r==='object'?r:{}};
+ const tradePnl=t=>typeof pnl==='function'?pnl(t):Number(t.pnl||0);
+ const tradeDay=t=>typeof dayName==='function'?dayName(t):'Unknown';
+ function marketOptions(){const marketValue=$('autoPlanMarket').value;let names=[];if(marketValue==='INDIAN')names=['SENSEX','NIFTY','BANKNIFTY'];else if(marketValue==='BITCOIN')names=['BITCOIN'];else names=['GOLD'];(trades||[]).filter(t=>market(t)===marketValue).forEach(t=>{const a=String(asset(t)||'').trim();if(a&&!names.some(x=>clean(x)===clean(a)))names.push(a)});const sel=$('autoPlanInstrument'),old=sel.value;sel.innerHTML='<option value="ALL">All instruments</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;}
+ function metric(label,value,sub=''){return `<div class="panel auto-plan-metric"><div class="muted">${label}</div><h2>${value}</h2>${sub?`<small class="muted">${sub}</small>`:''}</div>`}
+ function render(){
+  if(!$('autoPlanDay'))return;
+  const day=$('autoPlanDay').value,marketValue=$('autoPlanMarket').value,instrument=$('autoPlanInstrument').value;
+  $('autoPlanHeading').textContent=day+' Trading Plan';
+  let rows=(trades||[]).filter(t=>market(t)===marketValue&&tradeDay(t)===day&&(instrument==='ALL'||clean(asset(t))===clean(instrument)));
+  const total=rows.length,wins=rows.filter(t=>tradePnl(t)>0).length,net=rows.reduce((a,t)=>a+tradePnl(t),0),wr=total?Math.round(wins/total*100):0;
+  $('autoPlanSummary').innerHTML=metric('Historical Trades',total,'Selected day & instrument')+metric('Historical Win Rate',total?wr+'%':'—','Winning trades / total')+metric('Net P&L',money(net),'Selected records')+metric('Winning Trades',wins,`${total-wins} non-winning trades`);
+  const group=(fn)=>{const m=new Map();rows.forEach(t=>{const k=fn(t)||'Unknown';if(!m.has(k))m.set(k,[]);m.get(k).push(t)});return [...m].map(([name,a])=>{const p=a.reduce((z,t)=>z+tradePnl(t),0),w=a.filter(t=>tradePnl(t)>0).length;return {name,n:a.length,w,p,rate:a.length?w/a.length*100:0}})};
+  const setups=group(t=>t.setup||'').filter(x=>x.name&&x.name!=='Unknown').sort((a,b)=>((b.rate*0.65)+(b.p>0?20:0)+Math.log(1+b.n)*3)-((a.rate*0.65)+(a.p>0?20:0)+Math.log(1+a.n)*3));
+  $('autoSetupRecommendations').innerHTML=total?(setups.length?setups.map((x,i)=>`<div class="auto-plan-row"><div><b>${i===0?'⭐ ':''}${esc(x.name)}</b><div class="muted">${x.n} trades · ${Math.round(x.rate)}% win rate</div></div><div class="auto-plan-row-right"><b class="${x.p>=0?'green':'red'}">${money(x.p)}</b><span class="muted">${i===0?'Top historical match':'Rank '+(i+1)}</span></div></div>`).join(''):'<p class="muted">Is selection ke liye setup data nahi mila.</p>'):'<p class="muted">Is weekday aur instrument ke liye saved trades nahi mile. Recommendation banane ke liye pehle is combination mein trades save karein.</p>';
+  const usedRuleIds=new Set(),usedMistakes=new Map();
+  rows.forEach(t=>{const r=getReview(t);Object.entries(r).forEach(([k,v])=>{const m=k.match(/^rulePct_(.+)$/);if(m&&Number(v)>0)usedRuleIds.add(String(m[1]));});(Array.isArray(r.selectedMistakes)?r.selectedMistakes:[]).forEach(label=>usedMistakes.set(label,(usedMistakes.get(label)||0)+1));});
+  const personalRules=Array.isArray(customRulesCache)?customRulesCache:[];
+  const ruleItems=personalRules.filter(r=>r.type==='good'||r.type==='wrong').filter(r=>usedRuleIds.has(String(r.id))).map(r=>({rule:r,count:rows.filter(t=>{const v=getReview(t)['rulePct_'+r.id];return Number(v)>0}).length})).sort((a,b)=>b.count-a.count);
+  const good=ruleItems.filter(x=>x.rule.type==='good'),wrong=ruleItems.filter(x=>x.rule.type==='wrong');
+  $('autoRuleRecommendations').innerHTML=ruleItems.length?`<div class="muted" style="margin-bottom:8px">Aapke trades mein selected personal rules:</div>`+[...good,...wrong].map(x=>`<div class="auto-plan-row"><div>${x.rule.emoji||'📌'} <b>${esc(x.rule.label)}</b><div class="muted">${x.rule.type==='good'?'Correct Rule':'Wrong Rule'} · ${x.count} selected trades</div></div><span class="${x.rule.type==='good'?'green':'red'}">${x.rule.type==='good'?'Follow':'Avoid'}</span></div>`).join(''):'<p class="muted">Selected weekday/instrument ke trades mein aapke personal rules ka record nahi mila. Koi generic rule yahan add nahi kiya gaya.</p>';
+  const mistakeItems=[...usedMistakes.entries()].sort((a,b)=>b[1]-a[1]);
+  $('autoMistakeRecommendations').innerHTML=mistakeItems.length?mistakeItems.map(([label,count])=>`<div class="auto-plan-row"><div>⚠️ <b>${esc(label)}</b><div class="muted">Is selection mein ${count} trade${count===1?'':'s'} mein mark kiya</div></div><span class="red">Avoid</span></div>`).join(''):'<p class="muted">Selected weekday/instrument ke trades mein koi saved mistake mark nahi hai.</p>';
+  $('autoWeekdayRecommendations').innerHTML=total?`<div class="auto-plan-row"><div><b>${day}</b><div class="muted">${esc(instrument==='ALL'?'All instruments':instrument)} · ${total} trades · ${wins} wins</div></div><b class="${net>=0?'green':'red'}">${money(net)}</b></div>`:'<p class="muted">Is day ka historical record abhi available nahi hai.</p>';
  }
- $('refreshAutoPlan')?.addEventListener('click',analyze);$('autoPlanMarket')?.addEventListener('change',analyze);
- const oldPage=window.page;
- if(typeof oldPage==='function'){window.page=function(name){oldPage(name);if(name==='notebook')analyze();};}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-page="notebook"]');if(b)setTimeout(analyze,100)});
- setTimeout(analyze,900);
+ $('autoPlanMarket')?.addEventListener('change',()=>{marketOptions();render()});$('autoPlanInstrument')?.addEventListener('change',render);$('autoPlanDay')?.addEventListener('change',render);$('refreshAutoPlan')?.addEventListener('click',()=>{marketOptions();render()});
+ const oldPage=window.page;if(typeof oldPage==='function'){window.page=function(name){oldPage(name);if(name==='notebook'){marketOptions();render();}};}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page="notebook"]'))setTimeout(()=>{marketOptions();render()},150)});
+ const init=()=>{if(typeof trades!=='undefined'){marketOptions();render()}};setTimeout(init,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)init()});
 })();
 </script>
 <script id="janaral-service-worker-registration">
