@@ -751,6 +751,30 @@ html body .brand-header * {
   margin: 9px 0 0 !important;
 }
 </style>
+<style id="kpi-no-inner-glow-final">
+/* KPI values: remove inner glow/pill borders/background and text glow; retain outer card perimeter. */
+#page-dashboard .cards > .metric > h2,
+#page-dashboard .cards > .metric > h2 *,
+#page-dashboard .cards > .metric > small,
+#page-dashboard .cards > .metric > p,
+#page-dashboard .cards > .metric > p *,
+#page-dashboard .cards > .metric .metric-emoji {
+  text-shadow: none !important;
+  filter: none !important;
+}
+#page-dashboard .cards > .metric > h2 {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#page-dashboard .cards > .metric > small {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+</style>
 </head>
 <body>
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
