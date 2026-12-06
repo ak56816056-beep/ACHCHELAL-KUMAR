@@ -654,6 +654,60 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 @media(max-width:600px){#app .page .metric>p{font-size:11px!important}}
 </style>
 
+
+<style id="headline-neon-box-refresh">
+/* Headline neon is applied to the rounded container only; lettering stays crisp. */
+#app .page > h2,
+#app .page > .topline h2,
+#app .page > .kicker + h2,
+#app .page > .topline > div > h2,
+#app .page > .topline > div > div + h2,
+#app .page .panel > h3,
+#app .page .chart-panel > h3,
+#app .page .topline h3,
+#app .page .mistake-dashboard-heading h2 {
+  color:#f7fbff !important;
+  background:rgba(8,20,36,.92) !important;
+  border:2px solid var(--headline-neon,#22dfff) !important;
+  border-radius:13px !important;
+  text-shadow:none !important;
+  box-shadow:0 0 7px var(--headline-neon,#22dfff),
+             0 0 17px color-mix(in srgb,var(--headline-neon,#22dfff) 72%,transparent),
+             0 0 30px color-mix(in srgb,var(--headline-neon,#22dfff) 42%,transparent),
+             inset 0 0 10px color-mix(in srgb,var(--headline-neon,#22dfff) 13%,transparent) !important;
+  position:relative;
+}
+#app .page > h2,
+#app .page > .topline h2,
+#app .page > .kicker + h2,
+#app .page > .topline > div > h2,
+#app .page > .topline > div > div + h2 { --headline-neon:#22dfff; }
+#app .page .panel > h3 { --headline-neon:#438bff; }
+#app .page .chart-panel > h3 { --headline-neon:#d56bff; }
+#app .page .topline h3 { --headline-neon:#ff4fc8; }
+#app .page .mistake-dashboard-heading h2 { --headline-neon:#32f59a; }
+
+/* Specific heading layout remains responsive, with glow clipped to no text layer. */
+#app .page .mistake-dashboard-heading h2 { text-shadow:none!important; }
+@media(max-width:520px){
+  #app .page > h2,
+  #app .page > .topline h2,
+  #app .page .panel > h3,
+  #app .page .chart-panel > h3,
+  #app .page .topline h3,
+  #app .page .mistake-dashboard-heading h2 {
+    border-width:2px!important;
+    padding:9px 12px!important;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    box-shadow:0 0 6px var(--headline-neon),
+               0 0 14px color-mix(in srgb,var(--headline-neon) 72%,transparent),
+               0 0 24px color-mix(in srgb,var(--headline-neon) 42%,transparent),
+               inset 0 0 8px color-mix(in srgb,var(--headline-neon) 13%,transparent)!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
