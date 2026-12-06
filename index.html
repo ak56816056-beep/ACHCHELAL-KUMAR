@@ -702,6 +702,55 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 /* User-requested cleanup: no text glow/shadow anywhere; preserve box/card neon glow. */
 html body * { text-shadow: none !important; }
 </style>
+<style id="final-text-shadow-hard-reset">
+/* Final override: remove text glow from every textual element, while retaining neon box/border glow. */
+html body #app .page,
+html body #app .page *,
+html body #app .page .panel:nth-of-type(n)>h3,
+html body #app .page .metric:nth-of-type(n)>p,
+html body #app .page .metric:nth-of-type(n)>p *,
+html body #app .page h1,
+html body #app .page h2,
+html body #app .page h3,
+html body #app .page h4,
+html body #app .page h5,
+html body #app .page h6,
+html body #app .page p,
+html body #app .page span,
+html body #app .page label,
+html body #app .page small,
+html body #app .page strong,
+html body #app .page em,
+html body #app .page li,
+html body #app .page td,
+html body #app .page th {
+  text-shadow: none !important;
+}
+html body header *,
+html body nav *,
+html body .sidebar *,
+html body .brand-header * {
+  text-shadow: none !important;
+}
+</style>
+<style id="remove-kpi-number-boxes">
+/* Remove any pill/box/background around dashboard KPI values only. */
+#page-dashboard .cards > .metric > h2,
+#page-dashboard .cards > .metric > h2 *,
+#page-dashboard .cards > .metric > small {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+#page-dashboard .cards > .metric > h2 {
+  display: block !important;
+  margin: 9px 0 0 !important;
+}
+</style>
 </head>
 <body>
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
