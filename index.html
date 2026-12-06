@@ -606,6 +606,54 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 @media(max-width:600px){#app .page .metric>p{margin:-13px -13px 10px!important;padding:8px 10px!important;font-size:10px!important}#app .page .panel>h3,#app .page .chart-panel>h3{white-space:normal}}
 </style>
 
+
+<style id="janaral-thin-neon-outline-all-cards">
+/* Thin glowing perimeter only: no thick title bars or heavy card borders. */
+#app .page .metric,
+#app .page .panel,
+#app .page .chart-panel,
+#app .page .cards > .card,
+#app .page .rule-check-card,
+#app .page .review-card,
+#app .page .auto-plan-section,
+#app .page .auto-plan-card {
+  position:relative;
+  border:1px solid rgba(95,190,255,.26)!important;
+  box-shadow:0 0 5px rgba(65,180,255,.18), inset 0 0 3px rgba(65,180,255,.07), 0 8px 22px rgba(0,0,0,.28)!important;
+}
+/* Colored, hairline-like glow around each card; keep the center/background unchanged. */
+#app .page .metric:nth-child(5n+1), #app .page .panel:nth-of-type(5n+1), #app .page .chart-panel:nth-of-type(5n+1){--edge:#20dfff;--edge-rgb:32,223,255}
+#app .page .metric:nth-child(5n+2), #app .page .panel:nth-of-type(5n+2), #app .page .chart-panel:nth-of-type(5n+2){--edge:#ffd34e;--edge-rgb:255,211,78}
+#app .page .metric:nth-child(5n+3), #app .page .panel:nth-of-type(5n+3), #app .page .chart-panel:nth-of-type(5n+3){--edge:#e879ff;--edge-rgb:232,121,255}
+#app .page .metric:nth-child(5n+4), #app .page .panel:nth-of-type(5n+4), #app .page .chart-panel:nth-of-type(5n+4){--edge:#4de6a4;--edge-rgb:77,230,164}
+#app .page .metric:nth-child(5n), #app .page .panel:nth-of-type(5n), #app .page .chart-panel:nth-of-type(5n){--edge:#ff9864;--edge-rgb:255,152,100}
+#app .page .metric, #app .page .panel, #app .page .chart-panel{border-color:rgba(var(--edge-rgb,100,190,255),.42)!important;box-shadow:0 0 6px rgba(var(--edge-rgb,100,190,255),.22),0 0 13px rgba(var(--edge-rgb,100,190,255),.10),inset 0 0 3px rgba(var(--edge-rgb,100,190,255),.08),0 8px 22px rgba(0,0,0,.28)!important}
+/* Metric labels: transparent background, individually colored text and soft glow. */
+#app .page .metric>p{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 10px!important;color:var(--edge,#65dfff)!important;text-shadow:0 0 5px rgba(var(--edge-rgb,100,190,255),.55),0 1px 2px #000!important}
+#app .page .metric>p .metric-emoji{filter:drop-shadow(0 0 5px var(--edge,#65dfff)) drop-shadow(0 2px 3px #0008)!important}
+/* Headings across every page, including Admin: colored text, no filled heading strip. */
+#app .page .panel>h3,
+#app .page .chart-panel>h3,
+#app .page .panel h2:not(.metric h2),
+#app .page .section-title,
+#app .page .page-title,
+#app .page .page-heading{
+  color:var(--edge,#65dfff)!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-shadow:0 0 5px rgba(var(--edge-rgb,100,190,255),.58),0 1px 2px #000!important;
+}
+/* Cards nested inside other cards also get a fine colored edge. */
+#app .page .cards>.metric:nth-child(5n+1),#app .page .panel .cards>.metric:nth-child(5n+1){--edge:#20dfff;--edge-rgb:32,223,255}
+#app .page .cards>.metric:nth-child(5n+2),#app .page .panel .cards>.metric:nth-child(5n+2){--edge:#ffd34e;--edge-rgb:255,211,78}
+#app .page .cards>.metric:nth-child(5n+3),#app .page .panel .cards>.metric:nth-child(5n+3){--edge:#e879ff;--edge-rgb:232,121,255}
+#app .page .cards>.metric:nth-child(5n+4),#app .page .panel .cards>.metric:nth-child(5n+4){--edge:#4de6a4;--edge-rgb:77,230,164}
+#app .page .cards>.metric:nth-child(5n),#app .page .panel .cards>.metric:nth-child(5n){--edge:#ff9864;--edge-rgb:255,152,100}
+@media(prefers-reduced-motion:no-preference){#app .page .metric,#app .page .panel,#app .page .chart-panel{transition:box-shadow .2s ease,border-color .2s ease}#app .page .metric:hover,#app .page .panel:hover,#app .page .chart-panel:hover{box-shadow:0 0 8px rgba(var(--edge-rgb,100,190,255),.34),0 0 17px rgba(var(--edge-rgb,100,190,255),.16),inset 0 0 4px rgba(var(--edge-rgb,100,190,255),.1),0 8px 22px rgba(0,0,0,.3)!important}}
+@media(max-width:600px){#app .page .metric>p{font-size:11px!important}}
+</style>
+
 </head>
 <body>
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
