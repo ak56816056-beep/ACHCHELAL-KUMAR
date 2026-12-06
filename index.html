@@ -1244,73 +1244,199 @@ html{overscroll-behavior-y:contain}
 @media(max-width:600px){#page-notebook .auto-notice-board{font-size:19px!important;padding:18px!important}#page-notebook .auto-notice-board h4{font-size:24px!important}#page-notebook .auto-notice-board p,#page-notebook .auto-notice-board ul{font-size:19px!important}#page-notebook .auto-notice-board b{font-size:20px!important}}
 
 
-/* Thin luminous multicolour card edge + bright mixed-colour headings.
-   Body text stays clean: no text-line glow. */
+
+/* THE JANARAL TRADE — refined thin neon cards and separate headline boxes.
+   Visual-only overrides: preserve card backgrounds, layout and all page logic. */
 :root{
-  --edge-cyan:#35f5ff; --edge-gold:#ffd84d; --edge-pink:#ff62d4;
-  --edge-purple:#b86bff; --edge-green:#58ffb0; --edge-blue:#69aaff;
+  --jt-cyan:53,245,255;
+  --jt-blue:85,145,255;
+  --jt-yellow:255,216,77;
+  --jt-purple:184,107,255;
+  --jt-pink:255,98,212;
+  --jt-green:88,255,176;
 }
-.panel,.metric,.chart-panel,.rule-panel,.card,.admin-card,.summary-card,
-.video-card,.setup-card,.mistake-card,.rule-card,.report-card,
-.subscription-card,.notebook-card,
-[id^="page-"] .panel,[id^="page-"] .metric,[id^="page-"] .chart-panel,
-[id^="page-"] .rule-panel,[id^="page-"] .card{
-  border:1px solid rgba(80,220,255,.30)!important;
-  box-shadow:0 0 5px rgba(53,245,255,.20), inset 0 0 5px rgba(53,245,255,.035)!important;
-  outline:0!important;
+
+/* Thin 1px perimeter glow for cards throughout the app, including Admin. */
+#app .page :is(
+  .panel,.metric,.chart-panel,.rule-panel,.card,.admin-card,.summary-card,
+  .video-card,.setup-card,.mistake-card,.rule-card,.report-card,
+  .subscription-card,.notebook-card,.payment-request,.review-card,
+  .demo-card,.demo-modal-card,.rule-date-item,.entry-rule-slider,
+  .rule-check-card,.rule-category-block,.auto-best-trade,.auto-plan-metric
+){
+  border-width:1px !important;
+  border-style:solid !important;
+  border-color:rgba(var(--jt-cyan),.34) !important;
+  box-shadow:
+    0 0 5px rgba(var(--jt-cyan),.17),
+    0 0 11px rgba(var(--jt-blue),.07),
+    inset 0 0 4px rgba(var(--jt-cyan),.025) !important;
 }
-.panel:nth-of-type(6n+2),.metric:nth-of-type(6n+2),.chart-panel:nth-of-type(6n+2),
-.rule-panel:nth-of-type(6n+2),.card:nth-of-type(6n+2),
-[id^="page-"] .panel:nth-of-type(6n+2),[id^="page-"] .card:nth-of-type(6n+2){
-  border-color:rgba(255,216,77,.42)!important;
-  box-shadow:0 0 5px rgba(255,216,77,.24),inset 0 0 5px rgba(255,216,77,.035)!important;
+
+/* Rotate the edge tint subtly between neighbouring cards. */
+#app .page .cards > :nth-child(6n+2),
+#app .page .chart-grid > :nth-child(6n+2),
+#app .page .summary-grid > :nth-child(6n+2),
+#app .page .report-grid > :nth-child(6n+2){
+  border-color:rgba(var(--jt-yellow),.40) !important;
+  box-shadow:0 0 5px rgba(var(--jt-yellow),.19),0 0 11px rgba(var(--jt-pink),.06),inset 0 0 4px rgba(var(--jt-yellow),.025) !important;
 }
-.panel:nth-of-type(6n+3),.metric:nth-of-type(6n+3),.chart-panel:nth-of-type(6n+3),
-.rule-panel:nth-of-type(6n+3),.card:nth-of-type(6n+3),
-[id^="page-"] .panel:nth-of-type(6n+3),[id^="page-"] .card:nth-of-type(6n+3){
-  border-color:rgba(255,98,212,.42)!important;
-  box-shadow:0 0 5px rgba(255,98,212,.24),inset 0 0 5px rgba(255,98,212,.035)!important;
+#app .page .cards > :nth-child(6n+3),
+#app .page .chart-grid > :nth-child(6n+3),
+#app .page .summary-grid > :nth-child(6n+3),
+#app .page .report-grid > :nth-child(6n+3){
+  border-color:rgba(var(--jt-pink),.40) !important;
+  box-shadow:0 0 5px rgba(var(--jt-pink),.19),0 0 11px rgba(var(--jt-purple),.07),inset 0 0 4px rgba(var(--jt-pink),.025) !important;
 }
-.panel:nth-of-type(6n+4),.metric:nth-of-type(6n+4),.chart-panel:nth-of-type(6n+4),
-.rule-panel:nth-of-type(6n+4),.card:nth-of-type(6n+4),
-[id^="page-"] .panel:nth-of-type(6n+4),[id^="page-"] .card:nth-of-type(6n+4){
-  border-color:rgba(88,255,176,.40)!important;
-  box-shadow:0 0 5px rgba(88,255,176,.22),inset 0 0 5px rgba(88,255,176,.03)!important;
+#app .page .cards > :nth-child(6n+4),
+#app .page .chart-grid > :nth-child(6n+4),
+#app .page .summary-grid > :nth-child(6n+4),
+#app .page .report-grid > :nth-child(6n+4){
+  border-color:rgba(var(--jt-green),.38) !important;
+  box-shadow:0 0 5px rgba(var(--jt-green),.17),0 0 11px rgba(var(--jt-cyan),.06),inset 0 0 4px rgba(var(--jt-green),.025) !important;
 }
-.panel:nth-of-type(6n+5),.metric:nth-of-type(6n+5),.chart-panel:nth-of-type(6n+5),
-.rule-panel:nth-of-type(6n+5),.card:nth-of-type(6n+5),
-[id^="page-"] .panel:nth-of-type(6n+5),[id^="page-"] .card:nth-of-type(6n+5){
-  border-color:rgba(105,170,255,.42)!important;
-  box-shadow:0 0 5px rgba(105,170,255,.23),inset 0 0 5px rgba(105,170,255,.03)!important;
+#app .page .cards > :nth-child(6n+5),
+#app .page .chart-grid > :nth-child(6n+5),
+#app .page .summary-grid > :nth-child(6n+5),
+#app .page .report-grid > :nth-child(6n+5){
+  border-color:rgba(var(--jt-blue),.42) !important;
+  box-shadow:0 0 5px rgba(var(--jt-blue),.19),0 0 11px rgba(var(--jt-purple),.06),inset 0 0 4px rgba(var(--jt-blue),.025) !important;
 }
-.panel:nth-of-type(6n),.metric:nth-of-type(6n),.chart-panel:nth-of-type(6n),
-.rule-panel:nth-of-type(6n),.card:nth-of-type(6n),
-[id^="page-"] .panel:nth-of-type(6n),[id^="page-"] .card:nth-of-type(6n){
-  border-color:rgba(184,107,255,.42)!important;
-  box-shadow:0 0 5px rgba(184,107,255,.23),inset 0 0 5px rgba(184,107,255,.03)!important;
+#app .page .cards > :nth-child(6n),
+#app .page .chart-grid > :nth-child(6n),
+#app .page .summary-grid > :nth-child(6n),
+#app .page .report-grid > :nth-child(6n){
+  border-color:rgba(var(--jt-purple),.42) !important;
+  box-shadow:0 0 5px rgba(var(--jt-purple),.19),0 0 11px rgba(var(--jt-pink),.06),inset 0 0 4px rgba(var(--jt-purple),.025) !important;
 }
-/* Bright, mixed-colour headline glow like the supplied reference image */
-.panel h1,.panel h2,.panel h3,.metric h1,.metric h2,.metric h3,
-.chart-panel h1,.chart-panel h2,.chart-panel h3,.rule-panel h1,.rule-panel h2,.rule-panel h3,
-.card h1,.card h2,.card h3,.admin-card h1,.admin-card h2,.admin-card h3,
-.summary-card h1,.summary-card h2,.summary-card h3,.video-card h1,.video-card h2,.video-card h3,
-.setup-card h1,.setup-card h2,.setup-card h3,.mistake-card h1,.mistake-card h2,.mistake-card h3,
-.rule-card h1,.rule-card h2,.rule-card h3,.report-card h1,.report-card h2,.report-card h3,
-.subscription-card h1,.subscription-card h2,.subscription-card h3,.notebook-card h1,.notebook-card h2,.notebook-card h3,
-[id^="page-"] h1,[id^="page-"] h2,[id^="page-"] h3{
-  background:linear-gradient(90deg,#ffffff 0%,#55f6ff 24%,#ffe15a 50%,#ff75d8 76%,#ffffff 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent!important;
-  text-shadow:0 0 7px rgba(65,235,255,.55),0 0 13px rgba(255,100,215,.30)!important;
+
+/* Each card heading becomes its own compact rounded neon title box.
+   KPI numbers are deliberately excluded. */
+#app .page .panel > h1,
+#app .page .panel > h2,
+#app .page .panel > h3,
+#app .page .chart-panel > h1,
+#app .page .chart-panel > h2,
+#app .page .chart-panel > h3,
+#app .page .rule-panel > h1,
+#app .page .rule-panel > h2,
+#app .page .rule-panel > h3,
+#app .page .summary-grid h3,
+#app .page .topline h3,
+#app .page .admin-card > h1,
+#app .page .admin-card > h2,
+#app .page .admin-card > h3,
+#app .page .review-card > h1,
+#app .page .review-card > h2,
+#app .page .review-card > h3,
+#app .page .demo-card h3,
+#app .page .metric:not(.auto-plan-metric) > h3{
+  display:inline-flex !important;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:0 0 12px !important;
+  padding:8px 12px !important;
+  border:1px solid rgba(var(--jt-cyan),.58) !important;
+  border-radius:11px !important;
+  background:
+    linear-gradient(110deg,rgba(var(--jt-cyan),.15),rgba(var(--jt-blue),.18) 35%,rgba(var(--jt-purple),.17) 68%,rgba(var(--jt-pink),.13)) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-shadow:
+    0 0 4px rgba(var(--jt-cyan),.58),
+    0 0 8px rgba(var(--jt-blue),.34),
+    0 0 12px rgba(var(--jt-pink),.25),
+    0 0 15px rgba(var(--jt-yellow),.13) !important;
+  box-shadow:
+    0 0 5px rgba(var(--jt-cyan),.24),
+    0 0 10px rgba(var(--jt-blue),.13),
+    0 0 14px rgba(var(--jt-pink),.10),
+    inset 0 0 5px rgba(255,255,255,.035) !important;
+  line-height:1.3;
 }
-/* Remove glow from normal text, labels, values and table rows */
-.panel p,.panel span,.panel label,.panel li,.panel td,.panel th,
-.metric p,.metric span,.chart-panel p,.chart-panel span,
-.rule-panel p,.rule-panel span,.card p,.card span,.card label,
-.admin-card p,.admin-card span,.summary-card p,.summary-card span,
-.video-card p,.video-card span,.setup-card p,.setup-card span,
-.mistake-card p,.mistake-card span,.report-card p,.report-card span,
-[id^="page-"] p,[id^="page-"] label,[id^="page-"] td,[id^="page-"] th{
-  text-shadow:none!important;
+
+/* Distinct headline tint per card, rather than one identical colour everywhere. */
+#app .page .cards > :nth-child(6n+2) :is(h1,h2,h3),
+#app .page .chart-grid > :nth-child(6n+2) :is(h1,h2,h3),
+#app .page .summary-grid > :nth-child(6n+2) :is(h1,h2,h3),
+#app .page .report-grid > :nth-child(6n+2) :is(h1,h2,h3){
+  border-color:rgba(var(--jt-yellow),.72) !important;
+  background:linear-gradient(110deg,rgba(var(--jt-yellow),.18),rgba(var(--jt-pink),.14),rgba(var(--jt-purple),.16)) !important;
+  text-shadow:0 0 5px rgba(var(--jt-yellow),.55),0 0 10px rgba(var(--jt-pink),.32),0 0 14px rgba(var(--jt-purple),.20) !important;
+  box-shadow:0 0 6px rgba(var(--jt-yellow),.24),0 0 12px rgba(var(--jt-pink),.13) !important;
+}
+#app .page .cards > :nth-child(6n+3) :is(h1,h2,h3),
+#app .page .chart-grid > :nth-child(6n+3) :is(h1,h2,h3),
+#app .page .summary-grid > :nth-child(6n+3) :is(h1,h2,h3),
+#app .page .report-grid > :nth-child(6n+3) :is(h1,h2,h3){
+  border-color:rgba(var(--jt-pink),.72) !important;
+  background:linear-gradient(110deg,rgba(var(--jt-pink),.18),rgba(var(--jt-purple),.17),rgba(var(--jt-blue),.14)) !important;
+  text-shadow:0 0 5px rgba(var(--jt-pink),.55),0 0 10px rgba(var(--jt-purple),.34),0 0 14px rgba(var(--jt-blue),.20) !important;
+  box-shadow:0 0 6px rgba(var(--jt-pink),.23),0 0 12px rgba(var(--jt-purple),.14) !important;
+}
+#app .page .cards > :nth-child(6n+4) :is(h1,h2,h3),
+#app .page .chart-grid > :nth-child(6n+4) :is(h1,h2,h3),
+#app .page .summary-grid > :nth-child(6n+4) :is(h1,h2,h3),
+#app .page .report-grid > :nth-child(6n+4) :is(h1,h2,h3){
+  border-color:rgba(var(--jt-green),.70) !important;
+  background:linear-gradient(110deg,rgba(var(--jt-green),.16),rgba(var(--jt-cyan),.15),rgba(var(--jt-blue),.13)) !important;
+  text-shadow:0 0 5px rgba(var(--jt-green),.52),0 0 10px rgba(var(--jt-cyan),.32),0 0 14px rgba(var(--jt-blue),.20) !important;
+  box-shadow:0 0 6px rgba(var(--jt-green),.22),0 0 12px rgba(var(--jt-cyan),.13) !important;
+}
+#app .page .cards > :nth-child(6n+5) :is(h1,h2,h3),
+#app .page .chart-grid > :nth-child(6n+5) :is(h1,h2,h3),
+#app .page .summary-grid > :nth-child(6n+5) :is(h1,h2,h3),
+#app .page .report-grid > :nth-child(6n+5) :is(h1,h2,h3){
+  border-color:rgba(var(--jt-blue),.72) !important;
+  background:linear-gradient(110deg,rgba(var(--jt-blue),.18),rgba(var(--jt-purple),.15),rgba(var(--jt-cyan),.13)) !important;
+  text-shadow:0 0 5px rgba(var(--jt-blue),.55),0 0 10px rgba(var(--jt-purple),.34),0 0 14px rgba(var(--jt-cyan),.20) !important;
+  box-shadow:0 0 6px rgba(var(--jt-blue),.24),0 0 12px rgba(var(--jt-purple),.13) !important;
+}
+#app .page .cards > :nth-child(6n) :is(h1,h2,h3),
+#app .page .chart-grid > :nth-child(6n) :is(h1,h2,h3),
+#app .page .summary-grid > :nth-child(6n) :is(h1,h2,h3),
+#app .page .report-grid > :nth-child(6n) :is(h1,h2,h3){
+  border-color:rgba(var(--jt-purple),.72) !important;
+  background:linear-gradient(110deg,rgba(var(--jt-purple),.18),rgba(var(--jt-pink),.15),rgba(var(--jt-yellow),.11)) !important;
+  text-shadow:0 0 5px rgba(var(--jt-purple),.56),0 0 10px rgba(var(--jt-pink),.33),0 0 14px rgba(var(--jt-yellow),.19) !important;
+  box-shadow:0 0 6px rgba(var(--jt-purple),.24),0 0 12px rgba(var(--jt-pink),.13) !important;
+}
+
+/* KPI figures and ordinary text remain clean and readable. */
+#app .page .metric > h2,
+#app .page .cards .panel > h2,
+#app .page .metric h2{
+  display:block !important;
+  background:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  -webkit-text-fill-color:currentColor !important;
+  padding:0 !important;
+}
+#app .page :is(p,span,label,li,td,th,.muted,small){
+  text-shadow:none !important;
+}
+#app .page table th,
+#app .page table td{
+  box-shadow:none !important;
+}
+@media(max-width:520px){
+  #app .page .panel > h1,
+  #app .page .panel > h2,
+  #app .page .panel > h3,
+  #app .page .chart-panel > h1,
+  #app .page .chart-panel > h2,
+  #app .page .chart-panel > h3,
+  #app .page .rule-panel > h1,
+  #app .page .rule-panel > h2,
+  #app .page .rule-panel > h3{
+    padding:7px 10px !important;
+    font-size:clamp(14px,4vw,18px) !important;
+  }
 }
 
 </style>
