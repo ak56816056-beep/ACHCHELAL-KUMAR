@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE JOURNAL TRADE</title>
+<title>THE JANARAL TRADE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--bg:#07111f;--panel:#111f33;--panel2:#172941;--line:#2a405d;--muted:#9fb1c8;--green:#21c58b;--red:#ff626d;--blue:#62a8ff;--text:#f4f7fb;--input:#091626;--header:#101d30}
 body{color:var(--text);background:var(--bg)}
@@ -131,36 +131,6 @@ body{background:#0b1726!important}
 .dashboard-mistake-item span{overflow-wrap:anywhere}
 .dashboard-mistake-item button{flex:0 0 auto}
 @media(max-width:520px){.mistake-dashboard-heading{padding:18px 12px}.dashboard-mistake-item{align-items:flex-start}}
-/* Correct/Wrong rule checkbox layout */
-.rule-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.rule-check-card{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #35516d;border-radius:11px;background:#142a40;color:#e8f0fa;min-height:58px;cursor:pointer;font-weight:700}
-.rule-check-card.correct{border-left:3px solid #21c58b}.rule-check-card.wrong{border-left:3px solid #ff626d}
-.rule-check-card input{width:21px;height:21px;accent-color:#21c58b;flex:0 0 auto}
-.rule-category-block{margin:12px 0;padding:14px;border:1px solid #304b68;border-radius:13px;background:#102238}
-.rule-category-block h4{margin:0 0 10px}
-@media(max-width:700px){.rule-check-grid{grid-template-columns:1fr}}
-
-/* Dashboard KPI outer-glow enhancement */
-#page-dashboard .metric-emoji{
-  font-size:36px !important;
-  line-height:1.1;
-  vertical-align:middle;
-  margin-right:9px;
-  filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px currentColor);
-  text-shadow:0 0 10px currentColor;
-}
-#page-dashboard .metric p{
-  font-size:13px !important;
-  font-weight:800;
-  text-shadow:0 0 5px rgba(120,210,255,.75),0 0 12px rgba(32,201,154,.35);
-}
-#page-dashboard .metric:nth-child(1) .metric-emoji{filter:drop-shadow(0 0 6px #37d9ff) drop-shadow(0 0 14px #168cff);}
-#page-dashboard .metric:nth-child(2) .metric-emoji{filter:drop-shadow(0 0 6px #28ffad) drop-shadow(0 0 14px #12c878);}
-#page-dashboard .metric:nth-child(3) .metric-emoji{filter:drop-shadow(0 0 6px #ff637b) drop-shadow(0 0 14px #ff294d);}
-#page-dashboard .metric:nth-child(4) .metric-emoji{filter:drop-shadow(0 0 6px #69aaff) drop-shadow(0 0 14px #3478ff);}
-#page-dashboard .metric:nth-child(5) .metric-emoji{filter:drop-shadow(0 0 6px #ffd45c) drop-shadow(0 0 14px #ff9d19);}
-#page-dashboard .metric:nth-child(6) .metric-emoji{filter:drop-shadow(0 0 6px #9bcbff) drop-shadow(0 0 14px #438dff);}
-@media(max-width:600px){#page-dashboard .metric-emoji{font-size:31px !important;}#page-dashboard .metric p{font-size:12px !important;}}
 </style>
 <style>
 /* Additive mobile safety: keep every existing section and control intact. */
@@ -244,7 +214,6 @@ body{background:#0b1726!important}
 #app>.nav button[data-page="dashboard"]:before{content:"⌂"}
 #app>.nav button[data-page="entry"]:before{content:"✎"}
 #app>.nav button[data-page="journal"]:before{content:"▤"}
-#app>.nav button[data-page="notebook"]:before{content:"▣"}
 #app>.nav button[data-page="reports"]:before{content:"▥"}
 #app>.nav button[data-page="rules"]:before{content:"✓"}
 #app>.nav button[data-page="mistakes"]:before{content:"⚠"}
@@ -398,269 +367,28 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 }
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<style id="reference-design-headings-text-width-only">
-/* Reference look: Poppins ExtraBold headings in blue-purple gradient boxes. */
-
-#app .page > h2,
-#app .page > .topline h2,
-#app .page > .mistake-dashboard-heading h2,
-#app .page > .kicker + h2,
-#app .page > .topline > div > h2,
-#app .page > .topline > div > div + h2,
-#app .page .panel > h3,
-#app .page .chart-panel > h3,
-#app .page .mistake-dashboard-heading h2,
-#app .page .topline h3 {
-  font-family: "Poppins", sans-serif !important;
-  font-weight: 800 !important;
-  color: #fff !important;
-  background: linear-gradient(105deg, #087cf0 0%, #4935e8 55%, #a21bea 100%);
-  border: 1px solid rgba(132,165,255,.65);
-  border-radius: 11px;
-  padding: 10px 15px;
-  line-height: 1.3;
-  letter-spacing: .1px;
-  text-shadow: 0 2px 7px rgba(0,0,0,.2);
-  box-shadow: 0 6px 16px rgba(64,75,190,.18);
-}
-#app .page > h2,
-#app .page > .topline h2,
-#app .page > .kicker + h2,
-#app .page > .topline > div > h2,
-#app .page > .topline > div > div + h2 {
-  display: inline-block;
-  font-size: clamp(19px, 2.1vw, 26px);
-  margin: 4px 0 14px;
-}
-#app .page .panel > h3,
-#app .page .chart-panel > h3,
-#app .page .topline h3 {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  font-size: clamp(15px, 1.6vw, 19px);
-  margin: 0 0 15px;
-  border-radius: 11px;
-  padding: 10px 15px;
-  vertical-align: top;
-}
-#app .page .mistake-dashboard-heading {
-  padding: 0;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-#app .page .mistake-dashboard-heading h2 {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  margin: 8px 0;
-  font-size: clamp(25px,3vw,38px);
-  border: 1px solid rgba(132,165,255,.65);
-  border-radius: 11px;
-  background: linear-gradient(105deg,#087cf0 0%,#4935e8 55%,#a21bea 100%);
-  box-shadow: 0 6px 16px rgba(64,75,190,.18);
-  padding: 10px 15px;
-}
-#app .page .mistake-dashboard-heading .kicker,
-#app .page .mistake-dashboard-heading p { color: #fff !important; }
-
-/* KPI values remain plain numbers; they are not heading banners. */
-#app .page .metric h2,
-#app .page .panel .cards h2,
-#app .page .cards .panel h2 {
-  display: block;
-  color: inherit !important;
-  background: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  padding: 0 !important;
-  margin: 9px 0 0 !important;
-  font-family: "Poppins", sans-serif !important;
-  font-weight: 800 !important;
-}
-#app .page .metric h2 { font-size: clamp(22px,2.2vw,29px); }
-#app .page .cards .panel h2 { font-size: 25px; }
-
-
-#page-training video{display:block;width:100%;background:#000}#page-admin input[type=file]{padding:10px}
-#page-training .training-engagement{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
-#page-training .training-engagement .training-count{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;background:rgba(120,140,170,.12);font-size:14px}
-#page-training .training-engagement button{min-width:104px}
-#page-training .training-engagement button.is-selected{outline:2px solid currentColor;filter:brightness(1.12)}
-
+<style id="janaral-shadow-pulse-glow">
+/* Shadow Glow for dashboard icons and headings */
+.metric-emoji{filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 3px 5px #0009);text-shadow:0 0 8px currentColor;transform:translateZ(0)}
+#page-dashboard .metric:nth-child(1) .metric-emoji{color:#59c8ff;filter:drop-shadow(0 0 7px #39bfff) drop-shadow(0 3px 5px #0009)}
+#page-dashboard .metric:nth-child(2) .metric-emoji{color:#ffd45b;filter:drop-shadow(0 0 8px #ffc83d) drop-shadow(0 3px 5px #0009)}
+#page-dashboard .metric:nth-child(3) .metric-emoji{color:#ff647d;filter:drop-shadow(0 0 8px #ff405e) drop-shadow(0 3px 5px #0009)}
+#page-dashboard .metric:nth-child(4) .metric-emoji{color:#6bbcff;filter:drop-shadow(0 0 8px #379cff) drop-shadow(0 3px 5px #0009)}
+#page-dashboard .metric:nth-child(5) .metric-emoji{color:#ffd15c;filter:drop-shadow(0 0 8px #ffb52e) drop-shadow(0 3px 5px #0009)}
+header h1,#page-dashboard .dashboard-title h2{ text-shadow:0 0 5px #fff8,0 0 12px #16e6ad,0 0 24px #00c98b,0 3px 5px #000b; }
+header h1{animation:janaralLogoPulse 3.2s ease-in-out infinite;display:inline-block}
+#page-dashboard .dashboard-title h2{ text-shadow:0 0 4px #fff8,0 0 10px #28e6b3,0 0 20px #00b982,0 3px 5px #000b}
+@keyframes janaralLogoPulse{0%,100%{filter:drop-shadow(0 0 4px #00d99b)}50%{filter:drop-shadow(0 0 10px #00ffc3) drop-shadow(0 0 20px #00b981)}}
+@media(prefers-reduced-motion:reduce){header h1{animation:none}}
 </style>
-
-
-<style id="scroll-only-requested-four-cards">
-/* Scroll is intentionally enabled only on the four requested report cards. */
-#page-reports .panel:has(> #dateReport),
-#page-reports .panel:has(> #weekdayBestSetupReport),
-#page-reports .panel:has(> #setupHoldingReport),
-#page-rules .panel:has(> #ruleDateReport){
-  max-height:380px;
-  overflow-y:auto;
-  overflow-x:auto;
-  overscroll-behavior:contain;
-  scrollbar-width:thin;
-  scrollbar-color:#4b83ad #102238;
-}
-#page-reports .panel:has(> #dateReport)::-webkit-scrollbar,
-#page-reports .panel:has(> #weekdayBestSetupReport)::-webkit-scrollbar,
-#page-reports .panel:has(> #setupHoldingReport)::-webkit-scrollbar,
-#page-rules .panel:has(> #ruleDateReport)::-webkit-scrollbar{width:9px;height:9px}
-#page-reports .panel:has(> #dateReport)::-webkit-scrollbar-thumb,
-#page-reports .panel:has(> #weekdayBestSetupReport)::-webkit-scrollbar-thumb,
-#page-reports .panel:has(> #setupHoldingReport)::-webkit-scrollbar-thumb,
-#page-rules .panel:has(> #ruleDateReport)::-webkit-scrollbar-thumb{background:#4b83ad;border-radius:9px}
-@media(max-width:700px){
- #page-reports .panel:has(> #dateReport),
- #page-reports .panel:has(> #weekdayBestSetupReport),
- #page-reports .panel:has(> #setupHoldingReport),
- #page-rules .panel:has(> #ruleDateReport){max-height:62vh}
-}
-</style>
-
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="theme-color" content="#0b111e">
-
-
-<style id="janaral-logo-header">
-.brand-header{display:flex;align-items:center;gap:12px}
-.brand-header img{width:48px;height:48px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,190,55,.55)}
-@media(max-width:480px){.brand-header img{width:40px;height:40px}}
-</style>
-
-<style id="trading-notebook-styles">
-#page-notebook .notebook-form{padding:clamp(14px,2vw,22px);background:linear-gradient(145deg,#10263d,#0b1b2d);border-color:#28506b}
-#page-notebook .notebook-section{margin:14px 0;padding:16px;border:1px solid #294b68;border-radius:13px;background:#0c1c2e}
-#page-notebook .notebook-section h3{margin:0 0 12px}
-#page-notebook textarea{width:100%;max-width:100%;min-height:84px;resize:vertical;background:#091626;color:#f4f7fb;border:1px solid #2a405d;border-radius:9px;padding:12px;font:inherit}
-#page-notebook .notebook-section>label{display:block;margin:8px 0;color:#b7c8db;font-size:12px;font-weight:700}
-#page-notebook .notebook-table{min-width:650px}
-@media(max-width:760px){#page-notebook .notebook-section{padding:12px}#page-notebook .topline{align-items:flex-start}}
-
-#page-notebook .auto-plan-filters{background:linear-gradient(135deg,#102b3a,#102238);border-color:#28566a;margin-bottom:16px}
-#page-notebook .auto-plan-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px}
-#page-notebook .auto-plan-live-label{font-size:11px;color:#7ee6b8;border:1px solid #246c55;border-radius:30px;padding:7px 11px}
-#page-notebook .auto-plan-metrics{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:14px}
-#page-notebook .auto-plan-metric{background:linear-gradient(145deg,#132d42,#0d1d30);border-color:#25465e}
-#page-notebook .auto-plan-metric h2{margin:8px 0 3px;font-size:25px}
-#page-notebook .auto-recommended-panel{border-color:#267457;background:linear-gradient(145deg,#102c2b,#102238);margin-bottom:14px}
-#page-notebook .auto-plan-detail-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-#page-notebook .auto-plan-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(145,170,195,.15)}
-#page-notebook .auto-plan-row:last-child{border-bottom:0}
-#page-notebook .auto-plan-row-right{text-align:right;display:flex;flex-direction:column;gap:3px}
-@media(max-width:600px){#page-notebook .auto-plan-section-title{align-items:flex-start;flex-direction:column}#page-notebook .auto-plan-row{align-items:flex-start}}
-</style>
-
-<style id="janaral-shadow-pulse-effects">
-/* Subtle shadow glow for dashboard emojis and headings */
-.metric-emoji,.demo-icon,.nav-icon,.card-icon,.section-icon{
-  filter:drop-shadow(0 0 5px rgba(110,190,255,.62)) drop-shadow(0 2px 5px rgba(0,0,0,.55));
-  transform:translateZ(0);
-}
-.metric-emoji{font-size:1.65em!important;line-height:1.1;vertical-align:middle}
-.demo-icon{filter:drop-shadow(0 0 6px rgba(16,223,170,.65)) drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-/* Headline glow, including the main website title */
-header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
-.page-title,.page-heading,h2.section-title,.panel h3{
-  text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 7px rgba(105,180,255,.38);
-}
-/* Gentle pulse glow on the website logo only */
-.brand-header img{
-  animation:janaralLogoPulse 2.8s ease-in-out infinite;
-  box-shadow:0 0 7px rgba(255,190,55,.42),0 0 14px rgba(255,190,55,.20);
-}
-@keyframes janaralLogoPulse{
-  0%,100%{filter:drop-shadow(0 0 3px rgba(255,190,55,.35));box-shadow:0 0 6px rgba(255,190,55,.35),0 0 12px rgba(255,190,55,.16)}
-  50%{filter:drop-shadow(0 0 10px rgba(255,190,55,.82));box-shadow:0 0 12px rgba(255,190,55,.75),0 0 23px rgba(255,190,55,.38)}
-}
-@media(prefers-reduced-motion:reduce){.brand-header img{animation:none}}
-</style>
-
-<style id="janaral-multicolor-card-headings">
-/* Card design inspired by the supplied Neon/Shadow/Pulse reference: distinct colored title strips. */
-#app .page .metric{border:1px solid rgba(105,190,255,.42)!important;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 10px rgba(80,170,255,.12)!important}
-#app .page .metric>p{display:flex;align-items:center;gap:8px;min-height:38px;margin:-19px -19px 13px!important;padding:9px 13px!important;border-radius:14px 14px 9px 9px;color:#fff!important;font-size:11px!important;font-weight:800!important;letter-spacing:.45px;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 7px currentColor;box-shadow:inset 0 -1px 0 #ffffff38,0 3px 12px #0005}
-#app .page .metric:nth-child(5n+1)>p{background:linear-gradient(100deg,#087cf0,#05c7d9);box-shadow:0 0 12px #00cfff88,inset 0 -1px 0 #ffffff55}
-#app .page .metric:nth-child(5n+2)>p{background:linear-gradient(100deg,#b87908,#f5c51b);box-shadow:0 0 12px #ffc92888,inset 0 -1px 0 #ffffff55}
-#app .page .metric:nth-child(5n+3)>p{background:linear-gradient(100deg,#a21bea,#ed38b8);box-shadow:0 0 12px #d72dff88,inset 0 -1px 0 #ffffff55}
-#app .page .metric:nth-child(5n+4)>p{background:linear-gradient(100deg,#087d50,#19c77a);box-shadow:0 0 12px #19d98b88,inset 0 -1px 0 #ffffff55}
-#app .page .metric:nth-child(5n)>p{background:linear-gradient(100deg,#bd3d21,#f07825);box-shadow:0 0 12px #ff762888,inset 0 -1px 0 #ffffff55}
-#app .page .metric>p .metric-emoji{font-size:1.9em!important;filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 2px 3px #0008)}
-#app .page .panel:not(.chart-panel){border-color:#355373;box-shadow:0 12px 28px #0005,0 0 9px rgba(90,160,255,.10)}
-#app .page .panel>h3,#app .page .chart-panel>h3{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;padding:9px 14px!important;margin:0 0 14px!important;border:1px solid #4bb9ff;border-radius:11px;background:linear-gradient(100deg,#075e9f,#087dba 55%,#244b9b);color:#fff!important;text-shadow:0 1px 3px #000,0 0 8px #54caff!important;box-shadow:0 0 9px #16bfff88,0 4px 12px #0006,inset 0 1px 0 #ffffff55;font-size:clamp(14px,1.2vw,18px)!important}
-#app .page .panel:nth-of-type(5n+2)>h3{background:linear-gradient(100deg,#855000,#d28a08 55%,#805100);border-color:#ffd24c;text-shadow:0 0 8px #ffd24c!important;box-shadow:0 0 10px #ffc92888,0 4px 12px #0006}
-#app .page .panel:nth-of-type(5n+3)>h3{background:linear-gradient(100deg,#64129a,#a51bc2 55%,#6e1b9d);border-color:#e879ff;text-shadow:0 0 8px #e879ff!important;box-shadow:0 0 10px #d72dff88,0 4px 12px #0006}
-#app .page .panel:nth-of-type(5n+4)>h3{background:linear-gradient(100deg,#075b3d,#0b9a68 55%,#075b3d);border-color:#4de6a4;text-shadow:0 0 8px #4de6a4!important;box-shadow:0 0 10px #19d98b88,0 4px 12px #0006}
-#app .page .panel:nth-of-type(5n)>h3{background:linear-gradient(100deg,#852b18,#d34b20 55%,#813019);border-color:#ff9864;text-shadow:0 0 8px #ff9864!important;box-shadow:0 0 10px #ff762888,0 4px 12px #0006}
-@media(max-width:600px){#app .page .metric>p{margin:-13px -13px 10px!important;padding:8px 10px!important;font-size:10px!important}#app .page .panel>h3,#app .page .chart-panel>h3{white-space:normal}}
-</style>
-
-
-<style id="janaral-thin-neon-outline-all-cards">
-/* Thin glowing perimeter only: no thick title bars or heavy card borders. */
-#app .page .metric,
-#app .page .panel,
-#app .page .chart-panel,
-#app .page .cards > .card,
-#app .page .rule-check-card,
-#app .page .review-card,
-#app .page .auto-plan-section,
-#app .page .auto-plan-card {
-  position:relative;
-  border:1px solid rgba(95,190,255,.26)!important;
-  box-shadow:0 0 5px rgba(65,180,255,.18), inset 0 0 3px rgba(65,180,255,.07), 0 8px 22px rgba(0,0,0,.28)!important;
-}
-/* Colored, hairline-like glow around each card; keep the center/background unchanged. */
-#app .page .metric:nth-child(5n+1), #app .page .panel:nth-of-type(5n+1), #app .page .chart-panel:nth-of-type(5n+1){--edge:#20dfff;--edge-rgb:32,223,255}
-#app .page .metric:nth-child(5n+2), #app .page .panel:nth-of-type(5n+2), #app .page .chart-panel:nth-of-type(5n+2){--edge:#ffd34e;--edge-rgb:255,211,78}
-#app .page .metric:nth-child(5n+3), #app .page .panel:nth-of-type(5n+3), #app .page .chart-panel:nth-of-type(5n+3){--edge:#e879ff;--edge-rgb:232,121,255}
-#app .page .metric:nth-child(5n+4), #app .page .panel:nth-of-type(5n+4), #app .page .chart-panel:nth-of-type(5n+4){--edge:#4de6a4;--edge-rgb:77,230,164}
-#app .page .metric:nth-child(5n), #app .page .panel:nth-of-type(5n), #app .page .chart-panel:nth-of-type(5n){--edge:#ff9864;--edge-rgb:255,152,100}
-#app .page .metric, #app .page .panel, #app .page .chart-panel{border-color:rgba(var(--edge-rgb,100,190,255),.42)!important;box-shadow:0 0 6px rgba(var(--edge-rgb,100,190,255),.22),0 0 13px rgba(var(--edge-rgb,100,190,255),.10),inset 0 0 3px rgba(var(--edge-rgb,100,190,255),.08),0 8px 22px rgba(0,0,0,.28)!important}
-/* Metric labels: transparent background, individually colored text and soft glow. */
-#app .page .metric>p{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 10px!important;color:var(--edge,#65dfff)!important;text-shadow:0 0 5px rgba(var(--edge-rgb,100,190,255),.55),0 1px 2px #000!important}
-#app .page .metric>p .metric-emoji{filter:drop-shadow(0 0 5px var(--edge,#65dfff)) drop-shadow(0 2px 3px #0008)!important}
-/* Headings across every page, including Admin: colored text, no filled heading strip. */
-#app .page .panel>h3,
-#app .page .chart-panel>h3,
-#app .page .panel h2:not(.metric h2),
-#app .page .section-title,
-#app .page .page-title,
-#app .page .page-heading{
-  color:var(--edge,#65dfff)!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  text-shadow:0 0 5px rgba(var(--edge-rgb,100,190,255),.58),0 1px 2px #000!important;
-}
-/* Cards nested inside other cards also get a fine colored edge. */
-#app .page .cards>.metric:nth-child(5n+1),#app .page .panel .cards>.metric:nth-child(5n+1){--edge:#20dfff;--edge-rgb:32,223,255}
-#app .page .cards>.metric:nth-child(5n+2),#app .page .panel .cards>.metric:nth-child(5n+2){--edge:#ffd34e;--edge-rgb:255,211,78}
-#app .page .cards>.metric:nth-child(5n+3),#app .page .panel .cards>.metric:nth-child(5n+3){--edge:#e879ff;--edge-rgb:232,121,255}
-#app .page .cards>.metric:nth-child(5n+4),#app .page .panel .cards>.metric:nth-child(5n+4){--edge:#4de6a4;--edge-rgb:77,230,164}
-#app .page .cards>.metric:nth-child(5n),#app .page .panel .cards>.metric:nth-child(5n){--edge:#ff9864;--edge-rgb:255,152,100}
-@media(prefers-reduced-motion:no-preference){#app .page .metric,#app .page .panel,#app .page .chart-panel{transition:box-shadow .2s ease,border-color .2s ease}#app .page .metric:hover,#app .page .panel:hover,#app .page .chart-panel:hover{box-shadow:0 0 8px rgba(var(--edge-rgb,100,190,255),.34),0 0 17px rgba(var(--edge-rgb,100,190,255),.16),inset 0 0 4px rgba(var(--edge-rgb,100,190,255),.1),0 8px 22px rgba(0,0,0,.3)!important}}
-@media(max-width:600px){#app .page .metric>p{font-size:11px!important}}
-</style>
-
 </head>
 <body>
-<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
+<header><div><h1>THE JANARAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span></div><button id="logout" class="secondary">Logout</button></div></header>
 <main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
-<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JANARAL%20TRADE%20(1).apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
-  <div class="demo-heading"><h2>🚀 Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JOURNAL TRADE</strong> can do for you — sample preview only</p></div>
+<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JANARAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JANARAL%20TRADE.apk" download="THE-JANARAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
+  <div class="demo-heading"><h2>🚀 Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JANARAL TRADE</strong> can do for you — sample preview only</p></div>
   <div class="demo-grid">
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">📊</span><h3>Dashboard</h3></div><p>Track overall performance with clear charts and key metrics.</p><div class="demo-mini"><div class="demo-bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:66%"></i></div><div class="demo-stat">WIN RATE<br><b>68.5%</b><br>NET P&amp;L <b>+₹8,450</b></div></div><button class="demo-btn" data-demo="Dashboard">View Demo →</button></article>
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">🏆</span><h3>Setup &amp; Day Reports</h3></div><p>Find your strongest setup and most profitable weekdays.</p><div class="demo-mini"><div class="demo-stat">Monday&nbsp; <b>MS1&nbsp; 60%</b><br>Tuesday&nbsp; <b>MS2&nbsp; 70%</b><br>Wednesday&nbsp; <b>JD&nbsp; 65%</b></div></div><button class="demo-btn" data-demo="Setup & Day Reports">View Demo →</button></article>
@@ -671,23 +399,22 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">📈</span><h3>Analytics</h3></div><p>Understand P&amp;L trends and compare your markets.</p><div class="demo-mini"><div class="demo-bars"><i style="height:25%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:72%"></i><i style="height:94%"></i></div></div><button class="demo-btn" data-demo="Analytics">View Demo →</button></article>
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">⭐</span><h3>And Much More...</h3></div><p>Multi-market tracking, custom rules and trade editing.</p><div class="demo-mini"><div class="demo-stat">✓ Edit / Delete Trades<br>✓ Custom Rules<br>✓ NIFTY · BTC · GOLD</div></div><button class="demo-btn" data-demo="More Features">View Demo →</button></article>
   </div>
-  <p class="demo-foot">Start Your Trading Journey with THE JOURNAL TRADE Today!</p>
+  <p class="demo-foot">Start Your Trading Journey with THE JANARAL TRADE Today!</p>
 </section>
 <div class="demo-modal" id="demoModal"><div class="demo-modal-card"><button class="secondary demo-modal-close" id="demoModalClose">✕</button><div class="kicker">SAMPLE PREVIEW</div><h3 id="demoModalTitle">Demo</h3><p id="demoModalText">This is sample information only.</p><small class="muted">यह केवल Demo data है। आपका असली trading data सुरक्षित रहेगा और यहाँ नहीं दिखेगा।</small></div></div>
 
 </section>
 
 <section id="app" class="hidden">
-<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="entry">✏️ Trade Entry</button><button data-page="journal">📖 Trading Journal</button><button data-page="notebook">🤖 Auto Trading Plan</button><button data-page="reports">📊 Setup & Day Reports</button><button data-page="rules">🛡️ Rules Dashboard</button><button data-page="mistakes">⚠️ Mistake Dashboard</button><button data-page="setups">⚙️ My Setups</button><button data-page="subscription">💳 Subscription</button><button data-page="training">🎬 Training Videos</button><button data-page="admin" id="adminNav" class="hidden">🛠 Admin Panel</button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>🐂</span><span>🐻</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">📈　💹　🎯</div></div></aside><div class="app-content">
+<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="entry">✏️ Trade Entry</button><button data-page="journal">📖 Trading Journal</button><button data-page="reports">📊 Setup & Day Reports</button><button data-page="rules">🛡️ Rules Dashboard</button><button data-page="mistakes">⚠️ Mistake Dashboard</button><button data-page="setups">⚙️ My Setups</button><button data-page="subscription">💳 Subscription</button><button data-page="admin" id="adminNav" class="hidden">🛠 Admin Panel</button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>🐂</span><span>🐻</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">📈　💹　🎯</div></div></aside><div class="app-content">
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
-<div class="cards"><div class="metric"><p><span class="metric-emoji">📶</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">🏆</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">❌</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">🎯</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">💰</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">🛡️</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
+<div class="cards"><div class="metric"><p><span class="metric-emoji">📶</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">🏆</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">❌</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">🎯</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">💰</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div></div>
 <div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide"><h3>Daily P&amp;L Trend</h3><p>Daily net result based on saved trades</p><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div></div>
 <div class="summary-grid"><div class="panel"><h3>Market Summary</h3><div id="marketSummary"></div></div><div class="panel"><h3>Recent Performance</h3><div id="recentSummary"></div></div></div></section>
 <section id="page-entry" class="page"><h2 id="formTitle">Add New Trade</h2><form id="tradeForm"><input type="hidden" id="editId"><div class="grid"><div class="field"><label>Market</label><select id="marketType"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label>Index / Asset</label><select id="instrument"><option>SENSEX</option><option>NIFTY</option><option>BANK NIFTY</option><option>BITCOIN</option><option>GOLD</option></select></div><div class="field"><label id="tradeTypeLabel">CALL / PUT</label><select id="tradeType"><option value="">Not applicable</option><option value="CALL">CALL</option><option value="PUT">PUT</option></select></div><div class="field"><label>Setup</label><input id="setup" list="setupOptions" placeholder="9:20, MS1, MS2, JD, GOLDEN" required><datalist id="setupOptions"></datalist></div><div class="field"><label>Date (DD / MM / YYYY) — default today</label><div class="date-parts"><select id="tradeDay" aria-label="Day" required><option value="">Day</option></select><select id="tradeMonth" aria-label="Month" required><option value="">Month</option></select><select id="tradeYear" aria-label="Year" required><option value="">Year</option></select></div><input type="hidden" id="tradeDate"></div><div class="field"><label>Entry Time</label><input type="time" id="entryTime"></div><div class="field"><label>Exit Time</label><input type="time" id="exitTime"></div><div class="field"><label>Entry Price</label><input type="number" id="entryPrice" step="any" required></div><div class="field"><label>Exit Price</label><input type="number" id="exitPrice" step="any" required></div><div class="field"><label>Risk (₹) — Auto</label><input type="number" id="entryRisk" min="0" step="any" placeholder="Auto calculated" readonly></div><div class="field"><label>Reward (₹) — Auto</label><input type="number" id="entryReward" min="0" step="any" placeholder="Auto calculated" readonly></div><div class="field"><label>Quantity</label><input type="number" id="quantity" min="0.00000001" step="any" required></div><div class="field"><label>Stop Loss Price</label><input type="number" id="stopLossPrice" step="any" placeholder="Stop loss price"></div><div class="field"><label>MARKET-OP (Gap points)</label><input type="number" id="marketOp" step="any" placeholder="Opening gap points"></div><div class="field"><label for="tradeScreenshot">Trade Screenshot (Candle / Price Move)</label><button type="button" class="upload-trigger" id="tradeScreenshotButton">📷 Choose Screenshot / फोटो चुनें</button><input type="file" id="tradeScreenshot" accept="image/*" aria-label="Choose trade screenshot" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><small class="muted">Mobile par yahan tap karke Gallery ya Camera se photo select karein · JPG, PNG ya WEBP · Max 5 MB</small><div id="tradeScreenshotPreview" class="muted" style="font-size:12px"></div></div></div><p class="muted" id="entryRiskRewardRatio" style="margin:8px 0 4px">Risk : Reward —</p><div class="panel rule-panel" style="margin-top:16px"><div class="rule-heading"><div><div class="kicker">TRADE DISCIPLINE</div><h3>Pre-Trade &amp; Execution Checklist</h3><p class="muted rule-help">Har trade save karte waqt slider set karein. Wrong rule mein galti ka %, Correct rule mein follow kiya gaya %.</p></div></div><div class="rule-list" id="entryRules"></div><div class="rule-footer"><span class="muted">Trade discipline score (auto)</span><div class="score-pill" id="entryDisciplineScore">Discipline: 100%</div></div></div>
 <div class="rule-panel mistake-entry-panel" style="margin-top:14px">
  <div class="rule-heading"><div><div class="kicker">TRADE LEARNING</div><h3>⚠️ Mistake</h3><p class="muted rule-help">Mistake Dashboard mein apni personal mistakes add karein. Yahan trade ke liye mistake select karein.</p></div></div>
  <div id="entryMistakes" class="rule-list"></div>
- <div id="entryMistakeScore" class="score-pill" style="display:inline-flex;margin:10px 0">Mistake Percentage: 0%</div>
  <div id="entryMistakesEmpty" class="muted" style="display:none;padding:10px 0">Abhi koi mistake add nahi hai. Mistake Dashboard par jaakar mistake add karein.</div>
 </div>
 <div class="actions"><button type="submit" id="saveButton">Save Trade</button><button type="button" id="cancelEdit" class="secondary hidden">Cancel Edit</button></div></form><div id="tradeMessage" class="notice hidden"></div></section>
@@ -695,10 +422,10 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 <section id="page-reports" class="page"><h2>Setup-wise &amp; Day-wise Reports</h2><div class="report-grid"><div class="panel"><h3>Setup-wise P&amp;L</h3><div id="setupReport"></div></div><div class="panel"><h3>Date-wise Trades &amp; P&amp;L</h3><div id="dateReport"></div></div><div class="panel"><h3>Weekday-wise P&amp;L</h3><div id="dayReport"></div></div><div class="panel"><h3>🏆 Weekday-wise Best Setup</h3><p class="muted">Har weekday par sabse zyada trades kis setup mein liye gaye aur total trades mein unka percentage kitna raha.</p><div id="weekdayBestSetupReport"></div></div><div class="panel"><h3>Setup-wise Holding Time</h3><p class="muted">Har setup par total, average, minimum aur maximum holding duration</p><div id="setupHoldingReport"></div></div></div></section>
 <section id="page-rules" class="page">
 <div class="topline"><div><div class="kicker">DISCIPLINE & RULE ANALYTICS</div><h2>Rules Performance</h2><p class="muted">Trade Entry mein save kiye gaye rule percentages ka date-wise analysis.</p></div><button type="button" class="secondary" onclick="renderRulesDashboard()">Refresh</button></div>
-<div class="panel" style="margin:14px 0"><div class="topline"><div><h3>⚙️ My Personal Rules</h3><p class="muted">Yahan Correct Rules aur Wrong Rules alag add karein. Personal Mistakes Mistake Dashboard mein alag rahengi.</p></div></div><div class="grid"><div class="field"><label>Rule ka naam</label><input id="customRuleText" placeholder="Jaise: Stop loss follow karna"></div><div class="field"><label>Rule Category</label><select id="customRuleType"><option value="good">✅ Correct Rule</option><option value="wrong">❌ Wrong Rule</option></select></div></div><div class="actions"><button type="button" id="addCustomRule">➕ Add Rule</button><button type="button" class="secondary" id="cancelCustomRule" style="display:none">Cancel Edit</button></div><div id="customRulesList" style="margin-top:12px"></div></div>
-<div class="panel" style="margin:14px 0"><h3>📅 Analysis Filters</h3><div class="grid"><div class="field"><label>From Date</label><input type="date" id="rulesFromDate"></div><div class="field"><label>To Date</label><input type="date" id="rulesToDate"></div><div class="field"><label>Rule Category</label><select id="rulesCategoryFilter"><option value="ALL">All Rules</option><option value="good">Correct Rules</option><option value="wrong">Wrong Rules</option></select></div></div></div>
-<div class="cards rules-summary-cards"><div class="metric"><p>🏆 Sabse Achha Follow Kiya Rule</p><h2 id="rulesBestSetup">—</h2></div></div>
-<div class="chart-grid"><div class="chart-panel"><h3>Rule-wise Percentage</h3><p>Correct rules: followed %. Wrong rules: mistake %.</p><div class="chart-wrap"><canvas id="rulePerformanceChart"></canvas></div></div><div class="chart-panel"><h3>Date-wise Rule Following</h3><p>Selected date range mein saved final Discipline % ka average.</p><div class="chart-wrap"><canvas id="ruleMistakeTrendChart"></canvas></div></div></div>
+<div class="panel" style="margin:14px 0"><div class="topline"><div><h3>⚙️ My Personal Rules</h3><p class="muted">Wrong = galti ka percentage, Correct = rule follow karne ka percentage.</p></div></div><div class="grid"><div class="field"><label>Rule ka naam</label><input id="customRuleText" placeholder="Jaise: Stop loss follow karna"></div><div class="field"><label>Rule category</label><select id="customRuleType"><option value="mistake">❌ Wrong — Galti</option><option value="good">✅ Correct — Sahi behaviour</option></select></div></div><div class="actions"><button type="button" id="addCustomRule">➕ Add Rule</button><button type="button" class="secondary" id="cancelCustomRule" style="display:none">Cancel Edit</button></div><div id="customRulesList" style="margin-top:12px"></div></div>
+<div class="panel" style="margin:14px 0"><h3>📅 Analysis Filters</h3><div class="grid"><div class="field"><label>From Date</label><input type="date" id="rulesFromDate"></div><div class="field"><label>To Date</label><input type="date" id="rulesToDate"></div><div class="field"><label>Rule Category</label><select id="rulesCategoryFilter"><option value="ALL">All Rules</option><option value="mistake">Wrong — Galti</option><option value="good">Correct — Followed</option></select></div></div></div>
+<div class="cards rules-summary-cards"><div class="metric"><p>⚠️ Sabse Zyada Ki Gayi Galti</p><h2 id="rulesMistakes">—</h2></div><div class="metric"><p>🏆 Sabse Achha Follow Kiya Rule</p><h2 id="rulesBestSetup">—</h2></div></div>
+<div class="chart-grid"><div class="chart-panel"><h3>Rule-wise Percentage</h3><p>Correct rules: followed %. Wrong rules: mistake %.</p><div class="chart-wrap"><canvas id="rulePerformanceChart"></canvas></div></div><div class="chart-panel"><h3>Date-wise Mistakes</h3><p>Selected date range mein galti ka percentage.</p><div class="chart-wrap"><canvas id="ruleMistakeTrendChart"></canvas></div></div></div>
 <div class="panel" style="margin:14px 0"><h3>Rule-wise Performance Details</h3><div id="rulePerformanceReport"></div></div><div class="panel" style="margin:14px 0"><h3>Date-wise Rule Review</h3><div id="ruleDateReport"></div></div></section>
 <section id="page-mistakes" class="page">
 <div class="mistake-dashboard-heading"><div class="kicker">TRADING BEHAVIOUR ANALYTICS</div><h2>⚠️ Mistake Dashboard</h2><p>Aapki personal mistakes, unki frequency aur P&amp;L analysis ek jagah.</p></div>
@@ -721,18 +448,6 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 <div id="setupManagerMessage" class="notice hidden"></div><div id="mySetupList"></div>
 </div></section>
 
-<section id="page-notebook" class="page auto-plan-page">
-<div class="topline"><div><div class="kicker">PERSONAL DATA-DRIVEN MARKET GUIDE</div><h2>🤖 Auto Trading Plan</h2><p class="muted">Weekday aur market select karein. Aapke apne saved trades, selected rules aur mistakes se plan taiyar hoga.</p></div><button type="button" class="secondary" id="refreshAutoPlan">↻ Refresh Plan</button></div>
-<div class="panel auto-plan-filters"><div class="grid"><div class="field"><label for="autoPlanDay">Trading Day</label><select id="autoPlanDay"><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option><option value="Saturday">Saturday</option><option value="Sunday">Sunday</option></select></div><div class="field"><label for="autoPlanMarket">Market</label><select id="autoPlanMarket"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label for="autoPlanInstrument">Index / Asset</label><select id="autoPlanInstrument"><option value="ALL">All instruments</option></select></div></div><p class="muted" style="font-size:12px;margin:8px 0 0">Indian Market mein SENSEX, NIFTY, BANKNIFTY aur aapke records mein maujood har index ka analysis alag hoga.</p></div>
-<div class="auto-plan-section-title"><div><div class="kicker">YOUR SELECTED DAY</div><h3 id="autoPlanHeading">Monday Trading Plan</h3></div><span class="auto-plan-live-label">Historical Data Analysis</span></div>
-<div id="autoPlanSummary" class="grid auto-plan-metrics"></div>
-<div class="panel auto-recommended-panel"><div class="topline"><div><div class="kicker">PERFORMANCE BASED RANKING</div><h3>🏆 Recommended Setups</h3><p class="muted">Selected weekday + selected index ke purane trades ke basis par.</p></div></div><div id="autoSetupRecommendations"></div></div>
-<div class="grid auto-plan-detail-grid"><div class="panel"><h3>✅ Today Follow Rules</h3><p class="muted">Aapke banaye hue aur selected weekday/instrument ke trades mein select kiye gaye rules.</p><div id="autoRuleRecommendations"></div></div><div class="panel"><h3>⚠️ Today Avoid Mistakes</h3><p class="muted">Sirf aapki banayi aur Trade Entry mein select ki gayi mistakes.</p><div id="autoMistakeRecommendations"></div></div></div>
-<div class="panel" style="margin-top:14px"><h3>📝 आज का ट्रेडिंग सूचना-पट्ट</h3><p class="muted">आपके पुराने ट्रेडिंग आँकड़ों, चुने हुए नियमों और गलतियों के आधार पर आज की ट्रेडिंग योजना।</p><div id="autoPlanNoticeBoard" class="auto-notice-board"></div></div>
-<div class="panel" style="margin-top:14px"><h3>📸 Recommended Setup — 3 Best Historical Trades</h3><p class="muted">Selected day aur instrument mein top recommended setup ke sabse achhe saved trades. Screenshot wahi dikhega jo aapne trade ke saath upload kiya hai.</p><div id="autoBestTrades" class="grid auto-plan-detail-grid"></div></div>
-<div class="panel" style="margin-top:14px"><h3>📊 Selected Day Performance</h3><div id="autoWeekdayRecommendations"></div></div>
-<p class="muted" style="margin-top:14px;font-size:12px">Yeh salah sirf aapke historical trading records par aadharit hai. Kam trades hone par recommendation ki reliability kam ho sakti hai. Yeh profit guarantee ya live market prediction nahi hai.</p>
-</section>
 <section id="page-subscription" class="page">
  <div class="kicker">MEMBERSHIP</div><h2>Choose Your Subscription</h2><p class="muted">UPI se payment karein. UTR submit karne ke baad admin verify karega.</p>
  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
@@ -740,17 +455,13 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
  <div class="panel"><h3>Quarterly</h3><h2>₹597</h2><p class="muted">90 days</p><button type="button" data-plan="quarterly">Choose Quarterly</button></div>
  <div class="panel"><h3>Yearly</h3><h2>₹2,388</h2><p class="muted">365 days</p><button type="button" data-plan="yearly">Choose Yearly</button></div></div>
  <div class="panel" style="max-width:760px;margin-top:16px"><h3 id="payPlanTitle">UPI Payment</h3><p id="payPlanInfo" class="muted">Pehle plan select karein.</p><div id="paymentQr" style="background:#fff;padding:14px;display:inline-block;border-radius:12px"></div>
- <div class="upi-copy-row"><p><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span></p><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button><span id="upiCopyMessage" class="muted" aria-live="polite"></span></div><div class="field" style="max-width:420px;margin-top:12px"><label for="couponCodeInput">COUPON CODE (OPTIONAL)</label><div class="actions" style="margin-top:0"><input id="couponCodeInput" placeholder="Enter coupon code" style="flex:1;min-width:160px"><button type="button" id="applyCouponBtn">Apply Coupon</button></div><div id="couponMessage" class="muted" aria-live="polite"></div><div id="couponPriceInfo" class="muted"></div></div><p class="muted">QR scan karke selected amount pay karein. Phir UTR number bharein.</p>
+ <div class="upi-copy-row"><p><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span></p><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button><span id="upiCopyMessage" class="muted" aria-live="polite"></span></div><p class="muted">QR scan karke selected amount pay karein. Phir UTR number bharein.</p>
  <form id="paymentSubmitForm"><div class="field"><label>UTR / UPI Transaction ID</label><input id="paymentUtr" required minlength="6" maxlength="40" placeholder="Enter transaction ID"></div><div class="field"><label>Payment Screenshot (optional)</label><input id="paymentProof" type="file" accept="image/png,image/jpeg,image/webp"><small class="muted">JPG / PNG / WEBP · Max 5 MB</small></div><button type="submit" id="paymentSubmitBtn">Submit for Verification</button></form><div id="paymentMessage" class="notice hidden"></div></div>
  <div class="panel" style="margin-top:16px"><h3>Your Subscription</h3><div id="mySubscriptionStatus" class="muted">Loading…</div><h3>Payment History</h3><div id="myPaymentHistory" class="muted">No payment requests.</div></div>
 </section>
-<section id="page-training" class="page"><div class="kicker">LEARN & IMPROVE</div><h2>TRAINING VIDEOS</h2><p class="muted">Website ke current version ke hisaab se training video yahan dekhein.</p><div class="panel" id="trainingVideoPanel"><div id="trainingVideoContent" class="muted">Training video load ho raha hai…</div></div></section>
 <section id="page-admin" class="page"><div class="kicker">OWNER CONTROLS</div><h2>Admin Panel — Payment Verification</h2><p class="muted">UTR ko bank / UPI app mein verify karne ke baad hi approve karein.</p>
  <div class="cards"><div class="metric"><p>Pending</p><h2 id="adminPendingCount">0</h2></div><div class="metric"><p>Approved</p><h2 id="adminApprovedCount">0</h2></div><div class="metric"><p>Rejected</p><h2 id="adminRejectedCount">0</h2></div></div>
- <button type="button" id="refreshAdminPayments">Refresh Payments</button><div id="adminPaymentsList" class="panel" style="margin-top:14px">Loading…</div>
- <div class="panel" style="margin-top:18px"><h3>🎬 TRAINING VIDEO MANAGER</h3><p class="muted">Naya video upload karne par purana video replace ho jayega. Zarurat par video delete bhi kar sakte hain.</p><div class="field"><label for="trainingVideoTitleInput">VIDEO TITLE</label><input id="trainingVideoTitleInput" maxlength="120" placeholder="Jaise: THE JOURNAL TRADE - Complete Guide"></div><div class="field"><label for="trainingVideoFile">UPLOAD / REPLACE VIDEO</label><input id="trainingVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="muted">MP4 / WEBM / OGG / MOV. Behtar playback ke liye MP4 use karein.</small></div><div class="actions"><button type="button" id="saveTrainingVideoBtn">Upload / Replace Video</button><button type="button" class="danger" id="deleteTrainingVideoBtn">Delete Current Video</button></div><div id="trainingAdminMessage" class="notice hidden"></div></div>
- <div class="panel" style="margin-top:18px"><h3>🎟 COUPON CODE MANAGER</h3><p class="muted">Discount percentage set karein. User ko selected plan par utna hi discount milega.</p><input type="hidden" id="couponEditId"><div class="grid"><div class="field"><label for="adminCouponCode">COUPON CODE</label><input id="adminCouponCode" maxlength="40" placeholder="WELCOME20"></div><div class="field"><label for="adminCouponPercent">DISCOUNT PERCENTAGE (%)</label><input id="adminCouponPercent" type="number" min="1" max="100" step="1" placeholder="20"></div></div><div class="actions"><button type="button" id="saveCouponBtn">Save Coupon</button><button type="button" class="secondary" id="cancelCouponEditBtn">Clear / New Coupon</button></div><div id="couponAdminMessage" class="notice hidden"></div><div id="adminCouponsList" style="margin-top:12px">Coupons load ho rahe hain…</div></div>
- <div id="adminMessage" class="notice hidden"></div>
+ <button type="button" id="refreshAdminPayments">Refresh Payments</button><div id="adminPaymentsList" class="panel" style="margin-top:14px">Loading…</div><div id="adminMessage" class="notice hidden"></div>
 </section>
 </div></div>
 </section></main>
@@ -774,14 +485,14 @@ function dayName(t){const raw=String(t.day??'').trim();const names=['Sunday','Mo
 function currentTrades(){const m=$('dashMarket').value,range=$('dashMonth')?.value||'ALL';const now=new Date(),cutoff=new Date(now.getFullYear(),now.getMonth(),1);if(range!=='ALL')cutoff.setMonth(cutoff.getMonth()-(Number(range)-1));const from=`${cutoff.getFullYear()}-${String(cutoff.getMonth()+1).padStart(2,'0')}-01`;const to=localISODate();return trades.filter(t=>matchesMarketFilter(t,m)&&(range==='ALL'||(t.trade_date&&t.trade_date>=from&&t.trade_date<=to)))}
 function populateDashboardMonths(){const el=$('dashMonth');if(!el)return;if(!el.value)el.value='ALL'}
 function chart(id,type,labels,data,label='Net P&L',horizontal=false){if(!window.Chart)return;const el=$(id);if(!el)return;if(chartRefs[id])chartRefs[id].destroy();const isLine=type==='line',isPercent=String(label).includes('%');chartRefs[id]=new Chart(el,{type,data:{labels,datasets:[{label,data,backgroundColor:isLine?'rgba(33,197,139,.18)':data.map((v,i)=>v<0?'rgba(255,98,109,.9)':['rgba(33,197,139,.9)','rgba(98,168,255,.9)','rgba(167,139,250,.9)','rgba(245,158,11,.9)','rgba(45,212,191,.9)','rgba(244,114,182,.9)'][i%6]),borderColor:isLine?'#21c58b':data.map(v=>v>=0?'#21c58b':'#ff626d'),borderWidth:2,borderRadius:7,fill:isLine,tension:.35,pointRadius:isLine?3:0}]},options:{indexAxis:horizontal?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+(isPercent?Number(c.raw).toFixed(1)+'%':money(c.raw))}}},scales:{x:{type:'category',ticks:{color:'#d5e4f5',autoSkip:true,maxRotation:0,callback:function(value){return horizontal?'₹'+Number(this.getLabelForValue(value)).toLocaleString('en-IN'):this.getLabelForValue(value)}},grid:{color:'rgba(160,180,205,.12)'}},y:{beginAtZero:true,ticks:{color:'#f0d9ff',font:{weight:'700',size:11},callback:function(value){return horizontal?labels[value]??value:(isPercent?Number(value).toFixed(0)+'%':'₹'+Number(value).toLocaleString('en-IN'))}},grid:{color:'rgba(160,180,205,.08)'}}}}})}
-function renderDashboard(){populateDashboardMonths();const a=currentTrades(),wins=a.filter(t=>pnl(t)>0).length,losses=a.filter(t=>pnl(t)<0).length,net=a.reduce((s,t)=>s+pnl(t),0);$('total').textContent=a.length;$('wins').textContent=wins;$('losses').textContent=losses;$('rate').textContent=(a.length?wins/a.length*100:0).toFixed(1)+'%';$('netPnl').textContent=money(net);$('netPnl').className=net>=0?'green':'red';const disciplineTrades=a.filter(t=>{const r=getReview(t.id);return r&&Object.keys(r).length>0&&(r.discipline!==undefined||GOOD_RULES().length||WRONG_RULES().length||MISTAKE_RULES().length)});const avgDiscipline=disciplineTrades.length?disciplineTrades.reduce((sum,t)=>sum+disciplineFromData(getReview(t.id)),0)/disciplineTrades.length:null;if($('dashboardDiscipline'))$('dashboardDiscipline').textContent=avgDiscipline===null?'—':avgDiscipline.toFixed(1)+'%';
+function renderDashboard(){populateDashboardMonths();const a=currentTrades(),wins=a.filter(t=>pnl(t)>0).length,losses=a.filter(t=>pnl(t)<0).length,net=a.reduce((s,t)=>s+pnl(t),0);$('total').textContent=a.length;$('wins').textContent=wins;$('losses').textContent=losses;$('rate').textContent=(a.length?wins/a.length*100:0).toFixed(1)+'%';$('netPnl').textContent=money(net);$('netPnl').className=net>=0?'green':'red';
 const setups={};a.forEach(t=>{const k=t.setup||'Unknown';setups[k]=(setups[k]||0)+pnl(t)});const se=Object.entries(setups).sort((x,y)=>y[1]-x[1]);chart('setupChart','bar',se.map(x=>x[0]),se.map(x=>x[1]),'Net P&L',false);
 const order=['Monday','Tuesday','Wednesday','Thursday','Friday'],days={};a.forEach(t=>{const d=dayName(t);days[d]=(days[d]||0)+pnl(t)});chart('dayChart','bar',order,order.map(d=>days[d]||0));
 const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateMap[d]||0)+pnl(t)});const dates=Object.keys(dateMap).sort();chart('trendChart','line',dates,dates.map(d=>dateMap[d]),'Daily P&L');
 const ms=['INDIAN','BITCOIN','GOLD'],mv=ms.map(m=>a.filter(t=>market(t)===m).reduce((s,t)=>s+pnl(t),0));chart('marketChart','bar',['Indian Market','Bitcoin','Gold'],mv);
 const monthly={};a.forEach(t=>{const k=String(t.trade_date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(k))monthly[k]=(monthly[k]||0)+pnl(t)});const mkeys=Object.keys(monthly).sort();chart('monthlyPnlChart','bar',mkeys.map(k=>new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})),mkeys.map(k=>monthly[k]),'Monthly Net P&L');const selected=$('dashMonth').value,selectedTrades=a,selectedNet=selectedTrades.reduce((sum,t)=>sum+pnl(t),0),monthLabel=selected==='ALL'?'All available data':`Last ${selected} month${selected==='1'?'':'s'}`;$('selectedMonthSummary').innerHTML=`<div><strong>${esc(monthLabel)}</strong> · ${selectedTrades.length} trades · <b class=\"${selectedNet>=0?'green':'red'}\">${money(selectedNet)}</b></div><div style=\"margin-top:4px\">Winning: ${selectedTrades.filter(t=>pnl(t)>0).length} · Losing: ${selectedTrades.filter(t=>pnl(t)<0).length}</div>`;
 $('marketSummary').innerHTML=ms.map(m=>{const list=a.filter(t=>market(t)===m),v=list.reduce((s,t)=>s+pnl(t),0);return `<div class="statline"><span>${marketBadge({market_category:m})}</span><b class="${v>=0?'green':'red'}">${money(v)} · ${list.length} trades</b></div>`}).join('');const recent=[...a].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||'')).slice(0,5);$('recentSummary').innerHTML=recent.length?recent.map(t=>`<div class="statline"><span>${esc(t.trade_date)} · ${setupBadge(t.setup)}</span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`).join(''):'<p class="muted">No trades yet.</p>'}
-function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='notebook')loadNotebookPlans();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='mistakes')renderMistakeDashboard();if(name==='entry'&&$('editId').value==='')renderEntryMistakes([]);if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin'){loadAdminPayments();loadAdminCoupons();loadTrainingVideo();}if(name==='training')loadTrainingVideo();if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
+function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='mistakes')renderMistakeDashboard();if(name==='entry'&&$('editId').value==='')renderEntryMistakes([]);if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin')loadAdminPayments();if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('dashMarket').addEventListener('change',renderDashboard);$('dashMonth').addEventListener('change',renderDashboard);
 function filtered(){const m=$('filterMarket').value,setup=$('filterSetup')?.value||'ALL',from=$('fromDate').value,to=$('toDate').value,q=$('searchText').value.trim().toLowerCase(),d=$('filterDay')?.value||'ALL';return trades.filter(t=>matchesMarketFilter(t,m)&&(setup==='ALL'||String(t.setup||'')===setup)&&(!from||t.trade_date>=from)&&(!to||t.trade_date<=to)&&(d==='ALL'||dayName(t)===d)&&(!q||`${t.setup||''} ${asset(t)} ${market(t)}`.toLowerCase().includes(q)))}
@@ -805,9 +516,6 @@ function ruleEmoji(label,type){
  const found=map.find(([re])=>re.test(t));return found?found[1]:(type==='mistake'?'⚠️':'✅');
 }
 function refreshUserRules(){REVIEW_RULES=loadCustomRules();}
-function GOOD_RULES(){return REVIEW_RULES.filter(r=>r.type==='good')}
-function WRONG_RULES(){return REVIEW_RULES.filter(r=>r.type==='wrong')}
-function MISTAKE_RULES(){return REVIEW_RULES.filter(r=>r.type==='mistake')}
 async function getVerifiedUserId(){
  const {data,error}=await client.auth.getUser();
  if(error||!data?.user?.id)throw new Error('Login session verify nahi ho paya. Logout karke dobara Login karein.');
@@ -826,71 +534,49 @@ async function syncCustomRules(){
 }
 function allRuleTypes(){return REVIEW_RULES.map(x=>x.type)}
 function reviewStoreKey(){return 'janaral_trade_reviews_'+(currentUser?.id||'guest')}
-function getReview(id){const trade=trades.find(x=>String(x.id)===String(id));let review=trade?.rule_review&&typeof trade.rule_review==='object'?trade.rule_review:null;if(!review){try{review=JSON.parse(localStorage.getItem(reviewStoreKey())||'{}')[id]||{}}catch(e){review={}}}if(review&&Object.keys(review).length){review.discipline=disciplineFromData(review);}return review||{}}
+function getReview(id){const trade=trades.find(x=>String(x.id)===String(id));if(trade?.rule_review&&typeof trade.rule_review==='object')return trade.rule_review;try{return JSON.parse(localStorage.getItem(reviewStoreKey())||'{}')[id]||{}}catch(e){return {}}}
 function setReview(id,data){const trade=trades.find(x=>String(x.id)===String(id));if(trade)trade.rule_review=data}
 function ruleValueKey(rule){return 'rule_'+rule.id}
 function rulePctKey(rule){return 'rulePct_'+rule.id}
 function readRulePercent(data,rule){const k=rulePctKey(rule);if(data&&Object.prototype.hasOwnProperty.call(data,k))return Math.max(0,Math.min(100,Number(data[k])||0));const old=ruleValueKey(rule);if(data&&Object.prototype.hasOwnProperty.call(data,old))return data[old]?100:0;return 0}
-function disciplineFromData(data){
- const good=GOOD_RULES(),wrong=WRONG_RULES(),mistakes=MISTAKE_RULES();
- const correctCount=good.filter(r=>readRulePercent(data,r)>0).length;
- const wrongCount=wrong.filter(r=>readRulePercent(data,r)>0).length;
- const selectedMistakes=Array.isArray(data?.selectedMistakes)?data.selectedMistakes:[];
- const mistakeCount=mistakes.filter(r=>selectedMistakes.includes(r.label)).length;
- // Every available correct rule is part of the base; selected wrong rules and mistakes add deductions.
- const denominator=good.length+wrongCount+mistakeCount;
- return denominator?Math.max(0,Math.min(100,correctCount/denominator*100)):0;
-}
-function reviewMistakes(data){return MISTAKE_RULES().filter(rule=>readRulePercent(data,rule)>0).length}
+function disciplineFromData(data){if(!REVIEW_RULES.length)return 100;return REVIEW_RULES.map(rule=>{const v=readRulePercent(data,rule);return rule.type==='mistake'?100-v:v}).reduce((a,v)=>a+v,0)/REVIEW_RULES.length}
+function reviewMistakes(data){return REVIEW_RULES.filter(rule=>rule.type==='mistake'&&readRulePercent(data,rule)>0).length}
 function reviewScore(data){return disciplineFromData(data)}
-function entryRuleData(){const data={};[...GOOD_RULES(),...WRONG_RULES()].forEach(rule=>{data[rulePctKey(rule)]=$('entryRule_'+rule.id)?.checked?100:0;});data.selectedMistakes=selectedMistakesFromEntry();data.discipline=disciplineFromData(data);return data}
+function entryRuleData(){const data={};REVIEW_RULES.forEach(rule=>{let value=Number($('entryRule_'+rule.id)?.value??0);if(rule.type==='mistake'){const cb=[...document.querySelectorAll('#entryMistakes input[type="checkbox"]')].find(x=>x.value===rule.label);if(cb)value=cb.checked?100:0;}data[rulePctKey(rule)]=value;});data.discipline=disciplineFromData(data);return data}
 function updateEntryRuleScore(){if($('entryDisciplineScore'))$('entryDisciplineScore').textContent='Discipline: '+disciplineFromData(entryRuleData()).toFixed(1)+'%'}
-function renderEntryRules(saved={}){
- const render=(rules,type)=>rules.map(rule=>{const checked=readRulePercent(saved,rule)>0;return `<label class="rule-check-card ${type}"><input type="checkbox" id="entryRule_${esc(rule.id)}" ${checked?'checked':''}><span>${rule.emoji} ${esc(rule.label)}</span></label>`}).join('')||'<p class="muted">Abhi koi rule add nahi hai.</p>';
- $('entryRules').innerHTML=`<div class="rule-category-block"><h4>✅ Correct Rules</h4><div class="rule-check-grid">${render(GOOD_RULES(),'correct')}</div></div><div class="rule-category-block"><h4>❌ Wrong Rules</h4><div class="rule-check-grid">${render(WRONG_RULES(),'wrong')}</div></div>`;
- [...GOOD_RULES(),...WRONG_RULES()].forEach(rule=>$('entryRule_'+rule.id)?.addEventListener('change',updateEntryRuleScore));updateEntryRuleScore();
-}
+function renderEntryRules(saved={}){$('entryRules').innerHTML=REVIEW_RULES.map(rule=>{const value=readRulePercent(saved,rule),label=rule.type==='mistake'?'Mistake %':'Followed %';return `<div class="entry-rule-slider ${rule.type==='mistake'?'wrong-rule':'correct-rule'}"><div class="entry-rule-top"><span>${rule.emoji} ${esc(rule.label)}</span><b id="entryRuleValue_${esc(rule.id)}">${value}%</b></div><div class="entry-rule-meta"><span>${rule.type==='mistake'?'❌ Wrong':'✅ Correct'}</span><span>${label}</span></div><input type="range" min="0" max="100" step="1" value="${value}" id="entryRule_${esc(rule.id)}" aria-label="${esc(rule.label)} ${label}"></div>`}).join('')||'<p class="muted">Abhi aapne koi rule add nahi kiya. Rules Dashboard mein apne rules add karein.</p>';REVIEW_RULES.forEach(rule=>$('entryRule_'+rule.id)?.addEventListener('input',e=>{$('entryRuleValue_'+rule.id).textContent=e.target.value+'%';updateEntryRuleScore()}));updateEntryRuleScore()}
+
 
 function selectedMistakesFromEntry(){
  return [...document.querySelectorAll('#entryMistakes input[type="checkbox"]:checked')].map(x=>x.value);
 }
-function updateEntryMistakePercentages(){
- const box=$('entryMistakes');
- if(!box)return;
- const items=MISTAKE_RULES();
- let selected=0;
- items.forEach(rule=>{
-  const cb=[...box.querySelectorAll('input[type="checkbox"]')].find(x=>x.value===rule.label);
-  const pct=cb&&cb.checked?100:0;
-  if(pct)selected++;
-  const badge=box.querySelector(`[data-mistake-pct="${CSS.escape(String(rule.id))}"]`);
-  if(badge)badge.textContent=pct+'%';
- });
- const overall=items.length?selected/items.length*100:0;
- const score=$('entryMistakeScore');
- if(score)score.textContent=`Mistake Percentage: ${overall.toFixed(1)}% (${selected}/${items.length} selected)`;
-}
 function renderEntryMistakes(saved=[]){
  const box=$('entryMistakes'),empty=$('entryMistakesEmpty');
  if(!box)return;
- const mistakes=MISTAKE_RULES();
- box.innerHTML=mistakes.map(r=>{
+ const mistakes=REVIEW_RULES.filter(r=>r.type==='mistake');
+ box.innerHTML=mistakes.map((r,i)=>{
   const checked=(saved||[]).includes(r.label);
-  return `<label class="rule-item"><input type="checkbox" value="${esc(r.label)}" ${checked?'checked':''}><span style="flex:1">${r.emoji} ${esc(r.label)}</span><b class="score-pill" data-mistake-pct="${esc(r.id)}">${checked?100:0}%</b></label>`;
+  return `<label class="rule-item"><input type="checkbox" value="${esc(r.label)}" ${checked?'checked':''}><span>${r.emoji} ${esc(r.label)}</span></label>`;
  }).join('');
- if(empty)empty.style.display=mistakes.length?'none':'block';
- box.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.addEventListener('change',()=>{updateEntryMistakePercentages();updateEntryRuleScore();}));
- updateEntryMistakePercentages();updateEntryRuleScore();
+ empty.style.display=mistakes.length?'none':'block';
+ box.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.addEventListener('change',()=>{
+  const rule=REVIEW_RULES.find(r=>r.type==='mistake'&&r.label===cb.value);
+  if(rule){const slider=$('entryRule_'+rule.id),value=cb.checked?100:0;if(slider)slider.value=String(value);const output=$('entryRuleValue_'+rule.id);if(output)output.textContent=value+'%';}
+  updateEntryRuleScore();
+ }));
+ // Keep checkbox state and mistake percentage in sync when opening or editing a trade.
+ mistakes.forEach(rule=>{const cb=[...box.querySelectorAll('input[type="checkbox"]')].find(x=>x.value===rule.label);const slider=$('entryRule_'+rule.id);if(cb&&slider){slider.value=cb.checked?'100':'0';const output=$('entryRuleValue_'+rule.id);if(output)output.textContent=slider.value+'%';}});
+ updateEntryRuleScore();
 }
 function renderDashboardMistakeList(){
  const box=$('dashboardMistakeList');if(!box)return;
- const items=MISTAKE_RULES();
+ const items=customRulesCache.filter(r=>r.type==='mistake');
  box.innerHTML=items.length?items.map(r=>`<div class="dashboard-mistake-item"><span>⚠️ ${esc(r.label)}</span><button type="button" class="danger small" data-delete-dashboard-mistake="${esc(r.id)}">🗑 Delete</button></div>`).join(''):'<p class="muted">Abhi aapki koi personal mistake add nahi hai.</p>';
 }
 async function addMistakeFromDashboard(){
  const input=$('dashboardNewMistake'),btn=$('addDashboardMistake'),msg=$('dashboardMistakeMessage'),label=input.value.trim();
  if(!label){msg.textContent='Pehle mistake ka naam likhein.';return;}if(!currentUser){msg.textContent='Pehle login karein.';return;}
- if(MISTAKE_RULES().some(r=>r.label.toLowerCase()===label.toLowerCase())){msg.textContent='Yeh mistake pehle se aapki list mein hai.';return;}
+ if(REVIEW_RULES.some(r=>r.type==='mistake'&&r.label.toLowerCase()===label.toLowerCase())){msg.textContent='Yeh mistake pehle se aapki list mein hai.';return;}
  btn.disabled=true;btn.textContent='Adding...';
  try{const uid=await getVerifiedUserId(),result=await client.from('user_custom_rules').insert({user_id:uid,label,type:'mistake',emoji:ruleEmoji(label,'mistake')}).select('id').single();if(result.error)throw result.error;input.value='';const err=await syncCustomRules();if(err)throw err;renderDashboardMistakeList();renderEntryMistakes(selectedMistakesFromEntry());renderCustomRules();renderRulesDashboard();renderMistakeDashboard();msg.textContent='Mistake aapki personal list mein add ho gayi.';}
  catch(error){msg.textContent='Mistake save nahi hui: '+error.message+' (Supabase user_custom_rules table / RLS check karein)';}
@@ -904,13 +590,13 @@ async function deleteDashboardMistake(id){
 }
 
 function updateRiskRewardRatio(){const saved=activeReviewTrade?getReview(activeReviewTrade.id):{},risk=Number(saved.risk),reward=Number(saved.reward);$('riskRewardRatio').textContent=(risk>0&&reward>=0)?`Risk : Reward = 1 : ${(reward/risk).toFixed(2)}`:'Risk : Reward —'}
-async function openReview(id){const t=trades.find(x=>String(x.id)===String(id));if(!t)return;activeReviewTrade=t;const saved=getReview(id);$('reviewTitle').textContent='Trade Review — '+(t.setup||'Setup');$('reviewTradeInfo').textContent=`${formatJournalDate(t.trade_date)} · ${asset(t)} · ${t.entry_time||'—'} to ${t.exit_time||'—'}`;$('reviewRiskDisplay').textContent=saved.risk==null?'—':money(saved.risk);$('reviewRewardDisplay').textContent=saved.reward==null?'—':money(saved.reward);updateRiskRewardRatio();$('reviewRules').innerHTML=[...GOOD_RULES(),...WRONG_RULES()].map(rule=>{const v=readRulePercent(saved,rule);return `<div class="rule-item review-rule-readonly"><span>${rule.emoji} ${esc(rule.label)}<small>${rule.type==='wrong'?'Wrong · Marked':'Correct · Followed'}</small></span><b class="${v>=70?'green':'red'}">${v}%</b></div>`}).join('')||'<p class="muted">Is trade ke liye abhi koi rule save nahi hai.</p>';$('reviewMistakesList').innerHTML=(saved.selectedMistakes||[]).length?(saved.selectedMistakes||[]).map(m=>`<div class="rule-item"><span>⚠️ ${esc(m)}</span></div>`).join(''):'<p class="muted">Is trade mein koi mistake mark nahi ki gayi.</p>';const score=disciplineFromData(saved);$('disciplineScore').textContent='Discipline: '+Number(score).toFixed(1)+'%';$('disciplineStatus').textContent=score>=90?'Excellent discipline':score>=75?'Good discipline':score>=50?'Needs improvement':'Review your trading rules';$('disciplineStatus').className='muted '+(score>=75?'green':score<50?'red':'');$('holdingPreview').textContent='Holding Time: '+holdingDuration(t);const shot=saved.screenshot_path||t.rule_review?.screenshot_path;if(shot){$('reviewScreenshot').textContent='Loading screenshot...';const {data,error}=await client.storage.from('trade-screenshots').createSignedUrl(shot,3600);$('reviewScreenshot').innerHTML=error?'<span class="red">Screenshot load nahi hua. Storage setup check karein.</span>':`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="Trade screenshot" style="display:block;max-width:100%;max-height:520px;border-radius:12px;border:1px solid #35516e;margin-top:8px"></a>`}else $('reviewScreenshot').textContent='Is trade ke saath screenshot upload nahi kiya gaya.';$('tradeReviewModal').classList.add('open')}
+async function openReview(id){const t=trades.find(x=>String(x.id)===String(id));if(!t)return;activeReviewTrade=t;const saved=getReview(id);$('reviewTitle').textContent='Trade Review — '+(t.setup||'Setup');$('reviewTradeInfo').textContent=`${formatJournalDate(t.trade_date)} · ${asset(t)} · ${t.entry_time||'—'} to ${t.exit_time||'—'}`;$('reviewRiskDisplay').textContent=saved.risk==null?'—':money(saved.risk);$('reviewRewardDisplay').textContent=saved.reward==null?'—':money(saved.reward);updateRiskRewardRatio();$('reviewRules').innerHTML=REVIEW_RULES.map(rule=>{const v=readRulePercent(saved,rule),wrong=rule.type==='mistake';return `<div class="rule-item review-rule-readonly"><span>${rule.emoji} ${esc(rule.label)}<small>${wrong?'Wrong · Mistake':'Correct · Followed'}</small></span><b class="${wrong?(v>0?'red':'green'):(v>=70?'green':'red')}">${v}%</b></div>`}).join('')||'<p class="muted">Is trade ke liye abhi koi rule save nahi hai.</p>';$('reviewMistakesList').innerHTML=(saved.selectedMistakes||[]).length?(saved.selectedMistakes||[]).map(m=>`<div class="rule-item"><span>⚠️ ${esc(m)}</span></div>`).join(''):'<p class="muted">Is trade mein koi mistake mark nahi ki gayi.</p>';const score=disciplineFromData(saved);$('disciplineScore').textContent='Discipline: '+Number(score).toFixed(1)+'%';$('disciplineStatus').textContent=score>=90?'Excellent discipline':score>=75?'Good discipline':score>=50?'Needs improvement':'Review your trading rules';$('disciplineStatus').className='muted '+(score>=75?'green':score<50?'red':'');$('holdingPreview').textContent='Holding Time: '+holdingDuration(t);const shot=saved.screenshot_path||t.rule_review?.screenshot_path;if(shot){$('reviewScreenshot').textContent='Loading screenshot...';const {data,error}=await client.storage.from('trade-screenshots').createSignedUrl(shot,3600);$('reviewScreenshot').innerHTML=error?'<span class="red">Screenshot load nahi hua. Storage setup check karein.</span>':`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="Trade screenshot" style="display:block;max-width:100%;max-height:520px;border-radius:12px;border:1px solid #35516e;margin-top:8px"></a>`}else $('reviewScreenshot').textContent='Is trade ke saath screenshot upload nahi kiya gaya.';$('tradeReviewModal').classList.add('open')}
 function closeReview(){$('tradeReviewModal').classList.remove('open');activeReviewTrade=null}
 $('closeReview').onclick=closeReview;$('cancelReview').onclick=closeReview;
-function renderCustomRules(){const list=$('customRulesList');if(!list)return;const group=(items,type,title)=>`<div class="rule-category-block"><h4>${title}</h4>${items.length?items.map(r=>{const i=customRulesCache.findIndex(x=>String(x.id)===String(r.id));return `<div class="statline"><span>${type==='good'?'✅':'❌'} ${esc(r.label)}</span><span><button type="button" class="secondary" data-edit-custom-rule="${i}">✏️ Edit</button> <button type="button" class="secondary" data-delete-custom-rule="${i}">🗑️ Delete</button></span></div>`}).join(''):'<p class="muted">Abhi koi rule add nahi hai.</p>'}</div>`;list.innerHTML=group(GOOD_RULES(),'good','✅ Correct Rules')+group(WRONG_RULES(),'wrong','❌ Wrong Rules');}
+function renderCustomRules(){const list=$('customRulesList');if(!list)return;const items=loadCustomRules();list.innerHTML=items.length?items.map((r,i)=>`<div class="statline"><span>${r.emoji} ${r.type==='mistake'?'❌ Galti':'✅ Sahi behaviour'} · ${esc(r.label)}</span><span><button type="button" class="secondary" data-edit-custom-rule="${i}">✏️ Edit</button> <button type="button" class="secondary" data-delete-custom-rule="${i}">🗑️ Delete</button></span></div>`).join(''):'<p class="muted">Abhi koi personal rule nahi hai. Neeche apna pehla rule add karein.</p>';}
 let editingCustomRule=-1;
 async function saveCustomRule(){
- const label=$('customRuleText').value.trim(),type=$('customRuleType').value==='wrong'?'wrong':'good';
+ const label=$('customRuleText').value.trim(),type=$('customRuleType').value;
  if(!label){alert('Pehle rule ka naam likhein.');return}if(!currentUser){alert('Pehle login karein.');return}
  const btn=$('addCustomRule');if(btn.disabled)return;btn.disabled=true;const oldText=btn.textContent;btn.textContent='Saving...';
  try{
@@ -918,7 +604,7 @@ async function saveCustomRule(){
   if(editingCustomRule>=0){const old=customRulesCache[editingCustomRule];if(!old)throw new Error('Edit wala rule nahi mila.');result=await client.from('user_custom_rules').update({label,type,emoji}).eq('id',old.id).eq('user_id',uid).select('id').single();}
   else{result=await client.from('user_custom_rules').insert({user_id:uid,label,type,emoji}).select('id').single();}
   if(result.error)throw result.error;
-  editingCustomRule=-1;$('customRuleText').value='';$('customRuleType').value='good';btn.textContent='➕ Add Rule';$('cancelCustomRule').style.display='none';
+  editingCustomRule=-1;$('customRuleText').value='';$('customRuleType').value='mistake';btn.textContent='➕ Add Rule';$('cancelCustomRule').style.display='none';
   const syncError=await syncCustomRules();if(syncError)throw syncError;renderCustomRules();renderRulesDashboard();renderEntryRules();
  }catch(error){alert('Rule save nahi hua: '+error.message+'\nSupabase SQL Editor mein updated RLS setup script run karein.');}
  finally{btn.disabled=false;if(btn.textContent==='Saving...')btn.textContent=oldText;}
@@ -930,41 +616,41 @@ function renderRulesDashboard(){
  refreshUserRules();renderCustomRules();
  const from=$('rulesFromDate')?.value||'',to=$('rulesToDate')?.value||'',category=$('rulesCategoryFilter')?.value||'ALL';
  const reviewed=trades.map(trade=>({trade,review:getReview(trade.id)})).filter(x=>x.review&&x.review.discipline!==undefined&&(!from||x.trade.trade_date>=from)&&(!to||x.trade.trade_date<=to));
- const rules=[...GOOD_RULES(),...WRONG_RULES()];
- const stats=rules.filter(rule=>category==='ALL'||rule.type===category).map(rule=>{
+ const rules=REVIEW_RULES.filter(r=>category==='ALL'||r.type===category);
+ const stats=rules.map(rule=>{
   const values=reviewed.filter(x=>Object.prototype.hasOwnProperty.call(x.review,rulePctKey(rule))||Object.prototype.hasOwnProperty.call(x.review,ruleValueKey(rule))).map(x=>readRulePercent(x.review,rule));
   return {rule,value:values.length?values.reduce((a,v)=>a+v,0)/values.length:0,count:values.length};
  });
  const best=stats.filter(x=>x.rule.type==='good'&&x.count).sort((a,b)=>b.value-a.value)[0];
- const worst=null;
+ const worst=stats.filter(x=>x.rule.type==='mistake'&&x.count).sort((a,b)=>b.value-a.value)[0];
  $('rulesBestSetup').textContent=best?best.rule.label+' ('+best.value.toFixed(0)+'%)':'—';
- if($('rulesMistakes'))$('rulesMistakes').textContent='—';
+ $('rulesMistakes').textContent=worst?worst.rule.label+' ('+worst.value.toFixed(0)+'%)':'—';
  $('rulePerformanceReport').innerHTML=stats.map(x=>{
-  const wrong=x.rule.type==='wrong',pct=x.value;
+  const wrong=x.rule.type==='mistake',pct=x.value;
   return `<div class="rule-performance-row"><div><b>${x.rule.emoji} ${esc(x.rule.label)}</b><small>${wrong?'❌ Wrong · mistake percentage':'✅ Correct · followed percentage'} · ${x.count} trades</small></div><div class="rule-progress"><span style="width:${pct}%;background:${wrong?'#ff626d':'#21c58b'}"></span></div><strong class="${wrong?(pct>0?'red':'green'):(pct>=70?'green':'red')}">${pct.toFixed(1)}%</strong></div>`;
  }).join('')||'<p class="muted">Selected filter mein rules ya reviewed trades nahi mile.</p>';
  chart('rulePerformanceChart','bar',stats.map(x=>x.rule.label),stats.map(x=>Number(x.value.toFixed(1))),'Average %');
  const byDate={};
  reviewed.forEach(x=>{
   const d=x.trade.trade_date||'Unknown';
-  if(!byDate[d])byDate[d]={followed:[],trades:[]};
+  if(!byDate[d])byDate[d]={mistakes:[],trades:[]};
   byDate[d].trades.push(x);
-  const goodRules=GOOD_RULES();
-  if(goodRules.length)byDate[d].followed.push(goodRules.reduce((sum,r)=>sum+readRulePercent(x.review,r),0)/goodRules.length);
+  const wrongRules=REVIEW_RULES.filter(r=>r.type==='mistake');
+  if(wrongRules.length)byDate[d].mistakes.push(wrongRules.reduce((sum,r)=>sum+readRulePercent(x.review,r),0)/wrongRules.length);
  });
  const dates=Object.keys(byDate).sort();
- const dateAvg=dates.map(d=>byDate[d].trades.length?byDate[d].trades.reduce((sum,x)=>sum+disciplineFromData(x.review),0)/byDate[d].trades.length:0);
- chart('ruleMistakeTrendChart','line',dates,dateAvg.map(v=>Number(v.toFixed(1))),'Average Discipline %');
+ const dateAvg=dates.map(d=>byDate[d].mistakes.length?byDate[d].mistakes.reduce((a,v)=>a+v,0)/byDate[d].mistakes.length:0);
+ chart('ruleMistakeTrendChart','line',dates,dateAvg.map(v=>Number(v.toFixed(1))),'Average mistake %');
  $('ruleDateReport').innerHTML=dates.slice().reverse().map(d=>{
-  const v=byDate[d],followedAvg=v.trades.length?v.trades.reduce((sum,x)=>sum+disciplineFromData(x.review),0)/v.trades.length:0;
+  const v=byDate[d],mistakeAvg=v.mistakes.length?v.mistakes.reduce((a,n)=>a+n,0)/v.mistakes.length:0;
   const detail=v.trades.map(({trade,review})=>{
-   const perRule=[...GOOD_RULES(),...WRONG_RULES()].map(r=>{
+   const perRule=REVIEW_RULES.filter(r=>category==='ALL'||r.type===category).map(r=>{
     const value=readRulePercent(review,r);
     return `<div class="statline"><span>${r.emoji} ${esc(r.label)} <small class="muted">${r.type==='mistake'?'Wrong / Mistake':'Correct / Followed'}</small></span><b class="${r.type==='mistake'?(value>0?'red':'green'):(value>=70?'green':'red')}">${value}%</b></div>`;
    }).join('');
    return `<div class="rule-date-trade"><b>${esc(trade.setup||'Trade')} · ${esc(asset(trade))}</b>${perRule}</div>`;
   }).join('');
-  return `<details class="rule-date-item"><summary><span><b>${formatJournalDate(d)}</b><small>${v.trades.length} trades</small></span><strong class="${followedAvg>=70?'green':'red'}">Average Discipline ${followedAvg.toFixed(1)}%</strong></summary>${detail}</details>`;
+  return `<details class="rule-date-item"><summary><span><b>${formatJournalDate(d)}</b><small>${v.trades.length} trades</small></span><strong class="${mistakeAvg>0?'red':'green'}">Average mistakes ${mistakeAvg.toFixed(1)}%</strong></summary>${detail}</details>`;
  }).join('')||'<p class="muted">Selected date range mein koi saved rule review nahi hai.</p>';
 }
 
@@ -1035,7 +721,7 @@ async function showApp(user){
  await loadSubscriptionStatus();
  if(isAdminUser()||subscriptionActive){page('dashboard');}
  else{page('subscription');}
- await loadMyPayments();if(isAdminUser()){await loadAdminPayments();await loadAdminCoupons();await loadTrainingVideo();}
+ await loadMyPayments();if(isAdminUser())await loadAdminPayments();
  // Load private trading records only after membership is active (admin is always active).
  if(!isAdminUser()&&!subscriptionActive){return;}
  if(appLoadUserId===uid)return;appLoadUserId=uid;
@@ -1063,7 +749,7 @@ $('tradeForm').onsubmit=async e=>{
  e.preventDefault();const saveBtn=$('saveButton');if(saveBtn.disabled)return;
  const entry=Number($('entryPrice').value),exit=Number($('exitPrice').value),qty=Number($('quantity').value),marketValue=$('marketType').value,side=$('tradeType').value,value=marketValue==='INDIAN'?(exit-entry)*qty:(side==='SELL'?(entry-exit):(exit-entry))*qty,date=$('tradeDate').value,day=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'});
  const row={user_id:currentUser.id,market_category:marketValue,trade_date:date,day,instrument:$('instrument').value,trade_type:$('tradeType').value||null,setup:$('setup').value.trim(),entry_time:$('entryTime').value||null,exit_time:$('exitTime').value||null,entry_price:entry,exit_price:exit,quantity:qty,pnl:value,market_op:$('marketOp').value===''?null:Number($('marketOp').value),profit:Math.max(value,0),loss:Math.max(-value,0),result:value>0?'WIN':value<0?'LOSS':'BREAKEVEN'};
- const id=$('editId').value,review={...entryRuleData(),selectedMistakes:selectedMistakesFromEntry(),risk:$('entryRisk').value===''?null:Number($('entryRisk').value),reward:$('entryReward').value===''?null:Number($('entryReward').value),stopLossPrice:$('stopLossPrice').value===''?null:Number($('stopLossPrice').value)};review.discipline=disciplineFromData(review);row.rule_review=review;
+ const id=$('editId').value,review={...entryRuleData(),selectedMistakes:selectedMistakesFromEntry(),risk:$('entryRisk').value===''?null:Number($('entryRisk').value),reward:$('entryReward').value===''?null:Number($('entryReward').value),stopLossPrice:$('stopLossPrice').value===''?null:Number($('stopLossPrice').value)};row.rule_review=review;
  saveBtn.disabled=true;const oldText=saveBtn.textContent;saveBtn.textContent=id?'Updating...':'Saving...';
  try{
   const result=id?await client.from('trades').update(row).eq('id',id).eq('user_id',currentUser.id).select().single():await client.from('trades').insert(row).select().single();
@@ -1080,33 +766,18 @@ $('cancelEdit').onclick=resetForm;['filterMarket','filterSetup','fromDate','toDa
 ['rulesFromDate','rulesToDate','rulesCategoryFilter'].forEach(id=>$(id)?.addEventListener('change',renderRulesDashboard));
 ['mistakeFromDate','mistakeToDate','mistakeMarketFilter','mistakeNameFilter'].forEach(id=>$(id)?.addEventListener('change',renderMistakeDashboard));
 $('resetMistakeFilters')?.addEventListener('click',()=>{['mistakeFromDate','mistakeToDate'].forEach(id=>$(id).value='');$('mistakeMarketFilter').value='ALL';$('mistakeNameFilter').value='ALL';renderMistakeDashboard();});
-$('exportBtn').onclick=()=>{if(!window.XLSX){alert('Excel library load nahi hui. Internet on karke refresh karein.');return}const list=filtered();if(!list.length){alert('Download ke liye trade nahi hai.');return}const rows=list.map(t=>({'Date':t.trade_date,'DAY':dayName(t),'Market':market(t),'Index/Asset':asset(t),'Trade Side / Option':t.trade_type,'Setup':t.setup,'Entry Time':t.entry_time,'Exit Time':t.exit_time,'Entry Price':t.entry_price,'Exit Price':t.exit_price,'Quantity':t.quantity,'Gross P&L':pnl(t),'Profit':t.profit??Math.max(pnl(t),0),'Loss':t.loss??Math.max(-pnl(t),0),'Result':t.result,'MARKET-OP':t.market_op}));const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Trading Journal');XLSX.writeFile(wb,'THE_JOURNAL_TRADE.xlsx')};
+$('exportBtn').onclick=()=>{if(!window.XLSX){alert('Excel library load nahi hui. Internet on karke refresh karein.');return}const list=filtered();if(!list.length){alert('Download ke liye trade nahi hai.');return}const rows=list.map(t=>({'Date':t.trade_date,'DAY':dayName(t),'Market':market(t),'Index/Asset':asset(t),'Trade Side / Option':t.trade_type,'Setup':t.setup,'Entry Time':t.entry_time,'Exit Time':t.exit_time,'Entry Price':t.entry_price,'Exit Price':t.exit_price,'Quantity':t.quantity,'Gross P&L':pnl(t),'Profit':t.profit??Math.max(pnl(t),0),'Loss':t.loss??Math.max(-pnl(t),0),'Result':t.result,'MARKET-OP':t.market_op}));const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Trading Journal');XLSX.writeFile(wb,'THE_JANARAL_TRADE.xlsx')};
 
 const ADMIN_EMAIL='ak56816056@gmail.com',PAYMENT_UPI_ID='achchelal.kumar79@kotak';
 const SUBSCRIPTION_PLANS={monthly:{name:'Monthly',amount:199,days:30},quarterly:{name:'Quarterly',amount:597,days:90},yearly:{name:'Yearly',amount:2388,days:365}};
-let selectedPaymentPlan=null,isSiteAdmin=false,subscriptionActive=false,appliedCoupon=null,currentTrainingVideo=null;
+let selectedPaymentPlan=null,isSiteAdmin=false,subscriptionActive=false;
 function isAdminUser(){return String(currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;}
-function discountedAmount(){if(!selectedPaymentPlan)return 0;return Math.max(0,Math.round(selectedPaymentPlan.amount*(1-(appliedCoupon?.discount_percent||0)/100)));}
-function refreshPaymentQr(){if(!selectedPaymentPlan)return;const p=selectedPaymentPlan,amount=discountedAmount();$('payPlanTitle').textContent=`${p.name} Plan — ₹${amount}`;$('payPlanInfo').textContent=`${p.days} days access · Original ₹${p.amount}${appliedCoupon?` · ${appliedCoupon.discount_percent}% OFF · Pay ₹${amount}`:` · Pay ₹${amount}`}`;$('paymentQr').innerHTML='';const intent=`upi://pay?pa=${encodeURIComponent(PAYMENT_UPI_ID)}&pn=${encodeURIComponent('THE JOURNAL TRADE')}&am=${amount}&cu=INR&tn=${encodeURIComponent('THE JOURNAL TRADE '+p.name)}`;if(window.QRCode)new QRCode($('paymentQr'),{text:intent,width:210,height:210});$('couponPriceInfo').textContent=appliedCoupon?`Original: ₹${p.amount} | Discount: ${appliedCoupon.discount_percent}% | Payable: ₹${amount}`:`Plan amount: ₹${p.amount}`;}
-function choosePaymentPlan(code){const p=SUBSCRIPTION_PLANS[code];if(!p)return;selectedPaymentPlan={code,...p};appliedCoupon=null;$('couponCodeInput').value='';$('couponMessage').textContent='';refreshPaymentQr();$('paymentSubmitForm').dataset.plan=code;}
-async function applySubscriptionCoupon(){if(!selectedPaymentPlan){$('couponMessage').textContent='Pehle subscription plan select karein.';return;}const code=$('couponCodeInput').value.trim().toUpperCase();if(!code){appliedCoupon=null;$('couponMessage').textContent='Coupon code daalein.';refreshPaymentQr();return;}const {data,error}=await client.from('subscription_coupons').select('code,discount_percent,is_active').eq('code',code).eq('is_active',true).maybeSingle();if(error){$('couponMessage').textContent='Coupon check nahi hua. Database setup check karein.';return;}if(!data){appliedCoupon=null;$('couponMessage').textContent='Invalid ya inactive coupon code.';refreshPaymentQr();return;}appliedCoupon={code:data.code,discount_percent:Number(data.discount_percent)};$('couponMessage').textContent=`Coupon applied! ${data.discount_percent}% discount mil gaya.`;refreshPaymentQr();}
-
+function choosePaymentPlan(code){const p=SUBSCRIPTION_PLANS[code];if(!p)return;selectedPaymentPlan={code,...p};$('payPlanTitle').textContent=`${p.name} Plan — ₹${p.amount}`;$('payPlanInfo').textContent=`${p.days} days access · ₹${p.amount}`;$('paymentQr').innerHTML='';const intent=`upi://pay?pa=${encodeURIComponent(PAYMENT_UPI_ID)}&pn=${encodeURIComponent('THE JANARAL TRADE')}&am=${p.amount}&cu=INR&tn=${encodeURIComponent('THE JANARAL TRADE '+p.name)}`;if(window.QRCode)new QRCode($('paymentQr'),{text:intent,width:210,height:210});$('paymentSubmitForm').dataset.plan=code;}
 async function loadSubscriptionStatus(){if(!currentUser)return;isSiteAdmin=isAdminUser();$('adminNav').classList.toggle('hidden',!isSiteAdmin);if(isSiteAdmin){subscriptionActive=true;$('mySubscriptionStatus').textContent='Admin account — unlimited access.';return;}const {data,error}=await client.from('user_subscriptions').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){subscriptionActive=false;$('mySubscriptionStatus').textContent='Status load nahi hua: '+error.message;return;}subscriptionActive=!!(data?.expires_at&&new Date(data.expires_at)>new Date());$('mySubscriptionStatus').innerHTML=data?`<b class="${subscriptionActive?'status-approved':'status-rejected'}">${subscriptionActive?'Active':'Expired'}</b><br>Plan: ${esc(data.plan_code)}<br>Valid until: ${new Date(data.expires_at).toLocaleString('en-IN')}`:'No active plan. Access unlock karne ke liye payment karein.';}
 async function loadMyPayments(){if(!currentUser)return;const {data,error}=await client.from('subscription_payments').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);if(error){$('myPaymentHistory').textContent=error.message;return;}$('myPaymentHistory').innerHTML=(data||[]).map(p=>`<div class="statline"><span>${esc(p.plan_code)} · ₹${p.amount} · ${new Date(p.created_at).toLocaleDateString('en-IN')}</span><b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b></div>`).join('')||'No payment requests yet.';}
-async function submitSubscriptionPayment(e){e.preventDefault();if(!selectedPaymentPlan){alert('Pehle plan select karein.');return;}const b=$('paymentSubmitBtn');const originalText=b.textContent;b.disabled=true;b.textContent='Please wait… Submitting';b.setAttribute('aria-busy','true');try{const utr=$('paymentUtr').value.trim();if(utr.length<6)throw new Error('Valid UTR number daalein.');let proof_path=null;const f=$('paymentProof').files[0];if(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)throw new Error('Image JPG/PNG/WEBP aur 5 MB tak honi chahiye.');const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';proof_path=`${currentUser.id}/${Date.now()}.${ext}`;const u=await client.storage.from('payment-proofs').upload(proof_path,f,{contentType:f.type});if(u.error)throw u.error;}let coupon_code=null,discount_percent=0,original_amount=selectedPaymentPlan.amount,final_amount=selectedPaymentPlan.amount;if(appliedCoupon){const {data:validCoupon,error:couponErr}=await client.from('subscription_coupons').select('code,discount_percent,is_active').eq('code',appliedCoupon.code).eq('is_active',true).maybeSingle();if(couponErr||!validCoupon)throw new Error('Coupon ab valid nahi hai. Dobara apply karein.');coupon_code=validCoupon.code;discount_percent=Number(validCoupon.discount_percent);final_amount=Math.max(0,Math.round(original_amount*(1-discount_percent/100)));}const {error}=await client.from('subscription_payments').insert({user_id:currentUser.id,email:currentUser.email,plan_code:selectedPaymentPlan.code,amount:final_amount,original_amount,discount_percent,coupon_code,duration_days:selectedPaymentPlan.days,utr,proof_path,status:'pending'});if(error)throw error;$('paymentSubmitForm').reset();message('paymentMessage','Payment request submit ho gayi. Admin verification pending hai.','good');show('paymentMessage');await loadMyPayments();}catch(err){message('paymentMessage','Submit nahi hua: '+err.message,'error');show('paymentMessage');}finally{b.disabled=false;b.textContent=originalText;b.removeAttribute('aria-busy');}}
-async function loadAdminPayments(){if(!isAdminUser())return;const {data,error}=await client.from('subscription_payments').select('*').order('created_at',{ascending:false}).limit(100);if(error){$('adminPaymentsList').textContent=error.message;return;}const rows=data||[];$('adminPendingCount').textContent=rows.filter(p=>p.status==='pending').length;$('adminApprovedCount').textContent=rows.filter(p=>p.status==='approved').length;$('adminRejectedCount').textContent=rows.filter(p=>p.status==='rejected').length;$('adminPaymentsList').innerHTML=rows.map(p=>`<div class="payment-request"><b>${esc(p.email)}</b> · <b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b><p>${esc(p.plan_code)} · ₹${p.amount} · ${p.duration_days} days${p.coupon_code?` · Coupon ${esc(p.coupon_code)} (${Number(p.discount_percent||0)}% off; original ₹${Number(p.original_amount||p.amount)})`:''}</p><p>UTR: <b>${esc(p.utr)}</b> · ${new Date(p.created_at).toLocaleString('en-IN')}</p><div id="proof-${esc(p.id)}">${p.proof_path?'Loading proof…':'No screenshot attached.'}</div>${p.status==='pending'?`<div class="actions"><button data-approve-payment="${esc(p.id)}">Approve</button><button class="danger" data-reject-payment="${esc(p.id)}">Reject</button></div>`:''}</div>`).join('')||'No payment requests yet.';await Promise.all(rows.filter(p=>p.proof_path).map(async p=>{const {data:s}=await client.storage.from('payment-proofs').createSignedUrl(p.proof_path,3600);const el=$('proof-'+p.id);if(s?.signedUrl&&el)el.innerHTML=`<a target="_blank" rel="noopener" href="${s.signedUrl}">View payment screenshot</a>`;}));}
+async function submitSubscriptionPayment(e){e.preventDefault();if(!selectedPaymentPlan){alert('Pehle plan select karein.');return;}const b=$('paymentSubmitBtn');const originalText=b.textContent;b.disabled=true;b.textContent='Please wait… Submitting';b.setAttribute('aria-busy','true');try{const utr=$('paymentUtr').value.trim();if(utr.length<6)throw new Error('Valid UTR number daalein.');let proof_path=null;const f=$('paymentProof').files[0];if(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)throw new Error('Image JPG/PNG/WEBP aur 5 MB tak honi chahiye.');const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';proof_path=`${currentUser.id}/${Date.now()}.${ext}`;const u=await client.storage.from('payment-proofs').upload(proof_path,f,{contentType:f.type});if(u.error)throw u.error;}const {error}=await client.from('subscription_payments').insert({user_id:currentUser.id,email:currentUser.email,plan_code:selectedPaymentPlan.code,amount:selectedPaymentPlan.amount,duration_days:selectedPaymentPlan.days,utr,proof_path,status:'pending'});if(error)throw error;$('paymentSubmitForm').reset();message('paymentMessage','Payment request submit ho gayi. Admin verification pending hai.','good');show('paymentMessage');await loadMyPayments();}catch(err){message('paymentMessage','Submit nahi hua: '+err.message,'error');show('paymentMessage');}finally{b.disabled=false;b.textContent=originalText;b.removeAttribute('aria-busy');}}
+async function loadAdminPayments(){if(!isAdminUser())return;const {data,error}=await client.from('subscription_payments').select('*').order('created_at',{ascending:false}).limit(100);if(error){$('adminPaymentsList').textContent=error.message;return;}const rows=data||[];$('adminPendingCount').textContent=rows.filter(p=>p.status==='pending').length;$('adminApprovedCount').textContent=rows.filter(p=>p.status==='approved').length;$('adminRejectedCount').textContent=rows.filter(p=>p.status==='rejected').length;$('adminPaymentsList').innerHTML=rows.map(p=>`<div class="payment-request"><b>${esc(p.email)}</b> · <b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b><p>${esc(p.plan_code)} · ₹${p.amount} · ${p.duration_days} days</p><p>UTR: <b>${esc(p.utr)}</b> · ${new Date(p.created_at).toLocaleString('en-IN')}</p><div id="proof-${esc(p.id)}">${p.proof_path?'Loading proof…':'No screenshot attached.'}</div>${p.status==='pending'?`<div class="actions"><button data-approve-payment="${esc(p.id)}">Approve</button><button class="danger" data-reject-payment="${esc(p.id)}">Reject</button></div>`:''}</div>`).join('')||'No payment requests yet.';for(const p of rows){if(p.proof_path){const {data:s}=await client.storage.from('payment-proofs').createSignedUrl(p.proof_path,3600);const el=$('proof-'+p.id);if(s?.signedUrl&&el)el.innerHTML=`<a target="_blank" rel="noopener" href="${s.signedUrl}">View payment screenshot</a>`;}}}
 async function decidePayment(id,approve){if(!isAdminUser())return;const {data:p,error:e}=await client.from('subscription_payments').select('*').eq('id',id).single();if(e||!p)return;if(!confirm(approve?`Bank/UPI mein ₹${p.amount} ka payment verify kar liya? Approve karein?`:'Payment reject karein?'))return;const {error}=await client.from('subscription_payments').update({status:approve?'approved':'rejected',reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq('id',id);if(error){alert(error.message);return;}if(approve){const {data:old}=await client.from('user_subscriptions').select('expires_at').eq('user_id',p.user_id).maybeSingle();const now=new Date(),oldDate=old?.expires_at?new Date(old.expires_at):null,start=oldDate&&oldDate>now?oldDate:now,expiry=new Date(start.getTime()+p.duration_days*86400000).toISOString();const up=await client.from('user_subscriptions').upsert({user_id:p.user_id,plan_code:p.plan_code,expires_at:expiry,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(up.error){alert('Payment status approved, subscription update error: '+up.error.message);return;}}message('adminMessage',approve?'Payment approved. Subscription activate / extend ho gayi.':'Payment rejected.','good');show('adminMessage');await loadAdminPayments();}
-let currentTrainingReaction=null,trainingViewRecorded=false;
-async function refreshTrainingEngagement(videoId=1){const box=$('trainingVideoContent');if(!box)return;const {data,error}=await client.rpc('get_training_video_stats',{p_video_id:videoId});if(error){console.warn('Training video stats unavailable:',error.message);return;}const st=Array.isArray(data)?data[0]:data;if(!st)return;currentTrainingReaction=st.my_reaction||null;const views=$('trainingViewsCount'),likes=$('trainingLikesCount'),dislikes=$('trainingDislikesCount');if(views)views.textContent=Number(st.views||0).toLocaleString('en-IN');if(likes)likes.textContent=Number(st.likes||0).toLocaleString('en-IN');if(dislikes)dislikes.textContent=Number(st.dislikes||0).toLocaleString('en-IN');box.querySelectorAll('[data-training-reaction]').forEach(b=>{const active=b.dataset.trainingReaction===currentTrainingReaction;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',active?'true':'false');});}
-async function recordTrainingVideoView(){if(trainingViewRecorded||!currentUser)return;trainingViewRecorded=true;const {error}=await client.rpc('record_training_video_view',{p_video_id:1});if(error){trainingViewRecorded=false;console.warn('Training view count not recorded:',error.message);return;}await refreshTrainingEngagement(1);}
-async function setTrainingReaction(reaction){if(!currentUser||!['like','dislike'].includes(reaction))return;const buttons=$('trainingVideoContent')?.querySelectorAll('[data-training-reaction]')||[];buttons.forEach(b=>b.disabled=true);const next=currentTrainingReaction===reaction?null:reaction;try{const result=next?await client.from('training_video_reactions').upsert({video_id:1,user_id:currentUser.id,reaction:next},{onConflict:'video_id,user_id'}):await client.from('training_video_reactions').delete().eq('video_id',1).eq('user_id',currentUser.id);if(result.error)throw result.error;await refreshTrainingEngagement(1);}catch(err){alert('Like/Dislike save nahi hua. Supabase SQL permission setup chalana zaroori hai. Error: '+(err.message||'Unknown error'));}finally{buttons.forEach(b=>b.disabled=false);}}
-async function loadTrainingVideo(){const box=$('trainingVideoContent');if(!box)return;const {data,error}=await client.from('training_videos').select('*').eq('id',1).maybeSingle();if(error){box.textContent='Video record load nahi hua: '+error.message;return;}currentTrainingVideo=data;trainingViewRecorded=false;currentTrainingReaction=null;if(!data?.storage_path){box.textContent='Abhi training video upload nahi kiya gaya hai.';return;}const bucket=client.storage.from('training-videos');let videoUrl=null;const signed=await bucket.createSignedUrl(data.storage_path,3600);if(!signed.error&&signed.data?.signedUrl)videoUrl=signed.data.signedUrl;else{const pub=bucket.getPublicUrl(data.storage_path);videoUrl=pub.data?.publicUrl||null;}if(!videoUrl){box.textContent='Video URL nahi bana. Supabase Storage bucket/policy check karein.';return;}box.innerHTML=`<h3>${esc(data.title||'Training Video')}</h3><video id="currentTrainingVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:12px;background:#000"><source src="${esc(videoUrl)}"></video><p id="trainingVideoPlaybackError" style="display:none;color:#ff626d;margin-top:8px">Video play nahi ho raha. MP4 (H.264 video + AAC audio) format mein dobara upload karein aur Storage access check karein.</p><div class="training-engagement"><span class="training-count">👁 Views: <b id="trainingViewsCount">0</b></span><span class="training-count">👍 <b id="trainingLikesCount">0</b></span><span class="training-count">👎 <b id="trainingDislikesCount">0</b></span><button type="button" data-training-reaction="like" aria-pressed="false">👍 Like</button><button type="button" class="secondary" data-training-reaction="dislike" aria-pressed="false">👎 Dislike</button></div>`;const player=$('currentTrainingVideoPlayer');player.addEventListener('play',recordTrainingVideoView,{once:true});player.addEventListener('error',()=>{const msg=$('trainingVideoPlaybackError');if(msg)msg.style.display='block';});box.querySelectorAll('[data-training-reaction]').forEach(b=>b.addEventListener('click',()=>setTrainingReaction(b.dataset.trainingReaction)));await refreshTrainingEngagement(1);}
-async function saveTrainingVideo(){if(!isAdminUser())return;const f=$('trainingVideoFile').files[0],title=$('trainingVideoTitleInput').value.trim()||f?.name||'Training Video';if(!f){message('trainingAdminMessage','Pehle video file select karein.','error');show('trainingAdminMessage');return;}if(!['video/mp4','video/webm','video/ogg','video/quicktime'].includes(f.type)){message('trainingAdminMessage','MP4, WEBM, OGG ya MOV video select karein.','error');show('trainingAdminMessage');return;}if(f.size>500*1024*1024){message('trainingAdminMessage','Video size 500 MB se kam rakhein.','error');show('trainingAdminMessage');return;}const b=$('saveTrainingVideoBtn'),originalText=b.textContent;if(b.disabled)return;b.disabled=true;b.textContent='Please Wait... Video Uploading';b.setAttribute('aria-busy','true');try{const ext=(f.name.split('.').pop()||'mp4').toLowerCase(),path=`training/main-${Date.now()}.${ext}`;const up=await client.storage.from('training-videos').upload(path,f,{upsert:true,contentType:f.type});if(up.error)throw up.error;const old=currentTrainingVideo?.storage_path;const {error}=await client.from('training_videos').upsert({id:1,title,storage_path:path,updated_at:new Date().toISOString(),updated_by:currentUser.id});if(error){await client.storage.from('training-videos').remove([path]);throw error;}if(old&&old!==path)await client.storage.from('training-videos').remove([old]);$('trainingVideoFile').value='';message('trainingAdminMessage','Training video upload / replace ho gaya.','good');show('trainingAdminMessage');await loadTrainingVideo();}catch(e){message('trainingAdminMessage','Video upload nahi hua: '+e.message,'error');show('trainingAdminMessage');}finally{b.disabled=false;b.textContent=originalText;b.removeAttribute('aria-busy');}}
-async function deleteTrainingVideo(){if(!isAdminUser()||!currentTrainingVideo?.storage_path){message('trainingAdminMessage','Koi current video available nahi hai.','error');show('trainingAdminMessage');return;}if(!confirm('Current training video delete karna hai?'))return;const old=currentTrainingVideo.storage_path;const {error}=await client.from('training_videos').delete().eq('id',1);if(error){message('trainingAdminMessage','Delete nahi hua: '+error.message,'error');show('trainingAdminMessage');return;}const rm=await client.storage.from('training-videos').remove([old]);if(rm.error){message('trainingAdminMessage','Video record delete hua, storage file delete nahi hui: '+rm.error.message,'error');show('trainingAdminMessage');}else{message('trainingAdminMessage','Training video delete ho gaya.','good');show('trainingAdminMessage');}await loadTrainingVideo();}
-async function loadAdminCoupons(){if(!isAdminUser())return;const {data,error}=await client.from('subscription_coupons').select('*').order('created_at',{ascending:false});if(error){$('adminCouponsList').textContent='Coupon list load nahi hui: '+error.message;return;}$('adminCouponsList').innerHTML=(data||[]).map(c=>`<div class="statline" style="gap:10px;flex-wrap:wrap"><span><b>${esc(c.code)}</b> · ${Number(c.discount_percent)}% OFF · ${c.is_active?'Active':'Inactive'}</span><span class="actions" style="margin:0"><button type="button" class="small" data-edit-coupon="${esc(c.id)}" data-code="${esc(c.code)}" data-percent="${Number(c.discount_percent)}">Edit</button><button type="button" class="small secondary" data-toggle-coupon="${esc(c.id)}" data-active="${c.is_active?'1':'0'}">${c.is_active?'Deactivate':'Activate'}</button><button type="button" class="small danger" data-delete-coupon="${esc(c.id)}">Delete</button></span></div>`).join('')||'Abhi koi coupon nahi banaya gaya.';}
-async function saveAdminCoupon(){if(!isAdminUser())return;const id=$('couponEditId').value,code=$('adminCouponCode').value.trim().toUpperCase().replace(/\s+/g,''),percent=Number($('adminCouponPercent').value);if(!/^[A-Z0-9_-]{3,40}$/.test(code)){message('couponAdminMessage','Coupon code 3-40 characters ka ho (A-Z, 0-9, _ ya -).','error');show('couponAdminMessage');return;}if(!Number.isInteger(percent)||percent<1||percent>100){message('couponAdminMessage','Discount 1 se 100 ke beech poora percentage hona chahiye.','error');show('couponAdminMessage');return;}const b=$('saveCouponBtn'),originalText=b.textContent;if(b.disabled)return;b.disabled=true;b.textContent='Please Wait... Saving Coupon';b.setAttribute('aria-busy','true');try{const payload={code,discount_percent:percent,is_active:true,updated_at:new Date().toISOString()};const q=id?client.from('subscription_coupons').update(payload).eq('id',id):client.from('subscription_coupons').insert(payload);const {error}=await q;if(error)throw error;$('couponEditId').value='';$('adminCouponCode').value='';$('adminCouponPercent').value='';message('couponAdminMessage','Coupon save ho gaya.','good');show('couponAdminMessage');await loadAdminCoupons();}catch(error){message('couponAdminMessage','Coupon save nahi hua: '+error.message,'error');show('couponAdminMessage');}finally{b.disabled=false;b.textContent=originalText;b.removeAttribute('aria-busy');}}
-$('adminCouponsList').addEventListener('click',async e=>{const t=e.target;if(t.dataset.editCoupon){$('couponEditId').value=t.dataset.editCoupon;$('adminCouponCode').value=t.dataset.code;$('adminCouponPercent').value=t.dataset.percent;return;}if(t.dataset.toggleCoupon){const active=t.dataset.active!=='1';const {error}=await client.from('subscription_coupons').update({is_active:active,updated_at:new Date().toISOString()}).eq('id',t.dataset.toggleCoupon);if(error)alert(error.message);await loadAdminCoupons();return;}if(t.dataset.deleteCoupon){if(!confirm('Coupon permanently delete karein?'))return;const {error}=await client.from('subscription_coupons').delete().eq('id',t.dataset.deleteCoupon);if(error)alert(error.message);await loadAdminCoupons();}});
-$('saveCouponBtn').addEventListener('click',saveAdminCoupon);$('cancelCouponEditBtn').addEventListener('click',()=>{$('couponEditId').value='';$('adminCouponCode').value='';$('adminCouponPercent').value='';});$('applyCouponBtn').addEventListener('click',applySubscriptionCoupon);$('saveTrainingVideoBtn').addEventListener('click',saveTrainingVideo);$('deleteTrainingVideoBtn').addEventListener('click',deleteTrainingVideo);
 document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>choosePaymentPlan(b.dataset.plan)));
 $('copyUpiBtn').addEventListener('click',async()=>{const value=$('paymentUpiId').textContent.trim(),btn=$('copyUpiBtn'),msg=$('upiCopyMessage');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('Copy not supported');}btn.textContent='Copied!';msg.textContent='UPI ID copied';setTimeout(()=>{btn.textContent='Copy UPI ID';msg.textContent='';},1800);}catch(err){msg.textContent='Copy nahi hua. UPI ID manually select karein.';}});
 $('paymentSubmitForm').addEventListener('submit',submitSubscriptionPayment);
@@ -1149,11 +820,16 @@ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('o
 
 
 <style id="whatsapp-support-style">
-#janaralWhatsAppSupport{position:static;display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:4px;padding:6px 10px;border-radius:999px;background:#25D366;color:#073b20;text-decoration:none;font:700 12px/1.2 Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s ease}
-#janaralWhatsAppSupport:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,.24)}
-#janaralWhatsAppSupport .wa-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#25D366;font-size:15px;flex:0 0 auto}
-@media(max-width:600px){#janaralWhatsAppSupport{padding:6px 9px;font-size:11px}}
+#janaralWhatsAppSupport{position:fixed;right:22px;bottom:22px;z-index:99999;display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:#25D366;color:#073b20;text-decoration:none;font:700 14px/1.2 Arial,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.22);border:1px solid rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s ease}
+#janaralWhatsAppSupport:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(0,0,0,.28)}
+#janaralWhatsAppSupport .wa-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#25D366;font-size:18px}
+@media(max-width:600px){#janaralWhatsAppSupport{right:14px;bottom:14px;padding:11px 14px;font-size:13px}}
 </style>
+<a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JANARAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JANARAL TRADE support on WhatsApp">
+  <span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span>
+</a>
+
+
 <style id="pull-to-refresh-style">
 html{overscroll-behavior-y:contain}
 #janaralPullRefresh{position:fixed;top:0;left:50%;z-index:100000;transform:translate(-50%,-120%);display:flex;align-items:center;gap:9px;padding:10px 17px;border-radius:0 0 18px 18px;background:#123b50;color:#fff;border:1px solid #286b68;border-top:0;box-shadow:0 5px 18px #0004;font:600 13px Arial,sans-serif;transition:transform .16s ease;pointer-events:none;white-space:nowrap}
@@ -1204,301 +880,6 @@ html{overscroll-behavior-y:contain}
  },{passive:true});
  document.addEventListener('touchcancel',()=>{tracking=false;distance=0;indicator.classList.remove('visible','ready');indicator.style.transform='';},{passive:true});
 })();
-</script>
-
-
-<style id="all-page-headings-uppercase">
-/* Keep heading boxes sized to their text and capitalize all app page headings. */
-#app .page > h2,
-#app .page > .topline h2,
-#app .page .panel > h3,
-#app .page .chart-panel > h3,
-#app .page .topline h3,
-#app .page .mistake-dashboard-heading h2 {
-  text-transform: uppercase !important;
-  width: fit-content;
-  max-width: 100%;
-}
-</style>
-
-<style id="auto-plan-notice-and-trades-style">
-#page-notebook .auto-notice-board{border:1px solid #287b5c;border-left:5px solid #21c58b;border-radius:14px;padding:24px;background:linear-gradient(145deg,#0d3029,#0b1c2d);line-height:1.9;white-space:normal;font-size:20px}
-#page-notebook .auto-notice-board h4{margin:0 0 16px;color:#78e7b6;font-size:25px;line-height:1.5}
-#page-notebook .auto-notice-board p{margin:12px 0 16px;font-size:20px}
-#page-notebook .auto-notice-board b{font-size:21px;color:#e8fff5}
-#page-notebook .auto-notice-board ul{margin:8px 0 18px;padding-left:28px;font-size:20px}
-#page-notebook .auto-notice-board li{padding:4px 0}
-@media(max-width:600px){#page-notebook .auto-notice-board{padding:17px;font-size:18px}#page-notebook .auto-notice-board h4{font-size:22px}#page-notebook .auto-notice-board p,#page-notebook .auto-notice-board ul{font-size:18px}#page-notebook .auto-notice-board b{font-size:19px}}
-#page-notebook .auto-best-trade{border:1px solid #294b68;border-radius:12px;padding:12px;background:#0c1c2e;min-width:0}
-#page-notebook .auto-best-trade img{width:100%;max-height:240px;object-fit:contain;background:#07111e;border-radius:8px;margin-top:8px}
-</style>
-
-<style id="auto-plan-notice-board-paper-theme">
-/* हल्का क्रीम/भूरा कागज़ जैसा सूचना-पट्ट */
-#page-notebook .auto-notice-board{background:linear-gradient(135deg,#f7f1e6 0%,#eee2cf 100%)!important;border:1px solid #c9b99f!important;border-left:7px solid #b58a57!important;box-shadow:inset 0 0 22px rgba(115,82,43,.08),0 8px 22px rgba(0,0,0,.18)!important;color:#211b15!important;font-size:22px!important;line-height:1.85!important}
-#page-notebook .auto-notice-board h4,#page-notebook .auto-notice-board p,#page-notebook .auto-notice-board b,#page-notebook .auto-notice-board li,#page-notebook .auto-notice-board span,#page-notebook .auto-notice-board .muted{color:#211b15!important}
-#page-notebook .auto-notice-board h4{font-size:28px!important;border-bottom:1px solid #c9b99f;padding-bottom:12px}
-#page-notebook .auto-notice-board p{font-size:22px!important}
-#page-notebook .auto-notice-board b{font-size:23px!important}
-#page-notebook .auto-notice-board ul{font-size:22px!important}
-@media(max-width:600px){#page-notebook .auto-notice-board{font-size:19px!important;padding:18px!important}#page-notebook .auto-notice-board h4{font-size:24px!important}#page-notebook .auto-notice-board p,#page-notebook .auto-notice-board ul{font-size:19px!important}#page-notebook .auto-notice-board b{font-size:20px!important}}
-
-
-
-/* THE JANARAL TRADE — refined thin neon cards and separate headline boxes.
-   Visual-only overrides: preserve card backgrounds, layout and all page logic. */
-:root{
-  --jt-cyan:53,245,255;
-  --jt-blue:85,145,255;
-  --jt-yellow:255,216,77;
-  --jt-purple:184,107,255;
-  --jt-pink:255,98,212;
-  --jt-green:88,255,176;
-}
-
-/* Thin 1px perimeter glow for cards throughout the app, including Admin. */
-#app .page :is(
-  .panel,.metric,.chart-panel,.rule-panel,.card,.admin-card,.summary-card,
-  .video-card,.setup-card,.mistake-card,.rule-card,.report-card,
-  .subscription-card,.notebook-card,.payment-request,.review-card,
-  .demo-card,.demo-modal-card,.rule-date-item,.entry-rule-slider,
-  .rule-check-card,.rule-category-block,.auto-best-trade,.auto-plan-metric
-){
-  border-width:1px !important;
-  border-style:solid !important;
-  border-color:rgba(var(--jt-cyan),.34) !important;
-  box-shadow:
-    0 0 5px rgba(var(--jt-cyan),.17),
-    0 0 11px rgba(var(--jt-blue),.07),
-    inset 0 0 4px rgba(var(--jt-cyan),.025) !important;
-}
-
-/* Rotate the edge tint subtly between neighbouring cards. */
-#app .page .cards > :nth-child(6n+2),
-#app .page .chart-grid > :nth-child(6n+2),
-#app .page .summary-grid > :nth-child(6n+2),
-#app .page .report-grid > :nth-child(6n+2){
-  border-color:rgba(var(--jt-yellow),.40) !important;
-  box-shadow:0 0 5px rgba(var(--jt-yellow),.19),0 0 11px rgba(var(--jt-pink),.06),inset 0 0 4px rgba(var(--jt-yellow),.025) !important;
-}
-#app .page .cards > :nth-child(6n+3),
-#app .page .chart-grid > :nth-child(6n+3),
-#app .page .summary-grid > :nth-child(6n+3),
-#app .page .report-grid > :nth-child(6n+3){
-  border-color:rgba(var(--jt-pink),.40) !important;
-  box-shadow:0 0 5px rgba(var(--jt-pink),.19),0 0 11px rgba(var(--jt-purple),.07),inset 0 0 4px rgba(var(--jt-pink),.025) !important;
-}
-#app .page .cards > :nth-child(6n+4),
-#app .page .chart-grid > :nth-child(6n+4),
-#app .page .summary-grid > :nth-child(6n+4),
-#app .page .report-grid > :nth-child(6n+4){
-  border-color:rgba(var(--jt-green),.38) !important;
-  box-shadow:0 0 5px rgba(var(--jt-green),.17),0 0 11px rgba(var(--jt-cyan),.06),inset 0 0 4px rgba(var(--jt-green),.025) !important;
-}
-#app .page .cards > :nth-child(6n+5),
-#app .page .chart-grid > :nth-child(6n+5),
-#app .page .summary-grid > :nth-child(6n+5),
-#app .page .report-grid > :nth-child(6n+5){
-  border-color:rgba(var(--jt-blue),.42) !important;
-  box-shadow:0 0 5px rgba(var(--jt-blue),.19),0 0 11px rgba(var(--jt-purple),.06),inset 0 0 4px rgba(var(--jt-blue),.025) !important;
-}
-#app .page .cards > :nth-child(6n),
-#app .page .chart-grid > :nth-child(6n),
-#app .page .summary-grid > :nth-child(6n),
-#app .page .report-grid > :nth-child(6n){
-  border-color:rgba(var(--jt-purple),.42) !important;
-  box-shadow:0 0 5px rgba(var(--jt-purple),.19),0 0 11px rgba(var(--jt-pink),.06),inset 0 0 4px rgba(var(--jt-purple),.025) !important;
-}
-
-/* Each card heading becomes its own compact rounded neon title box.
-   KPI numbers are deliberately excluded. */
-#app .page .panel > h1,
-#app .page .panel > h2,
-#app .page .panel > h3,
-#app .page .chart-panel > h1,
-#app .page .chart-panel > h2,
-#app .page .chart-panel > h3,
-#app .page .rule-panel > h1,
-#app .page .rule-panel > h2,
-#app .page .rule-panel > h3,
-#app .page .summary-grid h3,
-#app .page .topline h3,
-#app .page .admin-card > h1,
-#app .page .admin-card > h2,
-#app .page .admin-card > h3,
-#app .page .review-card > h1,
-#app .page .review-card > h2,
-#app .page .review-card > h3,
-#app .page .demo-card h3,
-#app .page .metric:not(.auto-plan-metric) > h3{
-  display:inline-flex !important;
-  align-items:center;
-  width:fit-content;
-  max-width:100%;
-  box-sizing:border-box;
-  margin:0 0 12px !important;
-  padding:8px 12px !important;
-  border:1px solid rgba(var(--jt-cyan),.58) !important;
-  border-radius:11px !important;
-  background:
-    linear-gradient(110deg,rgba(var(--jt-cyan),.15),rgba(var(--jt-blue),.18) 35%,rgba(var(--jt-purple),.17) 68%,rgba(var(--jt-pink),.13)) !important;
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-  text-shadow:
-    0 0 4px rgba(var(--jt-cyan),.58),
-    0 0 8px rgba(var(--jt-blue),.34),
-    0 0 12px rgba(var(--jt-pink),.25),
-    0 0 15px rgba(var(--jt-yellow),.13) !important;
-  box-shadow:
-    0 0 5px rgba(var(--jt-cyan),.24),
-    0 0 10px rgba(var(--jt-blue),.13),
-    0 0 14px rgba(var(--jt-pink),.10),
-    inset 0 0 5px rgba(255,255,255,.035) !important;
-  line-height:1.3;
-}
-
-/* Distinct headline tint per card, rather than one identical colour everywhere. */
-#app .page .cards > :nth-child(6n+2) :is(h1,h2,h3),
-#app .page .chart-grid > :nth-child(6n+2) :is(h1,h2,h3),
-#app .page .summary-grid > :nth-child(6n+2) :is(h1,h2,h3),
-#app .page .report-grid > :nth-child(6n+2) :is(h1,h2,h3){
-  border-color:rgba(var(--jt-yellow),.72) !important;
-  background:linear-gradient(110deg,rgba(var(--jt-yellow),.18),rgba(var(--jt-pink),.14),rgba(var(--jt-purple),.16)) !important;
-  text-shadow:0 0 5px rgba(var(--jt-yellow),.55),0 0 10px rgba(var(--jt-pink),.32),0 0 14px rgba(var(--jt-purple),.20) !important;
-  box-shadow:0 0 6px rgba(var(--jt-yellow),.24),0 0 12px rgba(var(--jt-pink),.13) !important;
-}
-#app .page .cards > :nth-child(6n+3) :is(h1,h2,h3),
-#app .page .chart-grid > :nth-child(6n+3) :is(h1,h2,h3),
-#app .page .summary-grid > :nth-child(6n+3) :is(h1,h2,h3),
-#app .page .report-grid > :nth-child(6n+3) :is(h1,h2,h3){
-  border-color:rgba(var(--jt-pink),.72) !important;
-  background:linear-gradient(110deg,rgba(var(--jt-pink),.18),rgba(var(--jt-purple),.17),rgba(var(--jt-blue),.14)) !important;
-  text-shadow:0 0 5px rgba(var(--jt-pink),.55),0 0 10px rgba(var(--jt-purple),.34),0 0 14px rgba(var(--jt-blue),.20) !important;
-  box-shadow:0 0 6px rgba(var(--jt-pink),.23),0 0 12px rgba(var(--jt-purple),.14) !important;
-}
-#app .page .cards > :nth-child(6n+4) :is(h1,h2,h3),
-#app .page .chart-grid > :nth-child(6n+4) :is(h1,h2,h3),
-#app .page .summary-grid > :nth-child(6n+4) :is(h1,h2,h3),
-#app .page .report-grid > :nth-child(6n+4) :is(h1,h2,h3){
-  border-color:rgba(var(--jt-green),.70) !important;
-  background:linear-gradient(110deg,rgba(var(--jt-green),.16),rgba(var(--jt-cyan),.15),rgba(var(--jt-blue),.13)) !important;
-  text-shadow:0 0 5px rgba(var(--jt-green),.52),0 0 10px rgba(var(--jt-cyan),.32),0 0 14px rgba(var(--jt-blue),.20) !important;
-  box-shadow:0 0 6px rgba(var(--jt-green),.22),0 0 12px rgba(var(--jt-cyan),.13) !important;
-}
-#app .page .cards > :nth-child(6n+5) :is(h1,h2,h3),
-#app .page .chart-grid > :nth-child(6n+5) :is(h1,h2,h3),
-#app .page .summary-grid > :nth-child(6n+5) :is(h1,h2,h3),
-#app .page .report-grid > :nth-child(6n+5) :is(h1,h2,h3){
-  border-color:rgba(var(--jt-blue),.72) !important;
-  background:linear-gradient(110deg,rgba(var(--jt-blue),.18),rgba(var(--jt-purple),.15),rgba(var(--jt-cyan),.13)) !important;
-  text-shadow:0 0 5px rgba(var(--jt-blue),.55),0 0 10px rgba(var(--jt-purple),.34),0 0 14px rgba(var(--jt-cyan),.20) !important;
-  box-shadow:0 0 6px rgba(var(--jt-blue),.24),0 0 12px rgba(var(--jt-purple),.13) !important;
-}
-#app .page .cards > :nth-child(6n) :is(h1,h2,h3),
-#app .page .chart-grid > :nth-child(6n) :is(h1,h2,h3),
-#app .page .summary-grid > :nth-child(6n) :is(h1,h2,h3),
-#app .page .report-grid > :nth-child(6n) :is(h1,h2,h3){
-  border-color:rgba(var(--jt-purple),.72) !important;
-  background:linear-gradient(110deg,rgba(var(--jt-purple),.18),rgba(var(--jt-pink),.15),rgba(var(--jt-yellow),.11)) !important;
-  text-shadow:0 0 5px rgba(var(--jt-purple),.56),0 0 10px rgba(var(--jt-pink),.33),0 0 14px rgba(var(--jt-yellow),.19) !important;
-  box-shadow:0 0 6px rgba(var(--jt-purple),.24),0 0 12px rgba(var(--jt-pink),.13) !important;
-}
-
-/* KPI figures and ordinary text remain clean and readable. */
-#app .page .metric > h2,
-#app .page .cards .panel > h2,
-#app .page .metric h2{
-  display:block !important;
-  background:none !important;
-  border:0 !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  text-shadow:none !important;
-  -webkit-text-fill-color:currentColor !important;
-  padding:0 !important;
-}
-#app .page :is(p,span,label,li,td,th,.muted,small){
-  text-shadow:none !important;
-}
-#app .page table th,
-#app .page table td{
-  box-shadow:none !important;
-}
-@media(max-width:520px){
-  #app .page .panel > h1,
-  #app .page .panel > h2,
-  #app .page .panel > h3,
-  #app .page .chart-panel > h1,
-  #app .page .chart-panel > h2,
-  #app .page .chart-panel > h3,
-  #app .page .rule-panel > h1,
-  #app .page .rule-panel > h2,
-  #app .page .rule-panel > h3{
-    padding:7px 10px !important;
-    font-size:clamp(14px,4vw,18px) !important;
-  }
-}
-
-</style>
-
-<script id="trading-notebook-functionality">
-(()=>{
- const $=id=>document.getElementById(id);
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
- const getReview=t=>{let r=t.rule_review||{};if(typeof r==='string'){try{r=JSON.parse(r)}catch(e){r={}}}return r&&typeof r==='object'?r:{}};
- const tradePnl=t=>typeof pnl==='function'?pnl(t):Number(t.pnl||0);
- const tradeDay=t=>typeof dayName==='function'?dayName(t):'Unknown';
- const clean=v=>String(v||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
- const metric=(label,value,sub='')=>`<div class="panel auto-plan-metric"><div class="muted">${label}</div><h2>${value}</h2>${sub?`<small class="muted">${sub}</small>`:''}</div>`;
- let renderToken=0;
- function marketOptions(){if(!$('autoPlanMarket'))return;const marketValue=$('autoPlanMarket').value;let names=[];if(marketValue==='INDIAN')names=['SENSEX','NIFTY','BANKNIFTY'];else if(marketValue==='BITCOIN')names=['BITCOIN'];else names=['GOLD'];(trades||[]).filter(t=>market(t)===marketValue).forEach(t=>{const a=String(asset(t)||'').trim();if(a&&!names.some(x=>clean(x)===clean(a)))names.push(a)});const sel=$('autoPlanInstrument'),old=sel.value;sel.innerHTML='<option value="ALL">All instruments</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;}
- async function render(){
-  if(!$('autoPlanDay'))return;const token=++renderToken;
-  const day=$('autoPlanDay').value,marketValue=$('autoPlanMarket').value,instrument=$('autoPlanInstrument').value;
-  $('autoPlanHeading').textContent=day+' Trading Plan';
-  const rows=(trades||[]).filter(t=>market(t)===marketValue&&tradeDay(t)===day&&(instrument==='ALL'||clean(asset(t))===clean(instrument)));
-  const total=rows.length,wins=rows.filter(t=>tradePnl(t)>0).length,net=rows.reduce((a,t)=>a+tradePnl(t),0),wr=total?Math.round(wins/total*100):0;
-  $('autoPlanSummary').innerHTML=metric('Historical Trades',total,'Selected day & instrument')+metric('Historical Win Rate',total?wr+'%':'—','Winning trades / total')+metric('Net P&L',money(net),'Selected records')+metric('Winning Trades',wins,`${total-wins} non-winning trades`);
-  const group=fn=>{const m=new Map();rows.forEach(t=>{const k=fn(t)||'Unknown';if(!m.has(k))m.set(k,[]);m.get(k).push(t)});return [...m].map(([name,a])=>{const p=a.reduce((z,t)=>z+tradePnl(t),0),w=a.filter(t=>tradePnl(t)>0).length;return {name,n:a.length,w,p,rate:a.length?w/a.length*100:0,trades:a}})};
-  const setups=group(t=>t.setup||'').filter(x=>x.name&&x.name!=='Unknown').sort((a,b)=>((b.rate*0.65)+(b.p>0?20:0)+Math.log(1+b.n)*3)-((a.rate*0.65)+(a.p>0?20:0)+Math.log(1+a.n)*3));
-  const bestSetup=setups[0];
-  $('autoSetupRecommendations').innerHTML=total?(setups.length?setups.map((x,i)=>`<div class="auto-plan-row"><div><b>${i===0?'⭐ ':''}${esc(x.name)}</b><div class="muted">${x.n} trades · ${Math.round(x.rate)}% win rate · ${x.w} wins</div></div><div class="auto-plan-row-right"><b class="${x.p>=0?'green':'red'}">${money(x.p)}</b><span class="muted">${i===0?'Top recommendation':'Rank '+(i+1)}</span></div></div>`).join(''):'<p class="muted">Is selection ke liye setup data nahi mila.</p>'):'<p class="muted">Is weekday aur instrument ke liye saved trades nahi mile.</p>';
-  const usedRuleIds=new Set(),usedMistakes=new Map();
-  rows.forEach(t=>{const r=getReview(t);Object.entries(r).forEach(([k,v])=>{const m=k.match(/^rulePct_(.+)$/);if(m&&Number(v)>0)usedRuleIds.add(String(m[1]));});(Array.isArray(r.selectedMistakes)?r.selectedMistakes:[]).forEach(label=>usedMistakes.set(label,(usedMistakes.get(label)||0)+1));});
-  const personalRules=Array.isArray(customRulesCache)?customRulesCache:[];
-  const ruleItems=personalRules.filter(r=>r.type==='good'||r.type==='wrong').filter(r=>usedRuleIds.has(String(r.id))).map(r=>({rule:r,count:rows.filter(t=>Number(getReview(t)['rulePct_'+r.id])>0).length})).sort((a,b)=>b.count-a.count);
-  const good=ruleItems.filter(x=>x.rule.type==='good'),wrong=ruleItems.filter(x=>x.rule.type==='wrong');
-  $('autoRuleRecommendations').innerHTML=good.length?good.map(x=>`<div class="auto-plan-row"><div>✅ <b>${esc(x.rule.label)}</b><div class="muted">${x.count} selected trades · personal rule</div></div><span class="green">Follow</span></div>`).join(''):'<p class="muted">Is weekday/index ke trades mein aapka koi personal correct rule select nahi mila.</p>';
-  wrong.forEach(x=>{const n=rows.filter(t=>Number(getReview(t)['rulePct_'+x.rule.id])>0).length;if(n)usedMistakes.set(x.rule.label,(usedMistakes.get(x.rule.label)||0)+n);});
-  const mistakeItems=[...usedMistakes.entries()].sort((a,b)=>b[1]-a[1]);
-  $('autoMistakeRecommendations').innerHTML=mistakeItems.length?mistakeItems.map(([label,count])=>`<div class="auto-plan-row"><div>⚠️ <b>${esc(label)}</b><div class="muted">${count} selected trades mein mark kiya gaya</div></div><span class="red">Avoid</span></div>`).join(''):'<p class="muted">Is weekday/index ke trades mein selected mistake ka record nahi mila.</p>';
-  const hindiDays={Monday:'सोमवार',Tuesday:'मंगलवार',Wednesday:'बुधवार',Thursday:'गुरुवार',Friday:'शुक्रवार',Saturday:'शनिवार',Sunday:'रविवार'};
-  const hindiDay=hindiDays[day]||day;
-  const dayText=total?`${hindiDay} के ${total} पुराने सौदों में ${wins} सौदे लाभ में रहे। कुल लाभ या हानि ${money(net)} रही।`:`${hindiDay} और चुने हुए बाज़ार के लिए अभी पुराने सौदों का आँकड़ा उपलब्ध नहीं है। इसलिए किसी सेटअप की भरोसेमंद सिफारिश नहीं की जा सकती।`;
-  const rulesHtml=good.length?good.map(x=>`<li>${esc(x.rule.label)}</li>`).join(''):'<li>इस दिन और चुने हुए इंडेक्स के पुराने सौदों में आपका बनाया हुआ कोई सही नियम दर्ज नहीं मिला।</li>';
-  const mistakesHtml=mistakeItems.length?mistakeItems.slice(0,8).map(([m,c])=>`<li>${esc(m)} <span class="muted">(${c} बार दर्ज)</span></li>`).join(''):'<li>इस दिन और चुने हुए इंडेक्स के पुराने सौदों में आपकी बनाई हुई कोई गलती दर्ज नहीं मिली।</li>';
-  const secondSetup=setups[1];
-  const primaryText=bestSetup?`आपके पुराने ${hindiDay} के आँकड़ों में <b>${esc(bestSetup.name)}</b> पहला सुझाव है। इस सेटअप के ${bestSetup.n} सौदे दर्ज हैं, जिनमें ${bestSetup.w} लाभ वाले रहे और सफलता दर ${Math.round(bestSetup.rate)} प्रतिशत रही। पहले इसी सेटअप की अपनी तय शर्तों और संकेतों का इंतज़ार करें।`:'इस दिन और चुने हुए इंडेक्स के लिए पर्याप्त पुराने सौदे उपलब्ध नहीं हैं। इसलिए आज किसी सेटअप को पहला सुझाव नहीं दिया जा सकता।';
-  const secondText=secondSetup?`यदि <b>${esc(bestSetup.name)}</b> का सही मौका न मिले, तो जल्दबाज़ी में देर से प्रवेश न करें। <b>${esc(secondSetup.name)}</b> को दूसरे विकल्प के रूप में देखें। इसके ${secondSetup.n} पुराने सौदे दर्ज हैं और सफलता दर ${Math.round(secondSetup.rate)} प्रतिशत रही। दूसरे सेटअप में तभी प्रवेश करें जब उसी सेटअप की अपनी शर्तें पूरी हों; पहले सेटअप का संकेत दूसरे सेटअप पर लागू न करें।`:'इस चुने हुए दिन और इंडेक्स के लिए आँकड़ों में दूसरा सेटअप तय करने लायक रिकॉर्ड नहीं मिला। पहला मौका छूट जाए तो जबरदस्ती दूसरा सौदा न लें; अगले स्पष्ट अवसर का इंतज़ार करें।';
-  $('autoPlanNoticeBoard').innerHTML=`<h4>${esc(hindiDay)} · ${esc(instrument==='ALL'?'सभी इंडेक्स':instrument)} — आज की ट्रेडिंग योजना</h4><p><b>आज के पुराने आँकड़ों का सार:</b> ${dayText}</p><p><b>1. पहला सुझाव — सबसे अच्छा सेटअप:</b> ${primaryText}</p><p><b>2. पहला सेटअप छूट जाए तो क्या करें?</b> ${secondText}</p><p><b>3. आज पालन करने वाले आपके नियम:</b></p><ul>${rulesHtml}</ul><p><b>4. आज जिन गलतियों से बचना है:</b></p><ul>${mistakesHtml}</ul><p><b>5. आज का अनुशासन:</b> केवल अपने चुने हुए सेटअप की पुष्टि होने पर ही सौदा करें। पहला या दूसरा मौका छूटने पर उसका पीछा न करें। यदि कोई सेटअप अपनी शर्तें पूरी नहीं करता, तो सौदा न करना भी सही निर्णय है।</p><p class="muted"><b>ध्यान दें:</b> यह योजना केवल आपके पुराने सौदों के आँकड़ों पर आधारित है। यह आज के बाज़ार का पक्का संकेत या लाभ की गारंटी नहीं है। प्रवेश से पहले वर्तमान बाज़ार की स्थिति और अपनी जोखिम-सीमा अवश्य जाँचें।</p>`;
-  $('autoWeekdayRecommendations').innerHTML=total?`<div class="auto-plan-row"><div><b>${esc(day)}</b><div class="muted">${esc(instrument==='ALL'?'All instruments':instrument)} · ${total} trades · ${wins} wins</div></div><b class="${net>=0?'green':'red'}">${money(net)}</b></div>`:'<p class="muted">Is day ka historical record abhi available nahi hai.</p>';
-  const sample=bestSetup?bestSetup.trades.filter(t=>tradePnl(t)>0).sort((a,b)=>tradePnl(b)-tradePnl(a)).slice(0,3):[];
-  $('autoBestTrades').innerHTML=sample.length?sample.map((t,i)=>{const r=getReview(t),shot=r.screenshot_path;return `<div class="auto-best-trade"><b>#${i+1} · ${esc(t.setup||'Setup')}</b><div class="muted">${esc(t.trade_date||'')} · ${esc(asset(t))} · ${esc(t.entry_time||'—')} – ${esc(t.exit_time||'—')}</div><div class="${tradePnl(t)>=0?'green':'red'}"><b>${money(tradePnl(t))}</b></div><div class="muted">Entry: ${esc(t.entry_price??'—')} · Exit: ${esc(t.exit_price??'—')}</div><div class="auto-best-shot" data-shot="${esc(shot||'')}">${shot?'Screenshot load ho raha hai…':'Is trade ka screenshot save nahi hai.'}</div></div>`}).join(''):'<p class="muted">Top recommended setup ke profitable historical trades nahi mile, ya screenshot/trade data abhi available nahi hai.</p>';
-  for(const el of $('autoBestTrades').querySelectorAll('[data-shot]')){const path=el.dataset.shot;if(!path)continue;try{const {data,error}=await client.storage.from('trade-screenshots').createSignedUrl(path,3600);if(token!==renderToken)return;el.innerHTML=error?'<span class="muted">Screenshot open nahi ho paya.</span>':`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="Saved historical trade screenshot"></a>`}catch(e){el.textContent='Screenshot load nahi ho paya.'}}
- }
- $('autoPlanMarket')?.addEventListener('change',()=>{marketOptions();render()});$('autoPlanInstrument')?.addEventListener('change',render);$('autoPlanDay')?.addEventListener('change',render);$('refreshAutoPlan')?.addEventListener('click',()=>{marketOptions();render()});
- const oldPage=window.page;if(typeof oldPage==='function'){window.page=function(name){oldPage(name);if(name==='notebook'){marketOptions();render();}};}
- document.addEventListener('click',e=>{if(e.target.closest('[data-page="notebook"]'))setTimeout(()=>{marketOptions();render()},150)});
- const init=()=>{if(typeof trades!=='undefined'){marketOptions();render()}};setTimeout(init,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)init()});
-})();
-</script>
-<script id="janaral-service-worker-registration">
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Service worker registration failed:', err));
-  });
-}
 </script>
 
 </body></html>
