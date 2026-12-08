@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE JANARAL TRADE</title>
+<title>THE JOURNAL TRADE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -533,7 +533,7 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 <meta name="theme-color" content="#0b111e">
 
 
-<style id="janaral-logo-header">
+<style id="journal-logo-header">
 .brand-header{display:flex;align-items:center;gap:12px}
 .brand-header img{width:48px;height:48px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,190,55,.55)}
 @media(max-width:480px){.brand-header img{width:40px;height:40px}}
@@ -562,7 +562,7 @@ main{width:100%!important;max-width:none!important;margin:0!important;padding:10
 @media(max-width:600px){#page-notebook .auto-plan-section-title{align-items:flex-start;flex-direction:column}#page-notebook .auto-plan-row{align-items:flex-start}}
 </style>
 
-<style id="janaral-shadow-pulse-effects">
+<style id="journal-shadow-pulse-effects">
 /* Subtle shadow glow for dashboard emojis and headings */
 .metric-emoji,.demo-icon,.nav-icon,.card-icon,.section-icon{
   filter:drop-shadow(0 0 5px rgba(110,190,255,.62)) drop-shadow(0 2px 5px rgba(0,0,0,.55));
@@ -577,17 +577,17 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 }
 /* Gentle pulse glow on the website logo only */
 .brand-header img{
-  animation:janaralLogoPulse 2.8s ease-in-out infinite;
+  animation:journalLogoPulse 2.8s ease-in-out infinite;
   box-shadow:0 0 7px rgba(255,190,55,.42),0 0 14px rgba(255,190,55,.20);
 }
-@keyframes janaralLogoPulse{
+@keyframes journalLogoPulse{
   0%,100%{filter:drop-shadow(0 0 3px rgba(255,190,55,.35));box-shadow:0 0 6px rgba(255,190,55,.35),0 0 12px rgba(255,190,55,.16)}
   50%{filter:drop-shadow(0 0 10px rgba(255,190,55,.82));box-shadow:0 0 12px rgba(255,190,55,.75),0 0 23px rgba(255,190,55,.38)}
 }
 @media(prefers-reduced-motion:reduce){.brand-header img{animation:none}}
 </style>
 
-<style id="janaral-multicolor-card-headings">
+<style id="journal-multicolor-card-headings">
 /* Card design inspired by the supplied Neon/Shadow/Pulse reference: distinct colored title strips. */
 #app .page .metric{border:1px solid rgba(105,190,255,.42)!important;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 10px rgba(80,170,255,.12)!important}
 #app .page .metric>p{display:flex;align-items:center;gap:8px;min-height:38px;margin:-19px -19px 13px!important;padding:9px 13px!important;border-radius:14px 14px 9px 9px;color:#fff!important;font-size:11px!important;font-weight:800!important;letter-spacing:.45px;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 7px currentColor;box-shadow:inset 0 -1px 0 #ffffff38,0 3px 12px #0005}
@@ -607,7 +607,7 @@ header .brand-header h1,.brand-header h1,.dashboard-title,h1.section-title,
 </style>
 
 
-<style id="janaral-thin-neon-outline-all-cards">
+<style id="journal-thin-neon-outline-all-cards">
 /* Thin glowing perimeter only: no thick title bars or heavy card borders. */
 #app .page .metric,
 #app .page .panel,
@@ -777,7 +777,7 @@ html body .brand-header * {
 </style>
 <style id="fresh-neon-dashboard-theme">
 
-/* ===== THE JANARAL TRADE: fresh reference-inspired neon dashboard theme ===== */
+/* ===== THE JOURNAL TRADE: fresh reference-inspired neon dashboard theme ===== */
 :root{
  --bg:#030b18;--panel:#06172b;--panel2:#081d34;--line:#173c5c;
  --text:#f3f8ff;--muted:#9bb3ce;
@@ -798,9 +798,9 @@ header{
  width:66px!important;height:66px!important;border-radius:50%!important;
  border:2px solid var(--neon-green)!important;
  box-shadow:0 0 7px #00f0a0,0 0 18px #00f0a080,0 0 30px #00f0a040!important;
- animation:janaralLogoPulse 3s ease-in-out infinite;
+ animation:journalLogoPulse 3s ease-in-out infinite;
 }
-@keyframes janaralLogoPulse{0%,100%{box-shadow:0 0 6px #00f0a0,0 0 15px #00f0a070}50%{box-shadow:0 0 10px #00f0a0,0 0 26px #00f0a0,0 0 40px #00f0a055}}
+@keyframes journalLogoPulse{0%,100%{box-shadow:0 0 6px #00f0a0,0 0 15px #00f0a070}50%{box-shadow:0 0 10px #00f0a0,0 0 26px #00f0a0,0 0 40px #00f0a055}}
 header h1{
  color:#f6fbff!important;font-size:clamp(20px,2vw,29px)!important;
  text-shadow:0 0 8px #22dfff70!important;letter-spacing:.7px!important;
@@ -923,7 +923,7 @@ button.danger{border-color:#ff5277!important}
 }
 
 </style>
-<style id="janaral-fullscreen-neon-final">
+<style id="journal-fullscreen-neon-final">
 :root{--jt-cyan:#21eaff;--jt-blue:#36a9ff;--jt-purple:#d34cff;--jt-pink:#ff4fa3;--jt-green:#00f0a0;--jt-gold:#ffd45a}
 html,body{width:100%!important;max-width:100%!important;margin:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
 *,*:before,*:after{box-sizing:border-box}
@@ -949,18 +949,18 @@ main{padding:12px clamp(8px,1.2vw,20px) 28px!important}
 #app .page .cards>:nth-child(6n+5) :is(h1,h2,h3,h4),#app .page .chart-grid>:nth-child(6n+5) :is(h1,h2,h3,h4){border-color:#00f0a0!important;background:linear-gradient(110deg,#00f0a020,#21eaff18,#36a9ff18)!important;box-shadow:0 0 6px #00f0a033!important}
 /* Clean readable text globally: glow belongs to the card/title box, never letters */
 html body #app .page *,html body #app header *,html body #app nav *,html body #app .sidebar *{text-shadow:none!important}
-#app .brand-header img{animation:janaralLogoPulse 2.8s ease-in-out infinite!important}
-@keyframes janaralLogoPulse{0%,100%{filter:drop-shadow(0 0 2px #ffd45a55)}50%{filter:drop-shadow(0 0 7px #ffd45a99)}}
+#app .brand-header img{animation:journalLogoPulse 2.8s ease-in-out infinite!important}
+@keyframes journalLogoPulse{0%,100%{filter:drop-shadow(0 0 2px #ffd45a55)}50%{filter:drop-shadow(0 0 7px #ffd45a99)}}
 @media(max-width:900px){#app .app-shell{grid-template-columns:1fr!important;gap:8px!important}main{padding:10px 8px 22px!important}#page-subscription .cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}}
 @media(max-width:560px){#app .page .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important;gap:10px!important}#app .page :is(.panel,.chart-panel) > :is(h1,h2,h3,h4){font-size:clamp(13px,4vw,17px)!important;padding:7px 9px!important}}
 </style>
 </head>
 <body>
-<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JANARAL TRADE logo" width="48" height="48"><div><h1>THE JANARAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="janaralWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JANARAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
+<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
 <main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
-<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JANARAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JANARAL%20TRADE%20(1).apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
-  <div class="demo-heading"><h2>🚀 Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JANARAL TRADE</strong> can do for you — sample preview only</p></div>
+<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JOURNAL%20TRADE%20(1).apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
+  <div class="demo-heading"><h2>🚀 Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JOURNAL TRADE</strong> can do for you — sample preview only</p></div>
   <div class="demo-grid">
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">📊</span><h3>Dashboard</h3></div><p>Track overall performance with clear charts and key metrics.</p><div class="demo-mini"><div class="demo-bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:66%"></i></div><div class="demo-stat">WIN RATE<br><b>68.5%</b><br>NET P&amp;L <b>+₹8,450</b></div></div><button class="demo-btn" data-demo="Dashboard">View Demo →</button></article>
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">🏆</span><h3>Setup &amp; Day Reports</h3></div><p>Find your strongest setup and most profitable weekdays.</p><div class="demo-mini"><div class="demo-stat">Monday&nbsp; <b>MS1&nbsp; 60%</b><br>Tuesday&nbsp; <b>MS2&nbsp; 70%</b><br>Wednesday&nbsp; <b>JD&nbsp; 65%</b></div></div><button class="demo-btn" data-demo="Setup & Day Reports">View Demo →</button></article>
@@ -971,7 +971,7 @@ html body #app .page *,html body #app header *,html body #app nav *,html body #a
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">📈</span><h3>Analytics</h3></div><p>Understand P&amp;L trends and compare your markets.</p><div class="demo-mini"><div class="demo-bars"><i style="height:25%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:72%"></i><i style="height:94%"></i></div></div><button class="demo-btn" data-demo="Analytics">View Demo →</button></article>
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">⭐</span><h3>And Much More...</h3></div><p>Multi-market tracking, custom rules and trade editing.</p><div class="demo-mini"><div class="demo-stat">✓ Edit / Delete Trades<br>✓ Custom Rules<br>✓ NIFTY · BTC · GOLD</div></div><button class="demo-btn" data-demo="More Features">View Demo →</button></article>
   </div>
-  <p class="demo-foot">Start Your Trading Journey with THE JANARAL TRADE Today!</p>
+  <p class="demo-foot">Start Your Trading Journey with THE JOURNAL TRADE Today!</p>
 </section>
 <div class="demo-modal" id="demoModal"><div class="demo-modal-card"><button class="secondary demo-modal-close" id="demoModalClose">✕</button><div class="kicker">SAMPLE PREVIEW</div><h3 id="demoModalTitle">Demo</h3><p id="demoModalText">This is sample information only.</p><small class="muted">यह केवल Demo data है। आपका असली trading data सुरक्षित रहेगा और यहाँ नहीं दिखेगा।</small></div></div>
 
@@ -1048,7 +1048,7 @@ html body #app .page *,html body #app header *,html body #app nav *,html body #a
 <section id="page-admin" class="page"><div class="kicker">OWNER CONTROLS</div><h2>Admin Panel — Payment Verification</h2><p class="muted">UTR ko bank / UPI app mein verify karne ke baad hi approve karein.</p>
  <div class="cards"><div class="metric"><p>Pending</p><h2 id="adminPendingCount">0</h2></div><div class="metric"><p>Approved</p><h2 id="adminApprovedCount">0</h2></div><div class="metric"><p>Rejected</p><h2 id="adminRejectedCount">0</h2></div></div>
  <button type="button" id="refreshAdminPayments">Refresh Payments</button><div id="adminPaymentsList" class="panel" style="margin-top:14px">Loading…</div>
- <div class="panel" style="margin-top:18px"><h3>🎬 TRAINING VIDEO MANAGER</h3><p class="muted">Naya video upload karne par purana video replace ho jayega. Zarurat par video delete bhi kar sakte hain.</p><div class="field"><label for="trainingVideoTitleInput">VIDEO TITLE</label><input id="trainingVideoTitleInput" maxlength="120" placeholder="Jaise: THE JANARAL TRADE - Complete Guide"></div><div class="field"><label for="trainingVideoFile">UPLOAD / REPLACE VIDEO</label><input id="trainingVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="muted">MP4 / WEBM / OGG / MOV. Behtar playback ke liye MP4 use karein.</small></div><div class="actions"><button type="button" id="saveTrainingVideoBtn">Upload / Replace Video</button><button type="button" class="danger" id="deleteTrainingVideoBtn">Delete Current Video</button></div><div id="trainingAdminMessage" class="notice hidden"></div></div>
+ <div class="panel" style="margin-top:18px"><h3>🎬 TRAINING VIDEO MANAGER</h3><p class="muted">Naya video upload karne par purana video replace ho jayega. Zarurat par video delete bhi kar sakte hain.</p><div class="field"><label for="trainingVideoTitleInput">VIDEO TITLE</label><input id="trainingVideoTitleInput" maxlength="120" placeholder="Jaise: THE JOURNAL TRADE - Complete Guide"></div><div class="field"><label for="trainingVideoFile">UPLOAD / REPLACE VIDEO</label><input id="trainingVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="muted">MP4 / WEBM / OGG / MOV. Behtar playback ke liye MP4 use karein.</small></div><div class="actions"><button type="button" id="saveTrainingVideoBtn">Upload / Replace Video</button><button type="button" class="danger" id="deleteTrainingVideoBtn">Delete Current Video</button></div><div id="trainingAdminMessage" class="notice hidden"></div></div>
  <div class="panel" style="margin-top:18px"><h3>🎟 COUPON CODE MANAGER</h3><p class="muted">Discount percentage set karein. User ko selected plan par utna hi discount milega.</p><input type="hidden" id="couponEditId"><div class="grid"><div class="field"><label for="adminCouponCode">COUPON CODE</label><input id="adminCouponCode" maxlength="40" placeholder="WELCOME20"></div><div class="field"><label for="adminCouponPercent">DISCOUNT PERCENTAGE (%)</label><input id="adminCouponPercent" type="number" min="1" max="100" step="1" placeholder="20"></div></div><div class="actions"><button type="button" id="saveCouponBtn">Save Coupon</button><button type="button" class="secondary" id="cancelCouponEditBtn">Clear / New Coupon</button></div><div id="couponAdminMessage" class="notice hidden"></div><div id="adminCouponsList" style="margin-top:12px">Coupons load ho rahe hain…</div></div>
  <div id="adminMessage" class="notice hidden"></div>
 </section>
@@ -1096,7 +1096,7 @@ function formatJournalDate(value){if(!value)return '';const raw=String(value).tr
 
 
 let REVIEW_RULES=[];
-function customRulesKey(){return 'janaral_trade_custom_rules_'+(currentUser?.id||'guest')}
+function customRulesKey(){return 'journal_trade_custom_rules_'+(currentUser?.id||'guest')}
 function loadLegacyCustomRules(){try{return JSON.parse(localStorage.getItem(customRulesKey())||'[]')}catch(e){return []}}
 function loadCustomRules(){return customRulesCache}
 function ruleEmoji(label,type){
@@ -1125,7 +1125,7 @@ async function syncCustomRules(){
  }catch(error){customRulesCache=[];refreshUserRules();const box=$('customRulesList');if(box)box.innerHTML='<p class="red">Rules database error: '+esc(error.message)+'. Supabase SQL setup aur RLS policies check karein.</p>';return error;}
 }
 function allRuleTypes(){return REVIEW_RULES.map(x=>x.type)}
-function reviewStoreKey(){return 'janaral_trade_reviews_'+(currentUser?.id||'guest')}
+function reviewStoreKey(){return 'journal_trade_reviews_'+(currentUser?.id||'guest')}
 function getReview(id){const trade=trades.find(x=>String(x.id)===String(id));let review=trade?.rule_review&&typeof trade.rule_review==='object'?trade.rule_review:null;if(!review){try{review=JSON.parse(localStorage.getItem(reviewStoreKey())||'{}')[id]||{}}catch(e){review={}}}if(review&&Object.keys(review).length){review.discipline=disciplineFromData(review);}return review||{}}
 function setReview(id,data){const trade=trades.find(x=>String(x.id)===String(id));if(trade)trade.rule_review=data}
 function ruleValueKey(rule){return 'rule_'+rule.id}
@@ -1387,7 +1387,7 @@ const SUBSCRIPTION_PLANS={monthly:{name:'Monthly',amount:199,days:30},quarterly:
 let selectedPaymentPlan=null,isSiteAdmin=false,subscriptionActive=false,appliedCoupon=null,currentTrainingVideo=null;
 function isAdminUser(){return String(currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;}
 function discountedAmount(){if(!selectedPaymentPlan)return 0;return Math.max(0,Math.round(selectedPaymentPlan.amount*(1-(appliedCoupon?.discount_percent||0)/100)));}
-function refreshPaymentQr(){if(!selectedPaymentPlan)return;const p=selectedPaymentPlan,amount=discountedAmount();$('payPlanTitle').textContent=`${p.name} Plan — ₹${amount}`;$('payPlanInfo').textContent=`${p.days} days access · Original ₹${p.amount}${appliedCoupon?` · ${appliedCoupon.discount_percent}% OFF · Pay ₹${amount}`:` · Pay ₹${amount}`}`;$('paymentQr').innerHTML='';const intent=`upi://pay?pa=${encodeURIComponent(PAYMENT_UPI_ID)}&pn=${encodeURIComponent('THE JANARAL TRADE')}&am=${amount}&cu=INR&tn=${encodeURIComponent('THE JANARAL TRADE '+p.name)}`;if(window.QRCode)new QRCode($('paymentQr'),{text:intent,width:210,height:210});$('couponPriceInfo').textContent=appliedCoupon?`Original: ₹${p.amount} | Discount: ${appliedCoupon.discount_percent}% | Payable: ₹${amount}`:`Plan amount: ₹${p.amount}`;}
+function refreshPaymentQr(){if(!selectedPaymentPlan)return;const p=selectedPaymentPlan,amount=discountedAmount();$('payPlanTitle').textContent=`${p.name} Plan — ₹${amount}`;$('payPlanInfo').textContent=`${p.days} days access · Original ₹${p.amount}${appliedCoupon?` · ${appliedCoupon.discount_percent}% OFF · Pay ₹${amount}`:` · Pay ₹${amount}`}`;$('paymentQr').innerHTML='';const intent=`upi://pay?pa=${encodeURIComponent(PAYMENT_UPI_ID)}&pn=${encodeURIComponent('THE JOURNAL TRADE')}&am=${amount}&cu=INR&tn=${encodeURIComponent('THE JOURNAL TRADE '+p.name)}`;if(window.QRCode)new QRCode($('paymentQr'),{text:intent,width:210,height:210});$('couponPriceInfo').textContent=appliedCoupon?`Original: ₹${p.amount} | Discount: ${appliedCoupon.discount_percent}% | Payable: ₹${amount}`:`Plan amount: ₹${p.amount}`;}
 function choosePaymentPlan(code){const p=SUBSCRIPTION_PLANS[code];if(!p)return;selectedPaymentPlan={code,...p};appliedCoupon=null;$('couponCodeInput').value='';$('couponMessage').textContent='';refreshPaymentQr();$('paymentSubmitForm').dataset.plan=code;}
 async function applySubscriptionCoupon(){if(!selectedPaymentPlan){$('couponMessage').textContent='Pehle subscription plan select karein.';return;}const code=$('couponCodeInput').value.trim().toUpperCase();if(!code){appliedCoupon=null;$('couponMessage').textContent='Coupon code daalein.';refreshPaymentQr();return;}const {data,error}=await client.from('subscription_coupons').select('code,discount_percent,is_active').eq('code',code).eq('is_active',true).maybeSingle();if(error){$('couponMessage').textContent='Coupon check nahi hua. Database setup check karein.';return;}if(!data){appliedCoupon=null;$('couponMessage').textContent='Invalid ya inactive coupon code.';refreshPaymentQr();return;}appliedCoupon={code:data.code,discount_percent:Number(data.discount_percent)};$('couponMessage').textContent=`Coupon applied! ${data.discount_percent}% discount mil gaya.`;refreshPaymentQr();}
 
@@ -1449,18 +1449,18 @@ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('o
 
 
 <style id="whatsapp-support-style">
-#janaralWhatsAppSupport{position:static;display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:4px;padding:6px 10px;border-radius:999px;background:#25D366;color:#073b20;text-decoration:none;font:700 12px/1.2 Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s ease}
-#janaralWhatsAppSupport:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,.24)}
-#janaralWhatsAppSupport .wa-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#25D366;font-size:15px;flex:0 0 auto}
-@media(max-width:600px){#janaralWhatsAppSupport{padding:6px 9px;font-size:11px}}
+#journalWhatsAppSupport{position:static;display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:4px;padding:6px 10px;border-radius:999px;background:#25D366;color:#073b20;text-decoration:none;font:700 12px/1.2 Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s ease}
+#journalWhatsAppSupport:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,.24)}
+#journalWhatsAppSupport .wa-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#25D366;font-size:15px;flex:0 0 auto}
+@media(max-width:600px){#journalWhatsAppSupport{padding:6px 9px;font-size:11px}}
 </style>
 <style id="pull-to-refresh-style">
 html{overscroll-behavior-y:contain}
-#janaralPullRefresh{position:fixed;top:0;left:50%;z-index:100000;transform:translate(-50%,-120%);display:flex;align-items:center;gap:9px;padding:10px 17px;border-radius:0 0 18px 18px;background:#123b50;color:#fff;border:1px solid #286b68;border-top:0;box-shadow:0 5px 18px #0004;font:600 13px Arial,sans-serif;transition:transform .16s ease;pointer-events:none;white-space:nowrap}
-#janaralPullRefresh.visible{transform:translate(-50%,0)}
-#janaralPullRefresh .ptr-icon{font-size:18px;display:inline-block;transition:transform .16s ease}
-#janaralPullRefresh.ready .ptr-icon{transform:rotate(180deg)}
-#janaralPullRefresh.loading .ptr-icon{animation:ptr-spin .8s linear infinite}
+#journalPullRefresh{position:fixed;top:0;left:50%;z-index:100000;transform:translate(-50%,-120%);display:flex;align-items:center;gap:9px;padding:10px 17px;border-radius:0 0 18px 18px;background:#123b50;color:#fff;border:1px solid #286b68;border-top:0;box-shadow:0 5px 18px #0004;font:600 13px Arial,sans-serif;transition:transform .16s ease;pointer-events:none;white-space:nowrap}
+#journalPullRefresh.visible{transform:translate(-50%,0)}
+#journalPullRefresh .ptr-icon{font-size:18px;display:inline-block;transition:transform .16s ease}
+#journalPullRefresh.ready .ptr-icon{transform:rotate(180deg)}
+#journalPullRefresh.loading .ptr-icon{animation:ptr-spin .8s linear infinite}
 @keyframes ptr-spin{to{transform:rotate(360deg)}}
 
 /* UPI copy button layout */
@@ -1468,11 +1468,11 @@ html{overscroll-behavior-y:contain}
 .upi-copy-row p{margin:0!important;overflow-wrap:anywhere}
 .upi-copy-btn{width:auto!important;min-height:38px!important;padding:8px 16px!important;white-space:nowrap}
 </style>
-<div id="janaralPullRefresh" role="status" aria-live="polite"><span class="ptr-icon">↓</span><span id="janaralPullRefreshText">Refresh ke liye neeche kheenchein</span></div>
-<script id="janaral-pull-to-refresh">
+<div id="journalPullRefresh" role="status" aria-live="polite"><span class="ptr-icon">↓</span><span id="journalPullRefreshText">Refresh ke liye neeche kheenchein</span></div>
+<script id="journal-pull-to-refresh">
 (()=>{
- const indicator=document.getElementById('janaralPullRefresh');
- const label=document.getElementById('janaralPullRefreshText');
+ const indicator=document.getElementById('journalPullRefresh');
+ const label=document.getElementById('journalPullRefreshText');
  if(!indicator||!label||!('ontouchstart' in window))return;
  let startY=0, distance=0, tracking=false, refreshing=false;
  const threshold=82, maxPull=125;
@@ -1545,7 +1545,7 @@ html{overscroll-behavior-y:contain}
 
 
 
-/* THE JANARAL TRADE — refined thin neon cards and separate headline boxes.
+/* THE JOURNAL TRADE — refined thin neon cards and separate headline boxes.
    Visual-only overrides: preserve card backgrounds, layout and all page logic. */
 :root{
   --jt-cyan:53,245,255;
@@ -1793,7 +1793,7 @@ html{overscroll-behavior-y:contain}
  const init=()=>{if(typeof trades!=='undefined'){marketOptions();render()}};setTimeout(init,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)init()});
 })();
 </script>
-<script id="janaral-service-worker-registration">
+<script id="journal-service-worker-registration">
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Service worker registration failed:', err));
