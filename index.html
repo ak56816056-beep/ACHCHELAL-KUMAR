@@ -1947,4 +1947,30 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
+
+<style id="absolute-kpi-shadow-removal">
+/* Final override: remove every visual shadow/glow from KPI text and icons. */
+#app .page .metric,
+#app .page .metric *,
+#app .page .auto-plan-metric,
+#app .page .auto-plan-metric *,
+#app .page .kpi-card,
+#app .page .kpi-card *,
+#app .page [class*="kpi"],
+#app .page [class*="kpi"] * {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+#app .page .metric > h2,
+#app .page .auto-plan-metric > h2,
+#app .page .kpi-card h2,
+#app .page [class*="kpi"] h2 {
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+</style>
+
 </body></html>
