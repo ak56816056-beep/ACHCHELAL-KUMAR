@@ -1973,4 +1973,34 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
+
+<style id="match-all-dashboard-kpi-values-to-total-trades">
+/* Make every dashboard KPI number look exactly like the clean Total Trades value. */
+#page-dashboard .cards > .metric > h2,
+#page-dashboard .cards > .metric > h2::before,
+#page-dashboard .cards > .metric > h2::after,
+#page-dashboard .cards > .metric > h2 * {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+#page-dashboard .cards > .metric > h2 {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 4px 0 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+</style>
+
 </body></html>
