@@ -2003,4 +2003,41 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
+
+<style id="verified-dashboard-kpi-number-cleanup-v2">
+/* Match every dashboard KPI number to the clean Total Trades number.
+   Remove the grey value plate/background, inset glow and all number shadows. */
+#page-dashboard .cards .metric > h2,
+#page-dashboard .cards .metric > h2::before,
+#page-dashboard .cards .metric > h2::after,
+#page-dashboard .cards .metric > h2 *,
+#page-dashboard .cards .metric > small,
+#page-dashboard .cards .metric > small::before,
+#page-dashboard .cards .metric > small::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+}
+#page-dashboard .cards .metric > h2 {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 9px 0 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+</style>
 </body></html>
