@@ -1445,9 +1445,51 @@ async function verifyForgotOtp(){const token=$('authOtp').value.trim();if(!/^\d{
 $('switchAuth').onclick=()=>setAuthFlow(authFlow==='signup'?'login':'signup');
 $('forgotPassword').onclick=async()=>{try{hide('authMessage');if(!client)throw new Error('Login service load nahi hua. Page refresh karein.');await startForgot()}catch(e){message('authMessage',e.message||'OTP nahi bheja ja saka.','error')}};
 $('resendOtp').onclick=async()=>{try{if(authFlow==='signup_otp'){const r=await client.auth.resend({type:'signup',email:pendingIdentifier});if(r.error)throw r.error;}else if(authFlow==='forgot_otp'){const r=await client.auth.resetPasswordForEmail(pendingIdentifier);if(r.error)throw r.error;}message('authMessage','Email par naya OTP/reset email bhej diya gaya.','good')}catch(e){message('authMessage',e.message||'Email resend nahi hua.','error')}};
-$('authButton').onclick=async()=>{hide('authMessage');if(!client){message('authMessage','Supabase connection is not ready. Refresh the page and try again.','error');return}authBusy(true,'Please wait...');try{if(authFlow==='signup'){await sendSignupOtp()}else if(authFlow==='signup_otp'){await verifySignupOtp()}else if(authFlow==='forgot_otp'){await verifyForgotOtp()}else if(authFlow==='reset_password'){const p=$('newPassword').value;if(p.length<6)throw new Error('Naya password kam se kam 6 characters ka rakhein.');const {error}=await client.auth.updateUser({password:p});if(error)throw error;await client.auth.signOut();setAuthFlow('login');message('authMessage','Password successfully change ho gaya. Ab naye password se Login karein.','good')}else{const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');const {data,error}=await client.auth.signInWithPassword({email:id.value,password});if(error)throw error;if(data.user)await showApp(data.user)}}catch(e){message('authMessage',e.message||'Authentication nahi ho paya.','error')}finally{authBusy(false)}};
+$('authButton').onclick=async()=>{hide('authMessage');if(!client){message('authMessage','Login service abhi initialize ho raha hai. 2–3 seconds wait karke dobara try karein; agar setup error dikhe to page refresh karein.','error');return}authBusy(true,'Please wait...');try{if(authFlow==='signup'){await sendSignupOtp()}else if(authFlow==='signup_otp'){await verifySignupOtp()}else if(authFlow==='forgot_otp'){await verifyForgotOtp()}else if(authFlow==='reset_password'){const p=$('newPassword').value;if(p.length<6)throw new Error('Naya password kam se kam 6 characters ka rakhein.');const {error}=await client.auth.updateUser({password:p});if(error)throw error;await client.auth.signOut();setAuthFlow('login');message('authMessage','Password successfully change ho gaya. Ab naye password se Login karein.','good')}else{const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');const {data,error}=await client.auth.signInWithPassword({email:id.value,password});if(error)throw error;if(data.user)await showApp(data.user)}}catch(e){message('authMessage',e.message||'Authentication nahi ho paya.','error')}finally{authBusy(false)}};
 $('logout').onclick=async()=>{await client.auth.signOut();currentUser=null;appLoadUserId=null;trades=[];mySetups=[];subscriptionActive=false;$('app').classList.remove('subscription-only');hide('app');hide('userBar');show('authBox')};
-(async()=>{if(!window.supabase){message('setupNotice','Login service load nahi hua. Internet check karke page refresh karein.','error');show('setupNotice');return}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);initDateParts();setDateParts(localISODate());try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session)showApp(data.session.user);client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session){currentUser=session.user;pendingIdentifier=session.user.email||'';$('authIdentifier').value=pendingIdentifier;hide('app');hide('userBar');show('authBox');setAuthFlow('reset_password');$('authIdentifier').value=pendingIdentifier;$('authIdentifier').disabled=true;message('authMessage','Email verify ho gaya. Aapka email upar bhara hua hai. Ab naya password daal kar Update Password dabayein.','good');show('authMessage');return;}if(event==='SIGNED_OUT'||!session){hide('app');hide('userBar');show('authBox')}})}catch(err){message('setupNotice','App start nahi ho paya: '+(err.message||err), 'error');show('setupNotice')}})().catch(err=>{const n=document.getElementById('setupNotice');if(n){n.textContent='App mein error aaya: '+(err.message||err);n.classList.remove('hidden');n.classList.add('error')}});
+async function ensureSupabaseLibrary(){
+  if(window.supabase&&typeof window.supabase.createClient==='function')return window.supabase;
+  const sources=[
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://unpkg.com/@supabase/supabase-js@2'
+  ];
+  for(const src of sources){
+    try{
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');script.src=src;script.async=true;
+        script.onload=()=>resolve();script.onerror=()=>reject(new Error('CDN load failed'));
+        document.head.appendChild(script);
+      });
+      if(window.supabase&&typeof window.supabase.createClient==='function')return window.supabase;
+    }catch(e){}
+  }
+  throw new Error('Supabase library CDN load nahi hua. Internet/ad-blocker check karke refresh karein.');
+}
+(async()=>{
+  try{
+    const sb=await ensureSupabaseLibrary();
+    client=sb.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+    initDateParts();setDateParts(localISODate());
+    const {data,error}=await client.auth.getSession();if(error)throw error;
+    if(data.session)await showApp(data.session.user);
+    client.auth.onAuthStateChange((event,session)=>{
+      if(event==='PASSWORD_RECOVERY'&&session){
+        currentUser=session.user;pendingIdentifier=session.user.email||'';
+        $('authIdentifier').value=pendingIdentifier;hide('app');hide('userBar');show('authBox');
+        setAuthFlow('reset_password');$('authIdentifier').value=pendingIdentifier;$('authIdentifier').disabled=true;
+        message('authMessage','Email verify ho gaya. Aapka email upar bhara hua hai. Ab naya password daal kar Update Password dabayein.','good');show('authMessage');return;
+      }
+      if(event==='SIGNED_OUT'||!session){hide('app');hide('userBar');show('authBox')}
+    });
+    hide('setupNotice');
+  }catch(err){
+    client=null;
+    message('setupNotice','Supabase initialization failed: '+(err.message||err)+' — page refresh karein; agar issue rahe to Supabase project URL/key aur network access verify karein.','error');
+    show('setupNotice');
+  }
+})();
 </script>
 
 <script id="explore-demo-script">
