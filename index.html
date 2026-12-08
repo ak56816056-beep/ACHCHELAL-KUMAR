@@ -1855,4 +1855,96 @@ if ('serviceWorker' in navigator) {
 @media(max-width:600px){#page-dashboard .cards > .metric > p{font-size:11px!important;gap:7px!important;min-height:34px!important}#page-dashboard .cards > .metric .metric-emoji{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:18px!important}#page-dashboard .cards > .metric > h2{font-size:clamp(24px,6vw,31px)!important}}
 </style>
 
+
+<style id="all-kpi-auto-fit-fix">
+/* Keep every KPI value on one line and fit long numbers inside its own card. */
+#app .metric > h2, .metric > h2 {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:clip !important;
+  box-sizing:border-box !important;
+  font-variant-numeric:tabular-nums;
+}
+</style>
+<script id="all-kpi-auto-fit-script">
+(function(){
+  function fitKpiValue(el){
+    if(!el || !el.isConnected) return;
+    if(!el.dataset.kpiBaseSize){
+      var initial=parseFloat(getComputedStyle(el).fontSize);
+      el.dataset.kpiBaseSize=String(isFinite(initial)?initial:28);
+    }
+    var base=parseFloat(el.dataset.kpiBaseSize)||28;
+    var min=12;
+    el.style.setProperty('font-size',base+'px','important');
+    el.style.setProperty('white-space','nowrap','important');
+    el.style.setProperty('width','100%','important');
+    // Reflow before measuring, then reduce only as much as this value needs.
+    var available=el.clientWidth;
+    if(!available && el.parentElement) available=el.parentElement.clientWidth;
+    if(!available) return;
+    var size=base;
+    while(el.scrollWidth>available+1 && size>min){
+      size=Math.max(min,size-1);
+      el.style.setProperty('font-size',size+'px','important');
+    }
+  }
+  function scan(root){
+    (root||document).querySelectorAll('.metric > h2, .auto-plan-metric > h2').forEach(fitKpiValue);
+  }
+  function start(){
+    scan(document);
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(entries){entries.forEach(function(entry){
+        var card=entry.target;
+        if(card.matches && card.matches('.metric,.auto-plan-metric')){
+          var value=card.querySelector(':scope > h2'); if(value) fitKpiValue(value);
+        } else if(card.matches && card.matches('h2')) fitKpiValue(card);
+      });});
+      document.querySelectorAll('.metric,.auto-plan-metric').forEach(function(card){ro.observe(card);});
+      var mo=new MutationObserver(function(records){records.forEach(function(record){
+        if(record.type==='characterData' || record.type==='childList'){
+          var target=record.target.nodeType===1?record.target:record.target.parentElement;
+          if(target){var h=target.matches && target.matches('h2')?target:target.closest('h2'); if(h) fitKpiValue(h);}
+          record.addedNodes && record.addedNodes.forEach(function(node){if(node.nodeType===1){if(node.matches && node.matches('h2')) fitKpiValue(node); scan(node);}});
+        }
+      });});
+      mo.observe(document.body,{subtree:true,childList:true,characterData:true});
+    }
+    window.addEventListener('resize',function(){scan(document);},{passive:true});
+    // Re-check after dashboard/page switches and after asynchronously loaded values settle.
+    document.addEventListener('click',function(){requestAnimationFrame(function(){scan(document);});},true);
+    setTimeout(function(){scan(document);},300);
+    setTimeout(function(){scan(document);},1200);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+
+
+<style id="remove-all-kpi-card-shadows-final">
+/* Remove outer, inset, icon and text shadows from every KPI card across the app. */
+#app .page .metric,
+#app .page .auto-plan-metric,
+#app .page .kpi-card,
+#app .page .cards > .metric,
+#app .page .cards > .auto-plan-metric,
+#app .page [class*="kpi"] {
+  box-shadow: none !important;
+  filter: none !important;
+}
+#app .page .metric *,
+#app .page .auto-plan-metric *,
+#app .page .kpi-card *,
+#app .page [class*="kpi"] * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+</style>
+
 </body></html>
