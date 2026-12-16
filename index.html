@@ -1097,6 +1097,39 @@ header #jtLanguagePicker{align-self:center!important}
 <script id="place-language-picker-in-header">
 (()=>{const move=()=>{const picker=document.getElementById('jtLanguagePicker');const header=document.querySelector('body>header');const userBar=document.getElementById('userBar');if(picker&&header&&picker.parentElement!==header)header.insertBefore(picker,userBar||null)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',move,{once:true});else move()})();
 </script>
+
+<style id="final-login-demo-white-contrast-fix">
+/* Improve contrast on transparent login and demo surfaces without touching video/animation. */
+body.login-screen #authBox .auth-form,
+body.login-screen #authBox .auth-form .kicker,
+body.login-screen #authBox .auth-form h2,
+body.login-screen #authBox .auth-form p,
+body.login-screen #authBox .auth-form .muted,
+body.login-screen #authBox .auth-form .field label,
+body.login-screen #authBox .auth-form .notice,
+body.login-screen #authBox .auth-form .notice *,
+body.login-screen #exploreDemo.explore-demo,
+body.login-screen #exploreDemo .demo-heading h2,
+body.login-screen #exploreDemo .demo-heading p,
+body.login-screen #exploreDemo .demo-foot,
+body.login-screen #exploreDemo .demo-card h3,
+body.login-screen #exploreDemo .demo-card p,
+body.login-screen #exploreDemo .demo-card,
+body.login-screen #exploreDemo .demo-stat {
+  color:#fff!important; -webkit-text-fill-color:#fff!important; text-shadow:0 1px 5px rgba(0,0,0,.9)!important;
+}
+/* Keep typed credentials readable on their light input fields. */
+body.login-screen #authBox .auth-form input,
+body.login-screen #authBox .auth-form input:focus { color:#142f4a!important; -webkit-text-fill-color:#142f4a!important; background:rgba(255,255,255,.94)!important; }
+body.login-screen #authBox .auth-form input::placeholder { color:#526579!important; -webkit-text-fill-color:#526579!important; }
+/* Preserve readable button labels on their existing button surfaces. */
+body.login-screen #authBox .auth-form button,
+body.login-screen #authBox .auth-form button.secondary,
+body.login-screen #authBox .auth-form #forgotPassword { color:#fff!important; -webkit-text-fill-color:#fff!important; text-shadow:0 1px 3px rgba(0,0,0,.45)!important; }
+body.login-screen #authBox .auth-form #loginWhatsAppSupport,
+body.login-screen #authBox .auth-form #loginWhatsAppSupport * { color:#073b20!important; -webkit-text-fill-color:#073b20!important; text-shadow:none!important; }
+</style>
+
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
