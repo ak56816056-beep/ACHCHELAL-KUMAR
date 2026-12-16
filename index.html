@@ -965,7 +965,7 @@ html body #app .page *,html body #app header *,html body #app nav *,html body #a
 </style>
 </head>
 <body>
-<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="jtLanguagePicker" aria-label="Language selection"><span>🌐 Language</span><select id="jtLanguageSelect"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
+<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div><div id="__jt_lang_mount"></div></header>
 <main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
 <section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JANARAL%20TRADE%20%281%29.apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><a id="loginWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Contact THE JOURNAL TRADE support on WhatsApp"><span aria-hidden="true">✆</span> WhatsApp Support</a><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
@@ -2070,11 +2070,11 @@ if ('serviceWorker' in navigator) {
 </style>
 
 <style>
-#jtLanguagePicker{position:static;z-index:2;display:flex;flex:0 0 auto;align-items:center;gap:7px;margin-left:auto;padding:7px 10px;border:1px solid #21c58b;border-radius:12px;background:#101d30;color:#fff;box-shadow:0 4px 16px #0005;font:700 12px Manrope,Arial,sans-serif}
+#jtLanguagePicker{position:fixed;right:14px;top:14px;z-index:999999;display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #21c58b;border-radius:12px;background:#101d30;color:#fff;box-shadow:0 4px 16px #0005;font:700 12px Manrope,Arial,sans-serif}
 #jtLanguagePicker select{background:#091626;color:#fff;border:1px solid #49617e;border-radius:8px;padding:6px 8px;font:700 12px inherit;min-width:112px}
-@media(max-width:600px){#jtLanguagePicker{margin:0 0 0 auto;padding:5px 7px}#jtLanguagePicker span{display:none}#jtLanguagePicker select{min-width:92px}}
+@media(max-width:600px){#jtLanguagePicker{top:8px;right:8px;padding:5px 7px}#jtLanguagePicker select{min-width:92px}}
 </style>
-
+<div id="jtLanguagePicker" aria-label="Language selection"><span>🌐 Language</span><select id="jtLanguageSelect"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
 <script>
 (()=>{
 const translations={
@@ -2103,63 +2103,82 @@ let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestA
 
 
 <style id="jt-login-cinematic-background">
-/* Full-screen animated trading ambience: enabled only while the login screen is visible. */
-#jtLoginAtmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.2s ease;}
-body.login-mode #jtLoginAtmosphere{opacity:1;visibility:visible}
-body.login-mode{background:#040d1b!important;isolation:isolate}
-body.login-mode>header{position:relative;z-index:2;background:linear-gradient(100deg,rgba(5,20,37,.86),rgba(7,20,43,.72),rgba(5,31,39,.78))!important;border-bottom-color:rgba(45,213,218,.35)!important;backdrop-filter:blur(12px)}
-body.login-mode>main{position:relative;z-index:1;min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;background:transparent!important}
-body.login-mode #authBox{position:relative;z-index:2;background:rgba(5,19,35,.76)!important;border:1px solid rgba(55,203,224,.52)!important;box-shadow:0 24px 90px rgba(0,0,0,.48),0 0 38px rgba(0,190,210,.10)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-body.login-mode #authBox .auth-visual{background:linear-gradient(145deg,rgba(8,43,62,.56),rgba(7,20,39,.28) 72%)!important;border-right:1px solid rgba(75,196,220,.12)}
-body.login-mode #authBox .auth-form{background:rgba(4,15,29,.38)}
-body.login-mode #authBox input{background:rgba(4,17,33,.78);border-color:rgba(93,155,190,.42)}
-body.login-mode #exploreDemo{position:relative;z-index:2}
-@media(max-width:900px){body.login-mode>main{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){#jtLoginAtmosphere{display:none!important}body.login-mode{background:radial-gradient(ellipse at 22% 30%,#0b3448,#040d1b 70%)!important}}
+/* Login-only cinematic background. Existing logo, login card and app pages remain untouched. */
+html,body{min-height:100%;background:#04101f}
+#jtLoginCinematic{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease}
+body.jt-login-scene #jtLoginCinematic{opacity:1}
+body.jt-login-scene>header{position:relative;z-index:2;background:linear-gradient(100deg,rgba(5,19,36,.82),rgba(7,24,43,.78));backdrop-filter:blur(12px);border-bottom-color:rgba(44,202,190,.35)}
+body.jt-login-scene>main{position:relative;z-index:1;background:transparent}
+body.jt-login-scene #authBox{position:relative;isolation:isolate;background:rgba(5,19,36,.91);border:1px solid rgba(55,213,220,.48);box-shadow:0 24px 80px rgba(0,0,0,.52),0 0 36px rgba(15,190,190,.10);backdrop-filter:blur(16px)}
+body.jt-login-scene #authBox .auth-visual{background:linear-gradient(145deg,rgba(9,43,61,.82),rgba(5,20,39,.91) 72%)}
+body.jt-login-scene #authBox .auth-form{background:rgba(4,17,33,.72)}
+/* Language selector sits in the header's right side, not fixed over the login content. */
+#jtLanguagePicker{position:static!important;inset:auto!important;z-index:5;flex:0 0 auto;margin-left:auto;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(33,197,139,.7);border-radius:12px;background:rgba(7,23,41,.92);color:#f3fbff;box-shadow:0 4px 16px #0004;font:700 12px Manrope,Arial,sans-serif}
+#jtLanguagePicker select{width:auto;min-width:108px;background:#091626;color:#fff;border:1px solid #49617e;border-radius:8px;padding:6px 9px;font:700 12px Manrope,Arial,sans-serif}
+@media(max-width:600px){#jtLanguagePicker{padding:5px 7px;gap:5px}#jtLanguagePicker span{font-size:10px}#jtLanguagePicker select{min-width:82px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#jtLoginCinematic{display:none!important}}
 </style>
-<canvas id="jtLoginAtmosphere" aria-hidden="true"></canvas>
-<script id="jt-login-cinematic-animation">
+<canvas id="jtLoginCinematic" aria-hidden="true"></canvas>
+<script id="jt-login-cinematic-engine">
 (()=>{
- const canvas=document.getElementById('jtLoginAtmosphere'); if(!canvas)return;
- const ctx=canvas.getContext('2d',{alpha:true}); if(!ctx)return;
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const canvas=document.getElementById('jtLoginCinematic'); if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true}); let w=0,h=0,dpr=1,raf=0,start=0,last=0;
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const auth=document.getElementById('authBox');
- const syncMode=()=>document.body.classList.toggle('login-mode',!!auth&&!auth.classList.contains('hidden'));
- syncMode(); if(auth)new MutationObserver(syncMode).observe(auth,{attributes:true,attributeFilter:['class','style']});
- if(reduced)return;
- let w=0,h=0,dpr=1,raf=0,start=performance.now();
- const resize=()=>{dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};
- addEventListener('resize',resize,{passive:true});resize();
- const rand=(a,b)=>a+Math.random()*(b-a);
- const particles=Array.from({length:58},()=>({x:Math.random(),y:Math.random(),r:rand(.5,1.8),v:rand(.0007,.0022),phase:rand(0,6.28)}));
- const candles=Array.from({length:34},(_,i)=>({x:i/33,base:rand(.40,.70),height:rand(.035,.13),up:Math.random()>.43,phase:rand(0,6.28)}));
- function glowLine(points,color,width,blur){ctx.save();ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.stroke();ctx.restore()}
- function draw(now){if(!document.body.classList.contains('login-mode')){raf=requestAnimationFrame(draw);return}const t=((now-start)%10000)/10000;ctx.clearRect(0,0,w,h);
-  const bg=ctx.createRadialGradient(w*.22,h*.48,0,w*.22,h*.48,Math.max(w,h)*.78);bg.addColorStop(0,'rgba(0,160,175,.15)');bg.addColorStop(.48,'rgba(18,65,112,.12)');bg.addColorStop(1,'rgba(2,8,20,.05)');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  // Perspective grid with a gentle parallax drift.
-  ctx.save();ctx.strokeStyle='rgba(67,153,190,.105)';ctx.lineWidth=1;const horizon=h*.53;
-  for(let i=0;i<17;i++){let x=(i/16)*w;ctx.beginPath();ctx.moveTo(w*.5+(x-w*.5)*.16,horizon);ctx.lineTo(x,h*1.08);ctx.stroke()}
-  for(let i=0;i<11;i++){let p=i/10;let y=horizon+(h-horizon)*p*p;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
-  // Floating glass trading panels, intentionally soft and low contrast.
-  const panel=(x,y,pw,ph,alpha)=>{ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='rgba(8,30,51,.58)';ctx.strokeStyle='rgba(66,191,207,.25)';ctx.lineWidth=1;ctx.shadowColor='rgba(0,206,220,.16)';ctx.shadowBlur=24;ctx.beginPath();ctx.roundRect(x,y,pw,ph,12);ctx.fill();ctx.stroke();ctx.restore()};
-  const scale=Math.min(w/1440,1.25);panel(w*.055,h*.22,205*scale,112*scale,.78);panel(w*.72,h*.20,220*scale,126*scale,.55);panel(w*.70,h*.72,245*scale,90*scale,.45);
-  // Left glass panel: compact account metrics.
-  ctx.save();ctx.font=`600 ${Math.max(9,10*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(157,205,225,.78)';ctx.fillText('PERFORMANCE OVERVIEW',w*.055+16*scale,h*.22+24*scale);ctx.font=`700 ${Math.max(15,20*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(69,235,177,.9)';ctx.fillText('+12.8%',w*.055+16*scale,h*.22+54*scale);ctx.font=`${Math.max(8,9*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(179,208,225,.7)';ctx.fillText('WIN RATE     68.5%     NET P&L',w*.055+16*scale,h*.22+78*scale);ctx.restore();
-  // Right panel: small journal activity bars.
-  ctx.save();ctx.font=`600 ${Math.max(9,10*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(157,205,225,.76)';ctx.fillText('TRADE JOURNAL',w*.72+15*scale,h*.20+23*scale);for(let i=0;i<7;i++){let bh=(18+((i*13)%29))*scale;ctx.fillStyle=i%3===0?'rgba(46,221,164,.58)':'rgba(68,164,219,.48)';ctx.beginPath();ctx.roundRect(w*.72+(17+i*25)*scale,h*.20+91*scale-bh,11*scale,bh,3);ctx.fill()}ctx.restore();
-  // Candlesticks and a softly animated price trace.
-  const left=w*.16,right=w*.88,top=h*.29,bottom=h*.76,pts=[];
-  candles.forEach((c,i)=>{let x=left+(right-left)*c.x;let wave=Math.sin(t*6.283+c.phase)*.018+Math.sin(t*3.14159+c.phase*.7)*.012;let mid=top+(bottom-top)*(c.base+wave);let hh=c.height*h*.58;let up=c.up;ctx.save();ctx.strokeStyle=up?'rgba(44,222,164,.55)':'rgba(157,116,229,.48)';ctx.fillStyle=up?'rgba(37,205,151,.58)':'rgba(137,108,205,.52)';ctx.lineWidth=1.15;ctx.shadowColor=up?'#23d9a0':'#9275d7';ctx.shadowBlur=7;ctx.beginPath();ctx.moveTo(x,mid-hh*.9);ctx.lineTo(x,mid+hh*.9);ctx.stroke();ctx.fillRect(x-3.2*scale,up?mid-hh*.48:mid,6.4*scale,hh*.48);ctx.restore();pts.push({x,y:mid+(up?-hh*.2:hh*.2)})});
-  glowLine(pts,'rgba(60,220,192,.34)',1.3,10);
-  // Subtle particle field with a complete ten-second phase loop.
-  particles.forEach(p=>{let x=((p.x+p.v*t*10)%1)*w;let y=p.y*h+Math.sin(t*6.283+p.phase)*7;let a=.20+.28*(.5+.5*Math.sin(t*6.283+p.phase));ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(92,221,225,${a})`;ctx.shadowColor='#36cfe0';ctx.shadowBlur=8;ctx.fill()});
-  // Slow orbiting cursor beacon and soft pulse (no simulated form interaction).
-  const cx=w*(.53+.035*Math.sin(t*6.283)),cy=h*(.48+.025*Math.cos(t*6.283));let pulse=(t%1);ctx.save();ctx.strokeStyle='rgba(75,224,190,.26)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,7+pulse*20,0,Math.PI*2);ctx.stroke();ctx.fillStyle='rgba(104,239,208,.68)';ctx.shadowColor='#42e7bd';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(cx,cy,2.5,0,Math.PI*2);ctx.fill();ctx.restore();
-  // Dark vignette keeps the login card readable.
-  const vig=ctx.createRadialGradient(w*.5,h*.48,Math.min(w,h)*.18,w*.5,h*.48,Math.max(w,h)*.76);vig.addColorStop(0,'rgba(2,8,18,.02)');vig.addColorStop(1,'rgba(1,6,15,.48)');ctx.fillStyle=vig;ctx.fillRect(0,0,w,h);
-  raf=requestAnimationFrame(draw)}
- document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{start=performance.now();raf=requestAnimationFrame(draw)}});
- raf=requestAnimationFrame(draw);
+ const picker=document.getElementById('jtLanguagePicker');
+ const mount=document.getElementById('__jt_lang_mount');
+ const header=document.querySelector('body>header');
+ if(picker&&mount&&header) header.insertBefore(picker,mount);
+ function resize(){dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function active(){return auth&&!auth.classList.contains('hidden')&&!document.getElementById('app')?.classList.contains('active')&&!reduce}
+ function rounded(x,y,ww,hh,r){ctx.beginPath();ctx.roundRect(x,y,ww,hh,r)}
+ function glowLine(x1,y1,x2,y2,color,width=1){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.shadowColor=color;ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+ function panel(x,y,ww,hh,phase,label,value,sub,accent){
+  const alpha=Math.max(0,Math.min(1,phase)); if(alpha<=.02)return;
+  ctx.save();ctx.globalAlpha=alpha*.72;
+  const g=ctx.createLinearGradient(x,y,x+ww,y+hh);g.addColorStop(0,'rgba(12,48,69,.76)');g.addColorStop(1,'rgba(5,20,39,.48)');
+  rounded(x,y,ww,hh,13);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=accent;ctx.globalAlpha=alpha*.34;ctx.lineWidth=1;ctx.stroke();
+  ctx.globalAlpha=alpha*.65;ctx.fillStyle='rgba(207,235,246,.7)';ctx.font='600 9px Manrope,Arial';ctx.fillText(label.toUpperCase(),x+14,y+20);
+  ctx.fillStyle=accent;ctx.font='800 21px Outfit,Arial';ctx.shadowColor=accent;ctx.shadowBlur=12;ctx.fillText(value,x+14,y+47);ctx.shadowBlur=0;
+  ctx.fillStyle='rgba(183,211,226,.58)';ctx.font='500 8px Manrope,Arial';ctx.fillText(sub,x+14,y+hh-14);
+  ctx.restore();
+ }
+ function candles(x,y,width,height,t,seed){
+  ctx.save();ctx.globalAlpha=.32;
+  for(let i=0;i<13;i++){
+   const px=x+(i/12)*width;const wave=Math.sin(t*.7+i*.83+seed)*.28+Math.sin(i*1.7+seed)*.16;
+   const cy=y+height*(.53-wave);const body=10+((i*7)%15);
+   const up=(i%4!==0);const c=up?'#22d6a0':'#a18bff';
+   glowLine(px,cy-17,px,cy+body+13,c,1.2);
+   ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=10;ctx.fillRect(px-3,cy,6,body);ctx.shadowBlur=0;
+   if(i>0){const prev=y+height*(.53-(Math.sin(t*.7+(i-1)*.83+seed)*.28+Math.sin((i-1)*1.7+seed)*.16));glowLine(px-6,prev+5,px,cy+5,'rgba(90,205,220,.24)',1)}
+  }
+  ctx.restore();
+ }
+ function draw(now){if(!active()){document.body.classList.remove('jt-login-scene');ctx.clearRect(0,0,w,h);raf=0;return}
+  document.body.classList.add('jt-login-scene'); if(!start)start=now;const t=((now-start)/1000)%9.2;const motion=t/9.2*Math.PI*2;ctx.clearRect(0,0,w,h);
+  const bg=ctx.createRadialGradient(w*.5,h*.48,10,w*.5,h*.48,Math.max(w,h)*.8);bg.addColorStop(0,'rgba(5,74,91,.22)');bg.addColorStop(.55,'rgba(4,31,53,.2)');bg.addColorStop(1,'rgba(2,9,23,.72)');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  // Fine ambient grid and drifting particles.
+  ctx.save();ctx.globalAlpha=.075;ctx.strokeStyle='#62cbd2';ctx.lineWidth=1;const step=58;for(let x=(t*4)%step;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=step;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
+  for(let i=0;i<42;i++){const x=(i*137.7+Math.sin(motion*(i%3+1)+i)*10+w)%w;const y=(i*79.3+Math.sin(motion+i)*24+h)%h;const a=.12+.18*(.5+.5*Math.sin(t*1.2+i));ctx.fillStyle=`rgba(94,220,218,${a})`;ctx.beginPath();ctx.arc(x,y,1+(i%3)*.45,0,Math.PI*2);ctx.fill()}
+  const compact=w<760;const leftX=compact?12:Math.max(26,w*.055);const rightX=compact?Math.max(12,w-132):Math.max(26,w*.79);const cardW=compact?120:Math.min(220,w*.16);
+  candles(leftX+5,h*.32,cardW*.88,h*.3,motion,1);candles(rightX,h*.42,cardW*.9,h*.27,motion,4);
+  const ease=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+  // 9.2-second cinematic product-tour cycle, intentionally kept around screen edges.
+  const a=ease(Math.min(t/1.1,1))*(1-ease(Math.max(0,(t-2.25)/.9)));
+  const b=ease(Math.max(0,(t-2.05)/.9))*(1-ease(Math.max(0,(t-4.35)/.9)));
+  const c=ease(Math.max(0,(t-4.15)/.9))*(1-ease(Math.max(0,(t-6.55)/.9)));
+  const d=ease(Math.max(0,(t-6.35)/.9))*(1-ease(Math.max(0,(t-8.8)/.4)));
+  panel(leftX,h*.23,cardW,compact?74:92,a,'Performance overview','+12.8%','WIN RATE 68.5%  •  NET P&L','#38d6b0');
+  panel(rightX,h*.25,cardW,compact?74:92,b,'Trade entry','NEW TRADE  ✓','Setup saved securely','#56c9ed');
+  panel(leftX,h*.68,cardW,compact?74:92,c,'Trading journal','+₹ 8,450','3 SAVED TRADES  •  REVIEW','#9b8cff');
+  panel(rightX,h*.68,cardW,compact?74:92,d,'Plan • Trade • Review','DISCIPLINE','TRACK  •  LEARN  •  IMPROVE','#38d6b0');
+  // Small cursor click pulse in the outer right area; never enters the login form.
+  const pulse=Math.max(0,1-Math.abs(t-4.55)/.65);if(pulse>0){const px=rightX+cardW*.72,py=h*.53;ctx.save();ctx.globalAlpha=pulse*.55;ctx.strokeStyle='#7bead1';ctx.lineWidth=1.5;ctx.shadowColor='#31dfc0';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(px,py,8+(1-pulse)*24,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#d9fff6';ctx.beginPath();ctx.arc(px,py,3,0,Math.PI*2);ctx.fill();ctx.restore()}
+  raf=requestAnimationFrame(draw);
+ }
+ function sync(){if(active()){if(!raf){start=0;raf=requestAnimationFrame(draw)}}else{document.body.classList.remove('jt-login-scene');if(raf){cancelAnimationFrame(raf);raf=0}ctx.clearRect(0,0,w,h)}}
+ resize();window.addEventListener('resize',resize,{passive:true});new MutationObserver(sync).observe(auth,{attributes:true,attributeFilter:['class']});new MutationObserver(sync).observe(document.getElementById('app'),{attributes:true,attributeFilter:['class']});sync();
 })();
 </script>
 
