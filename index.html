@@ -2242,4 +2242,24 @@ let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestA
 <script id="login-video-background-init">
 document.addEventListener('DOMContentLoaded',()=>{syncLoginVideo();});
 </script>
+
+<style id="login-demo-white-text-contrast-fix">
+/* Improve contrast on transparent login/demo surfaces; preserve video animation and controls. */
+body.login-screen #authBox .auth-form,
+body.login-screen #authBox .auth-form :is(h1,h2,h3,h4,p,span,label,small,strong,div:not(.notice)){
+  color:#fff !important;
+}
+body.login-screen #authBox .auth-form .kicker{color:#8fe8ff!important}
+body.login-screen #authBox .auth-form .muted,
+body.login-screen #authBox .auth-form p{color:#edf6ff!important}
+body.login-screen #authBox .auth-form input{color:#142f4a!important;background:#fff!important}
+body.login-screen #authBox .auth-form button,
+body.login-screen #authBox .auth-form button.secondary,
+body.login-screen #authBox .auth-form #forgotPassword{color:#fff!important}
+body.login-screen #authBox .auth-form #loginWhatsAppSupport{color:#073b20!important}
+body.login-screen #exploreDemo,
+body.login-screen #exploreDemo :is(h1,h2,h3,h4,p,span,label,small,strong,div){color:#fff!important}
+body.login-screen #exploreDemo .demo-btn{color:#fff!important}
+body.login-screen #exploreDemo .demo-stat b{color:#8fffe0!important}
+</style>
 </body></html>
