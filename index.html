@@ -165,6 +165,25 @@ body{background:#0b1726!important}
 /* Trade Logic: spacious writing area for detailed trade reasoning */
 #tradeLogic{display:block;width:100%;min-height:280px;height:280px;box-sizing:border-box;padding:16px;line-height:1.65;font-size:15px;resize:vertical;white-space:pre-wrap;}
 #tradeLogic:focus{min-height:280px;}
+
+/* Requested auth action button colors: Create Account green, Forgot Password red */
+body.login-screen #authBox .auth-form #switchAuth{
+  background:linear-gradient(100deg,#079b68,#16b978)!important;
+  color:#ffffff!important;
+  border:1px solid #20d58b!important;
+  text-decoration:none!important;
+  box-shadow:0 4px 14px rgba(16,185,129,.22)!important;
+}
+body.login-screen #authBox .auth-form #forgotPassword{
+  background:linear-gradient(100deg,#c62838,#e04452)!important;
+  color:#ffffff!important;
+  border:1px solid #ff6975!important;
+  text-decoration:none!important;
+  padding:11px 12px!important;
+  border-radius:9px!important;
+  box-shadow:0 4px 14px rgba(220,53,69,.22)!important;
+}
+
 </style>
 <style>
 /* Additive mobile safety: keep every existing section and control intact. */
