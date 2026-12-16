@@ -2101,4 +2101,66 @@ let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestA
 })();
 </script>
 
+
+<style id="jt-login-cinematic-background">
+/* Full-screen animated trading ambience: enabled only while the login screen is visible. */
+#jtLoginAtmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.2s ease;}
+body.login-mode #jtLoginAtmosphere{opacity:1;visibility:visible}
+body.login-mode{background:#040d1b!important;isolation:isolate}
+body.login-mode>header{position:relative;z-index:2;background:linear-gradient(100deg,rgba(5,20,37,.86),rgba(7,20,43,.72),rgba(5,31,39,.78))!important;border-bottom-color:rgba(45,213,218,.35)!important;backdrop-filter:blur(12px)}
+body.login-mode>main{position:relative;z-index:1;min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;background:transparent!important}
+body.login-mode #authBox{position:relative;z-index:2;background:rgba(5,19,35,.76)!important;border:1px solid rgba(55,203,224,.52)!important;box-shadow:0 24px 90px rgba(0,0,0,.48),0 0 38px rgba(0,190,210,.10)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.login-mode #authBox .auth-visual{background:linear-gradient(145deg,rgba(8,43,62,.56),rgba(7,20,39,.28) 72%)!important;border-right:1px solid rgba(75,196,220,.12)}
+body.login-mode #authBox .auth-form{background:rgba(4,15,29,.38)}
+body.login-mode #authBox input{background:rgba(4,17,33,.78);border-color:rgba(93,155,190,.42)}
+body.login-mode #exploreDemo{position:relative;z-index:2}
+@media(max-width:900px){body.login-mode>main{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#jtLoginAtmosphere{display:none!important}body.login-mode{background:radial-gradient(ellipse at 22% 30%,#0b3448,#040d1b 70%)!important}}
+</style>
+<canvas id="jtLoginAtmosphere" aria-hidden="true"></canvas>
+<script id="jt-login-cinematic-animation">
+(()=>{
+ const canvas=document.getElementById('jtLoginAtmosphere'); if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true}); if(!ctx)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const auth=document.getElementById('authBox');
+ const syncMode=()=>document.body.classList.toggle('login-mode',!!auth&&!auth.classList.contains('hidden'));
+ syncMode(); if(auth)new MutationObserver(syncMode).observe(auth,{attributes:true,attributeFilter:['class','style']});
+ if(reduced)return;
+ let w=0,h=0,dpr=1,raf=0,start=performance.now();
+ const resize=()=>{dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};
+ addEventListener('resize',resize,{passive:true});resize();
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ const particles=Array.from({length:58},()=>({x:Math.random(),y:Math.random(),r:rand(.5,1.8),v:rand(.0007,.0022),phase:rand(0,6.28)}));
+ const candles=Array.from({length:34},(_,i)=>({x:i/33,base:rand(.40,.70),height:rand(.035,.13),up:Math.random()>.43,phase:rand(0,6.28)}));
+ function glowLine(points,color,width,blur){ctx.save();ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.stroke();ctx.restore()}
+ function draw(now){if(!document.body.classList.contains('login-mode')){raf=requestAnimationFrame(draw);return}const t=((now-start)%10000)/10000;ctx.clearRect(0,0,w,h);
+  const bg=ctx.createRadialGradient(w*.22,h*.48,0,w*.22,h*.48,Math.max(w,h)*.78);bg.addColorStop(0,'rgba(0,160,175,.15)');bg.addColorStop(.48,'rgba(18,65,112,.12)');bg.addColorStop(1,'rgba(2,8,20,.05)');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  // Perspective grid with a gentle parallax drift.
+  ctx.save();ctx.strokeStyle='rgba(67,153,190,.105)';ctx.lineWidth=1;const horizon=h*.53;
+  for(let i=0;i<17;i++){let x=(i/16)*w;ctx.beginPath();ctx.moveTo(w*.5+(x-w*.5)*.16,horizon);ctx.lineTo(x,h*1.08);ctx.stroke()}
+  for(let i=0;i<11;i++){let p=i/10;let y=horizon+(h-horizon)*p*p;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
+  // Floating glass trading panels, intentionally soft and low contrast.
+  const panel=(x,y,pw,ph,alpha)=>{ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='rgba(8,30,51,.58)';ctx.strokeStyle='rgba(66,191,207,.25)';ctx.lineWidth=1;ctx.shadowColor='rgba(0,206,220,.16)';ctx.shadowBlur=24;ctx.beginPath();ctx.roundRect(x,y,pw,ph,12);ctx.fill();ctx.stroke();ctx.restore()};
+  const scale=Math.min(w/1440,1.25);panel(w*.055,h*.22,205*scale,112*scale,.78);panel(w*.72,h*.20,220*scale,126*scale,.55);panel(w*.70,h*.72,245*scale,90*scale,.45);
+  // Left glass panel: compact account metrics.
+  ctx.save();ctx.font=`600 ${Math.max(9,10*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(157,205,225,.78)';ctx.fillText('PERFORMANCE OVERVIEW',w*.055+16*scale,h*.22+24*scale);ctx.font=`700 ${Math.max(15,20*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(69,235,177,.9)';ctx.fillText('+12.8%',w*.055+16*scale,h*.22+54*scale);ctx.font=`${Math.max(8,9*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(179,208,225,.7)';ctx.fillText('WIN RATE     68.5%     NET P&L',w*.055+16*scale,h*.22+78*scale);ctx.restore();
+  // Right panel: small journal activity bars.
+  ctx.save();ctx.font=`600 ${Math.max(9,10*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(157,205,225,.76)';ctx.fillText('TRADE JOURNAL',w*.72+15*scale,h*.20+23*scale);for(let i=0;i<7;i++){let bh=(18+((i*13)%29))*scale;ctx.fillStyle=i%3===0?'rgba(46,221,164,.58)':'rgba(68,164,219,.48)';ctx.beginPath();ctx.roundRect(w*.72+(17+i*25)*scale,h*.20+91*scale-bh,11*scale,bh,3);ctx.fill()}ctx.restore();
+  // Candlesticks and a softly animated price trace.
+  const left=w*.16,right=w*.88,top=h*.29,bottom=h*.76,pts=[];
+  candles.forEach((c,i)=>{let x=left+(right-left)*c.x;let wave=Math.sin(t*6.283+c.phase)*.018+Math.sin(t*3.14159+c.phase*.7)*.012;let mid=top+(bottom-top)*(c.base+wave);let hh=c.height*h*.58;let up=c.up;ctx.save();ctx.strokeStyle=up?'rgba(44,222,164,.55)':'rgba(157,116,229,.48)';ctx.fillStyle=up?'rgba(37,205,151,.58)':'rgba(137,108,205,.52)';ctx.lineWidth=1.15;ctx.shadowColor=up?'#23d9a0':'#9275d7';ctx.shadowBlur=7;ctx.beginPath();ctx.moveTo(x,mid-hh*.9);ctx.lineTo(x,mid+hh*.9);ctx.stroke();ctx.fillRect(x-3.2*scale,up?mid-hh*.48:mid,6.4*scale,hh*.48);ctx.restore();pts.push({x,y:mid+(up?-hh*.2:hh*.2)})});
+  glowLine(pts,'rgba(60,220,192,.34)',1.3,10);
+  // Subtle particle field with a complete ten-second phase loop.
+  particles.forEach(p=>{let x=((p.x+p.v*t*10)%1)*w;let y=p.y*h+Math.sin(t*6.283+p.phase)*7;let a=.20+.28*(.5+.5*Math.sin(t*6.283+p.phase));ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(92,221,225,${a})`;ctx.shadowColor='#36cfe0';ctx.shadowBlur=8;ctx.fill()});
+  // Slow orbiting cursor beacon and soft pulse (no simulated form interaction).
+  const cx=w*(.53+.035*Math.sin(t*6.283)),cy=h*(.48+.025*Math.cos(t*6.283));let pulse=(t%1);ctx.save();ctx.strokeStyle='rgba(75,224,190,.26)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,7+pulse*20,0,Math.PI*2);ctx.stroke();ctx.fillStyle='rgba(104,239,208,.68)';ctx.shadowColor='#42e7bd';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(cx,cy,2.5,0,Math.PI*2);ctx.fill();ctx.restore();
+  // Dark vignette keeps the login card readable.
+  const vig=ctx.createRadialGradient(w*.5,h*.48,Math.min(w,h)*.18,w*.5,h*.48,Math.max(w,h)*.76);vig.addColorStop(0,'rgba(2,8,18,.02)');vig.addColorStop(1,'rgba(1,6,15,.48)');ctx.fillStyle=vig;ctx.fillRect(0,0,w,h);
+  raf=requestAnimationFrame(draw)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{start=performance.now();raf=requestAnimationFrame(draw)}});
+ raf=requestAnimationFrame(draw);
+})();
+</script>
+
 </body></html>
