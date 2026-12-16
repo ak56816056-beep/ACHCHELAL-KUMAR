@@ -964,37 +964,16 @@ html body #app .page *,html body #app header *,html body #app nav *,html body #a
 .demo-icon{font-family:Arial,sans-serif;font-size:24px;font-weight:600}
 </style>
 
-<style id="login-demo-transparent-animation-update">
-/* Let the animated page background remain visible through the login and demo areas. */
-#authBox.auth, #authBox .auth-form, #exploreDemo.explore-demo, #exploreDemo .demo-card, #exploreDemo .demo-mini {
-  background: transparent !important;
-  background-color: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-#authBox.auth { border-color: rgba(22,217,154,.75) !important; }
+<style id="login-demo-card-background-only-update">
+/* Remove only the login form and Explore Demo panel fills; preserve the page animation and existing layout. */
+#authBox .auth-form { background: transparent !important; background-color: transparent !important; }
+#exploreDemo.explore-demo { background: transparent !important; background-color: transparent !important; }
+/* Keep the requested dark text only in these two areas. */
 #authBox .auth-form, #authBox .auth-form h2, #authBox .auth-form p,
 #authBox .auth-form .kicker, #authBox .auth-form .muted,
-#authBox .auth-form .field label, #authBox .auth-form .notice,
-#exploreDemo, #exploreDemo h2, #exploreDemo h3, #exploreDemo p,
-#exploreDemo .demo-stat, #exploreDemo .demo-heading p,
-#exploreDemo .demo-foot {
-  color: #000 !important;
-  -webkit-text-fill-color: #000 !important;
-  text-shadow: none !important;
-}
-#authBox .auth-form input { background: rgba(255,255,255,.12) !important; color:#000 !important; border-color:rgba(0,0,0,.35) !important; }
-#authBox .auth-form input::placeholder { color:rgba(0,0,0,.62) !important; }
-#authBox .auth-form .auth-actions button, #authBox .auth-form .apk-download,
-#authBox .auth-form #loginWhatsAppSupport, #exploreDemo .demo-btn {
-  -webkit-text-fill-color: initial !important;
-}
-#exploreDemo .demo-card { border-color:rgba(0,0,0,.35) !important; box-shadow:none !important; }
-#exploreDemo .demo-mini { border-color:rgba(0,0,0,.25) !important; }
-#exploreDemo .demo-stat b { color:#000 !important; }
-@media (max-width:700px) {
-  #authBox .auth-form { background:transparent !important; }
-}
+#authBox .auth-form .field label, #exploreDemo, #exploreDemo h2,
+#exploreDemo h3, #exploreDemo p, #exploreDemo .demo-heading p,
+#exploreDemo .demo-foot { color: #000 !important; -webkit-text-fill-color: #000 !important; }
 </style>
 
 </head>
@@ -2104,9 +2083,9 @@ if ('serviceWorker' in navigator) {
 </style>
 
 <style>
-header{justify-content:flex-start!important;gap:16px!important}header>.brand-header{flex:1 1 auto;min-width:260px}header>#userBar{margin-left:auto;display:flex;align-items:center;flex:0 1 auto;flex-wrap:wrap;gap:12px}#jtLanguagePicker{position:static;z-index:2;display:flex;flex:0 0 auto;align-items:center;gap:7px;margin-left:0;padding:7px 10px;border:1px solid #21c58b;border-radius:12px;background:#101d30;color:#fff;box-shadow:0 4px 16px #0005;font:700 12px Manrope,Arial,sans-serif}
+#jtLanguagePicker{position:static;z-index:2;display:flex;flex:0 0 auto;align-items:center;gap:7px;margin-left:auto;padding:7px 10px;border:1px solid #21c58b;border-radius:12px;background:#101d30;color:#fff;box-shadow:0 4px 16px #0005;font:700 12px Manrope,Arial,sans-serif}
 #jtLanguagePicker select{background:#091626;color:#fff;border:1px solid #49617e;border-radius:8px;padding:6px 8px;font:700 12px inherit;min-width:112px}
-@media(max-width:700px){header>.brand-header{flex-basis:100%}header>#userBar{width:100%;margin-left:0;justify-content:flex-start}#jtLanguagePicker{margin:0;padding:5px 7px}#jtLanguagePicker span{display:none}#jtLanguagePicker select{min-width:92px}}
+@media(max-width:600px){#jtLanguagePicker{margin:0 0 0 auto;padding:5px 7px}#jtLanguagePicker span{display:none}#jtLanguagePicker select{min-width:92px}}
 </style>
 
 <script>
@@ -2129,11 +2108,6 @@ function translate(root,lang){
  });
 }
 const select=document.getElementById('jtLanguageSelect');if(!select)return;
-// Keep the language control inside the account toolbar so it never floats over the username.
-const languagePicker=document.getElementById('jtLanguagePicker');
-const userBar=document.getElementById('userBar');
-if(languagePicker && userBar){ userBar.insertBefore(languagePicker,userBar.firstChild); }
-
 let lang=localStorage.getItem('jt-language')||'en';select.value=lang;translate(document.body,lang);
 select.addEventListener('change',()=>{lang=select.value;localStorage.setItem('jt-language',lang);translate(document.body,lang);});
 let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;translate(document.body,lang);});}).observe(document.body,{childList:true,subtree:true});
