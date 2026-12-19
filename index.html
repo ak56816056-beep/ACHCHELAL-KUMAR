@@ -1266,6 +1266,14 @@ header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
 @media(max-width:480px){header .learn-daily-banner{font-size:22px}}
 @media(prefers-reduced-motion:reduce){header .learn-daily-banner>span{filter:none}}
 </style>
+<style id="sidebar-scroll-visibility-fix">
+/* Keep navigation accessible while dashboard content scrolls. */
+@media (min-width:901px){
+ #app .app-shell{align-items:start!important;overflow:visible!important;}
+ #app .app-shell > .nav{position:sticky!important;top:10px!important;align-self:start!important;max-height:calc(100vh - 20px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;scrollbar-color:#24b9d2 #071525;}
+ #app .app-shell > .nav button[data-page]{flex-shrink:0!important;}
+}
+</style>
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
