@@ -1218,6 +1218,27 @@ body.login-screen #authBox .auth-form #loginWhatsAppSupport * { color:#073b20!im
 @media(max-width:600px){#page-dashboard .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#page-dashboard .cards>.metric{min-height:160px!important}#page-dashboard .cards>.metric>h2{font-size:23px!important}#page-dashboard .cards>.metric:nth-child(5)>h2{font-size:16px!important}}
 </style>
 
+<style>
+/* Neon glass sidebar — presentation only; existing navigation and access rules unchanged. */
+#app .app-shell>.nav{background:radial-gradient(ellipse at 0 0,#123b59 0,transparent 45%),linear-gradient(165deg,#071827,#040d1c)!important;border:1px solid #237ca1!important;box-shadow:inset 0 0 22px #007ca32b,0 0 18px #008cba33!important;border-radius:19px!important;padding:12px 9px!important;gap:10px!important}
+#app .app-shell>.nav button[data-page]{--nc:#20f5a0;--rgb:32,245,160;position:relative!important;isolation:isolate;overflow:hidden;min-height:49px!important;padding:10px 11px!important;border:1px solid var(--nc)!important;border-radius:13px!important;background:linear-gradient(110deg,rgba(var(--rgb),.26),rgba(var(--rgb),.07) 70%),#071525!important;color:#f4f9ff!important;box-shadow:inset 0 0 12px rgba(var(--rgb),.20),0 0 7px rgba(var(--rgb),.35)!important;transition:box-shadow .18s,transform .18s,background .18s!important;gap:10px!important;text-align:left!important}
+#app .nav button[data-page=entry]{--nc:#28aaff;--rgb:40,170,255}
+#app .nav button[data-page=journal],#app .nav button[data-page=setups]{--nc:#c653ff;--rgb:198,83,255}
+#app .nav button[data-page=calendar],#app .nav button[data-page=admin]{--nc:#ffb91e;--rgb:255,185,30}
+#app .nav button[data-page=notebook]{--nc:#16f5e3;--rgb:22,245,227}
+#app .nav button[data-page=reports],#app .nav button[data-page=subscription]{--nc:#4297ff;--rgb:66,151,255}
+#app .nav button[data-page=rules]{--nc:#ff397c;--rgb:255,57,124}
+#app .nav button[data-page=mistakes]{--nc:#59f52b;--rgb:89,245,43}
+#app .app-shell>.nav button[data-page] .nav-icon{color:var(--nc)!important;filter:drop-shadow(0 0 5px rgba(var(--rgb),.8));flex:0 0 27px!important}
+#app .app-shell>.nav button[data-page] .nav-label{color:#f4f9ff!important;font-weight:700!important;line-height:1.2;flex:1;min-width:0}
+#app .app-shell>.nav button[data-page]:after{content:'›'!important;display:block!important;position:static!important;color:var(--nc)!important;font-size:23px!important;line-height:1!important;flex:0 0 auto;text-shadow:none!important}
+#app .app-shell>.nav button[data-page]:hover,#app .app-shell>.nav button[data-page].active{background:linear-gradient(105deg,rgba(var(--rgb),.48),rgba(var(--rgb),.16)),#071525!important;border-color:var(--nc)!important;box-shadow:inset 0 0 16px rgba(var(--rgb),.35),0 0 13px rgba(var(--rgb),.65)!important}
+#app .app-shell>.nav button[data-page].active{outline:1px solid var(--nc);outline-offset:1px}
+#app .app-shell>.nav button.hidden{display:none!important}
+@media(max-width:900px){#app .app-shell>.nav{gap:8px!important}#app .app-shell>.nav button[data-page]{min-height:42px!important;padding:8px!important;white-space:normal!important}#app .app-shell>.nav button[data-page]:after{display:none!important}}
+@media(prefers-reduced-motion:reduce){#app .app-shell>.nav button[data-page]{transition:none!important}}
+
+</style>
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
