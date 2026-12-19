@@ -2503,4 +2503,51 @@ body.login-screen #authBox #authMessage.notice *{color:#ffffff!important;-webkit
 #app #page-dashboard .chart-panel:has(#setupChart) > h3,#app #page-dashboard .chart-panel:has(#dayChart) > h3,#app #page-dashboard .chart-panel:has(#trendChart) > h3,#app #page-dashboard .chart-panel:has(#marketChart) > h3{border-color:var(--chart-accent)!important;box-shadow:0 0 12px color-mix(in srgb,var(--chart-accent) 48%,transparent)!important;color:#fff!important;margin:0 0 12px!important}
 #app #page-dashboard .chart-panel:has(#setupChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#dayChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#trendChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#marketChart) .chart-wrap{min-width:0;position:relative}
 </style>
+
+<style id="persistent-navigation-v2">
+/* Fixed navigation: independent of document scroll. */
+#app:not(.subscription-only) .app-shell > .nav {
+ position:fixed!important; top:var(--nav-top,10px)!important; left:var(--nav-left,12px)!important;
+ width:var(--nav-width,220px)!important; height:auto!important; min-height:0!important;
+ max-height:calc(100dvh - var(--nav-top,10px) - 10px)!important;
+ overflow-y:auto!important; overflow-x:hidden!important; z-index:100!important;
+ display:flex!important; flex-direction:column!important; gap:clamp(3px,.65vh,8px)!important;
+ padding:8px!important; box-sizing:border-box!important; align-self:start!important;
+}
+#app:not(.subscription-only) .app-shell > .app-content {grid-column:2!important; min-width:0!important;}
+#app:not(.subscription-only) .app-shell > .nav button[data-page] {
+ flex:0 0 auto!important; min-height:clamp(30px,5.1vh,49px)!important;
+ padding:clamp(4px,.65vh,10px) 8px!important; margin:0!important;
+}
+#app:not(.subscription-only) .app-shell > .nav button[data-page].hidden{display:none!important}
+#app .app-shell > .nav .sidebar-trading-art{display:none!important}
+@media(max-width:900px){
+ #app:not(.subscription-only) .app-shell {display:block!important; padding-top:var(--nav-reserve,210px)!important;}
+ #app:not(.subscription-only) .app-shell > .nav {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;padding:5px!important;}
+ #app:not(.subscription-only) .app-shell > .nav button[data-page]{font-size:11px!important;min-height:32px!important;padding:4px!important;gap:4px!important;}
+ #app .app-shell > .nav button .nav-icon{width:17px!important;height:17px!important;flex:0 0 17px!important;}
+ #app .app-shell > .nav button .nav-icon svg{width:16px!important;height:16px!important;}
+ #app .app-shell > .nav button[data-page]:after{display:none!important;}
+ #app:not(.subscription-only) .app-shell > .app-content{width:100%!important;}
+}
+@media(max-width:420px){#app:not(.subscription-only) .app-shell > .nav button[data-page]{font-size:10px!important;}}
+</style>
+<script id="persistent-navigation-position-v2">
+(function(){
+ function positionNav(){
+  const app=document.getElementById('app'), shell=app&&app.querySelector('.app-shell'), nav=shell&&shell.querySelector(':scope > .nav');
+  if(!nav||app.classList.contains('hidden')||app.classList.contains('subscription-only'))return;
+  const r=shell.getBoundingClientRect(), header=document.querySelector('body > header');
+  const top=Math.max(8,Math.min(window.innerHeight-60,header?header.getBoundingClientRect().bottom+8:8));
+  const mobile=window.matchMedia('(max-width:900px)').matches;
+  const width=mobile?r.width:(parseFloat(getComputedStyle(shell).gridTemplateColumns)||220);
+  nav.style.setProperty('--nav-top',top+'px');nav.style.setProperty('--nav-left',r.left+'px');nav.style.setProperty('--nav-width',width+'px');
+  if(mobile){shell.style.setProperty('--nav-reserve',(nav.getBoundingClientRect().height+10)+'px');}
+ }
+ let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;positionNav();});}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',schedule);
+ const app=document.getElementById('app');if(app){new MutationObserver(schedule).observe(app,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});}
+ schedule();
+})();
+</script>
 </body></html>
