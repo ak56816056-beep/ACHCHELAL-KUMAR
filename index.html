@@ -1239,6 +1239,24 @@ body.login-screen #authBox .auth-form #loginWhatsAppSupport * { color:#073b20!im
 @media(prefers-reduced-motion:reduce){#app .app-shell>.nav button[data-page]{transition:none!important}}
 
 </style>
+
+<style id="distinct-sidebar-colors">
+#app .app-shell>.nav button[data-page="dashboard"]{--nc:#00cfff!important;--rgb:0,207,255!important;}
+#app .app-shell>.nav button[data-page="entry"]{--nc:#4285ff!important;--rgb:66,133,255!important;}
+#app .app-shell>.nav button[data-page="journal"]{--nc:#b35aff!important;--rgb:179,90,255!important;}
+#app .app-shell>.nav button[data-page="calendar"]{--nc:#ffad20!important;--rgb:255,173,32!important;}
+#app .app-shell>.nav button[data-page="notebook"]{--nc:#00f5b5!important;--rgb:0,245,181!important;}
+#app .app-shell>.nav button[data-page="reports"]{--nc:#f255cf!important;--rgb:242,85,207!important;}
+#app .app-shell>.nav button[data-page="rules"]{--nc:#ff526a!important;--rgb:255,82,106!important;}
+#app .app-shell>.nav button[data-page="mistakes"]{--nc:#ff7733!important;--rgb:255,119,51!important;}
+#app .app-shell>.nav button[data-page="setups"]{--nc:#a4ed25!important;--rgb:164,237,37!important;}
+#app .app-shell>.nav button[data-page="subscription"]{--nc:#6577ff!important;--rgb:101,119,255!important;}
+#app .app-shell>.nav button[data-page="admin"]{--nc:#e9c54a!important;--rgb:233,197,74!important;}
+#app .app-shell>.nav button[data-page]{background:linear-gradient(110deg,rgba(var(--rgb),.32),rgba(var(--rgb),.07) 80%),#071525!important;border-color:var(--nc)!important;box-shadow:inset 0 0 12px rgba(var(--rgb),.22),0 0 8px rgba(var(--rgb),.32)!important;min-height:49px!important;box-sizing:border-box!important;}
+#app .app-shell>.nav button[data-page].active,#app .app-shell>.nav button[data-page]:hover{background:linear-gradient(110deg,rgba(var(--rgb),.58),rgba(var(--rgb),.16)),#071525!important;box-shadow:inset 0 0 17px rgba(var(--rgb),.4),0 0 15px rgba(var(--rgb),.7)!important;}
+#app .app-shell>.nav button[data-page] .nav-icon{color:var(--nc)!important;}
+#app .app-shell>.nav button[data-page].hidden{display:none!important;}
+</style>
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
