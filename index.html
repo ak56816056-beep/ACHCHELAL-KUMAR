@@ -1319,6 +1319,88 @@ body.login-screen>header,body.login-screen>main{position:relative;z-index:1}
 @media(max-width:600px){header .brand-header .journal-wordmark{font-size:clamp(15px,4vw,21px)!important;gap:.18em}.brand-header{gap:8px!important}}
 </style>
 
+
+<style id="journal-wordmark-both-places-fix">
+/* Keep the same crowned wordmark in BOTH the site header and login hero. */
+header .brand-header,
+header .brand-header > div,
+header .brand-header .journal-wordmark{
+  overflow:visible!important;
+}
+header .brand-header .journal-wordmark{
+  display:flex!important;
+  align-items:baseline!important;
+  flex-wrap:nowrap!important;
+  padding-top:.62em!important;
+  margin-top:.10em!important;
+  line-height:1.18!important;
+  min-height:1.65em!important;
+  white-space:nowrap!important;
+}
+header .brand-header .journal-wordmark .word-journal:before{
+  top:-.92em!important;
+  z-index:2!important;
+}
+#authBox .auth-visual .auth-brand-wordmark{
+  display:flex!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:.22em!important;
+  position:relative!important;
+  width:max-content!important;
+  max-width:100%!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  padding:.62em .05em .12em!important;
+  margin:0 0 20px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-family:Impact,"Arial Black",Outfit,sans-serif!important;
+  font-size:clamp(23px,2.5vw,39px)!important;
+  font-style:italic!important;
+  font-weight:1000!important;
+  line-height:1.18!important;
+  letter-spacing:.1px!important;
+  text-shadow:0 2px 3px #001020,0 0 10px #00aaff66!important;
+}
+#authBox .auth-visual .auth-brand-wordmark .word-the{
+  color:#f7fbff!important;
+  background:linear-gradient(180deg,#fff,#aebdce)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+#authBox .auth-visual .auth-brand-wordmark .word-journal{
+  position:relative!important;display:inline-block!important;
+  color:#10cfff!important;
+  background:linear-gradient(180deg,#eaffff 0%,#4edfff 32%,#0789ff 68%,#0751b7 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+#authBox .auth-visual .auth-brand-wordmark .word-journal:before{
+  content:"♛"!important;position:absolute!important;left:50%!important;top:-.92em!important;
+  transform:translateX(-50%)!important;font-family:Georgia,serif!important;
+  font-style:normal!important;font-size:.58em!important;line-height:1!important;
+  color:#ffd34d!important;-webkit-text-fill-color:#ffd34d!important;
+  text-shadow:0 0 4px #ffb300,0 0 9px #ffb300aa!important;
+  z-index:2!important;
+}
+#authBox .auth-visual .auth-brand-wordmark .word-trade{
+  color:#ffd24a!important;
+  background:linear-gradient(180deg,#fff4a7 0%,#ffd02e 38%,#ff9b00 72%,#a84d00 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+@media(max-width:760px){
+  #authBox .auth-visual .auth-brand-wordmark{font-size:clamp(20px,5vw,30px)!important;margin-bottom:15px!important}
+}
+@media(max-width:420px){
+  #authBox .auth-visual .auth-brand-wordmark{font-size:clamp(17px,4.5vw,23px)!important;gap:.14em!important}
+  header .brand-header .journal-wordmark{font-size:clamp(14px,3.7vw,18px)!important}
+}
+</style>
+
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" poster="/login-bull-bear-bg.webp" aria-hidden="true">
@@ -1327,7 +1409,7 @@ body.login-screen>header,body.login-screen>main{position:relative;z-index:1}
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1 class="journal-wordmark" aria-label="THE JOURNAL TRADE"><span class="word-the">THE</span> <span class="word-journal">JOURNAL</span> <span class="word-trade">TRADE</span></h1><p>Trading Journal • Performance • Analytics</p></div></div><div class="learn-daily-banner" aria-label="Learn Daily"><span>Learn Daily</span><span class="learn-daily-icon" aria-hidden="true">📈</span></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
 <main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
-<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="field hidden" id="confirmPasswordField"><label>CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="THE%20JOURNAL%20TRADE.apk" download="THE JOURNAL TRADE.apk"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M5 17v3h14v-3"/></svg></span>Download Mobile App (APK)</a><button id="authButton" type="button"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3m10-7h5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5"/></svg></span>Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m9-1v6m-3-3h6"/></svg></span>Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg></span>Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><a id="loginWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Contact THE JOURNAL TRADE support on WhatsApp"><span aria-hidden="true">✆</span> WhatsApp Support</a><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
+<section id="authBox" class="auth"><div class="auth-visual"><div class="brand auth-brand-wordmark" aria-label="THE JOURNAL TRADE"><span class="word-the">THE</span><span class="word-journal">JOURNAL</span><span class="word-trade">TRADE</span></div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="field hidden" id="confirmPasswordField"><label>CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="THE%20JOURNAL%20TRADE.apk" download="THE JOURNAL TRADE.apk"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M5 17v3h14v-3"/></svg></span>Download Mobile App (APK)</a><button id="authButton" type="button"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3m10-7h5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5"/></svg></span>Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m9-1v6m-3-3h6"/></svg></span>Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg></span>Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><a id="loginWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Contact THE JOURNAL TRADE support on WhatsApp"><span aria-hidden="true">✆</span> WhatsApp Support</a><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
   <div class="demo-heading"><h2>↗ Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JOURNAL TRADE</strong> can do for you — sample preview only</p></div>
   <div class="demo-grid">
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">▥</span><h3>Dashboard</h3></div><p>Track overall performance with clear charts and key metrics.</p><div class="demo-mini"><div class="demo-bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:66%"></i></div><div class="demo-stat">WIN RATE<br><b>68.5%</b><br>NET P&amp;L <b>+₹8,450</b></div></div><button class="demo-btn" data-demo="Dashboard">View Demo →</button></article>
