@@ -2662,6 +2662,260 @@ body.login-screen #authBox #authMessage.notice *{color:#ffffff!important;-webkit
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',schedule);
  const app=document.getElementById('app');if(app){new MutationObserver(schedule).observe(app,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});}
  schedule();
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE JOURNAL TRADE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --gold-light: #fff3a1;
+      --gold-mid: #f7b500;
+      --gold-deep: #b86500;
+      --cyan-light: #9df4ff;
+      --cyan-mid: #00b7ff;
+      --cyan-deep: #0047ab;
+      --royal-blue: #0055ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 140, 255, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 60%, rgba(255, 183, 0, 0.1), transparent 60%),
+        var(--bg-dark);
+      font-family: "Montserrat", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .brand-lockup {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 36px 24px;
+      user-select: none;
+    }
+
+    /* King Crown SVG */
+    .crown-wrap {
+      position: relative;
+      width: clamp(140px, 24vw, 230px);
+      height: auto;
+      margin-bottom: -26px;
+      z-index: 3;
+      filter:
+        drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 18px rgba(255, 196, 0, 0.45));
+    }
+
+    .crown-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Metallic speed-line wings behind THE */
+    .wings {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .word-the {
+      position: relative;
+      z-index: 4;
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(22px, 3.6vw, 42px);
+      line-height: 0.9;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 18px 2px;
+      margin-bottom: -10px;
+      background: linear-gradient(180deg, #ffffff 0%, #dbe7f5 52%, #7f97b5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1.5px #06142b;
+      filter: drop-shadow(0 3px 0 #050d1c) drop-shadow(0 0 10px rgba(120, 210, 255, 0.45));
+    }
+
+    /* Speed streaks behind THE */
+    .word-the::before,
+    .word-the::after {
+      content: "";
+      position: absolute;
+      top: 52%;
+      width: clamp(70px, 14vw, 175px);
+      height: 10px;
+      transform: translateY(-50%) skewX(-28deg);
+      z-index: -1;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(0, 195, 255, 0.55);
+    }
+
+    .word-the::before {
+      right: 82%;
+      background: linear-gradient(270deg, #fff2a6 0%, #00b7ff 45%, rgba(0, 71, 171, 0) 100%);
+    }
+
+    .word-the::after {
+      left: 82%;
+      background: linear-gradient(90deg, #fff2a6 0%, #ff9d00 45%, rgba(184, 101, 0, 0) 100%);
+    }
+
+    /* Main 3D Emblem Text Row */
+    .word-main {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(10px, 2vw, 24px);
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(38px, 7.6vw, 96px);
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+
+    .word-journal {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #b8f4ff 22%,
+        #22b8ff 52%,
+        #0059d6 80%,
+        #00266b 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px #061838;
+      filter:
+        drop-shadow(0 4px 0 #041026)
+        drop-shadow(0 8px 18px rgba(0, 162, 255, 0.45));
+    }
+
+    .word-trade {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        #fff9c4 0%,
+        #ffd000 28%,
+        #ff8800 62%,
+        #b84800 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px #2b1200;
+      filter:
+        drop-shadow(0 4px 0 #1f0c00)
+        drop-shadow(0 8px 18px rgba(255, 155, 0, 0.45));
+    }
+
+    /* Bottom metallic flare bar */
+    .flare-bar {
+      width: min(92%, 620px);
+      height: 6px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #00b7ff 22%,
+        #fff7b2 50%,
+        #ff9d00 78%,
+        transparent 100%
+      );
+      box-shadow: 0 0 18px rgba(255, 214, 90, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-lockup" aria-label="THE JOURNAL TRADE">
+    <div class="crown-wrap">
+      <svg viewBox="0 0 240 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF7B8" />
+            <stop offset="35%" stop-color="#F7C21A" />
+            <stop offset="75%" stop-color="#C97700" />
+            <stop offset="100%" stop-color="#6E3700" />
+          </linearGradient>
+          <linearGradient id="gemBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#A8F0FF" />
+            <stop offset="45%" stop-color="#0088FF" />
+            <stop offset="100%" stop-color="#001F7A" />
+          </linearGradient>
+        </defs>
+
+        <!-- Crown spires -->
+        <path
+          d="M24 98 L12 36 L58 72 L92 18 L120 66 L148 18 L182 72 L228 36 L216 98 Z"
+          fill="url(#goldGrad)"
+          stroke="#3B1D00"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+
+        <!-- Crown band -->
+        <rect
+          x="22"
+          y="88"
+          width="196"
+          height="26"
+          rx="8"
+          fill="url(#goldGrad)"
+          stroke="#3B1D00"
+          stroke-width="4"
+        />
+
+        <!-- Jewels -->
+        <polygon points="120,44 136,65 120,86 104,65" fill="url(#gemBlue)" stroke="#FFF3A1" stroke-width="2.5" />
+        <polygon points="62,68 73,82 62,95 51,82" fill="url(#gemBlue)" stroke="#FFF3A1" stroke-width="2" />
+        <polygon points="178,68 189,82 178,95 167,82" fill="url(#gemBlue)" stroke="#FFF3A1" stroke-width="2" />
+        <ellipse cx="120" cy="101" rx="14" ry="7" fill="url(#gemBlue)" stroke="#FFF3A1" stroke-width="2" />
+
+        <!-- Finial orbs -->
+        <circle cx="12" cy="34" r="7" fill="#FFE875" stroke="#3B1D00" stroke-width="3" />
+        <circle cx="92" cy="16" r="8" fill="#FFE875" stroke="#3B1D00" stroke-width="3" />
+        <circle cx="120" cy="11" r="9" fill="#FFF7B8" stroke="#3B1D00" stroke-width="3" />
+        <circle cx="148" cy="16" r="8" fill="#FFE875" stroke="#3B1D00" stroke-width="3" />
+        <circle cx="228" cy="34" r="7" fill="#FFE875" stroke="#3B1D00" stroke-width="3" />
+      </svg>
+    </div>
+
+    <div class="wings">
+      <div class="word-the">THE</div>
+      <div class="word-main">
+        <span class="word-journal">JOURNAL</span>
+        <span class="word-trade">TRADE</span>
+      </div>
+    </div>
+
+    <div class="flare-bar"></div>
+  </div>
+</body>
+</html>
 })();
 </script>
 </body></html>
