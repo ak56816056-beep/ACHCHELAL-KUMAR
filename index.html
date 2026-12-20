@@ -1840,25 +1840,49 @@ $('resendOtp').onclick=async()=>{try{if(authFlow==='signup_otp'){const r=await c
 $('authButton').onclick=async()=>{hide('authMessage');if(!client){message('authMessage','Supabase connection is not ready. Refresh the page and try again.','error');return}authBusy(true,'Please wait...');try{if(authFlow==='signup'){await sendSignupOtp()}else if(authFlow==='signup_otp'){await verifySignupOtp()}else if(authFlow==='forgot_otp'){await verifyForgotOtp()}else if(authFlow==='reset_password'){const p=$('newPassword').value,cp=$('confirmNewPassword').value;if(p.length<6)throw new Error('Naya password kam se kam 6 characters ka rakhein.');if(p!==cp)throw new Error('Dono password match nahi karte.');const {error}=await client.auth.updateUser({password:p});if(error)throw error;await client.auth.signOut();setAuthFlow('login');message('authMessage','Password successfully change ho gaya. Ab naye password se Login karein.','good')}else{const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');const {data,error}=await client.auth.signInWithPassword({email:id.value,password});if(error)throw error;if(data.user)await showApp(data.user)}}catch(e){message('authMessage',e.message||'Authentication nahi ho paya.','error')}finally{authBusy(false)}};
 $('logout').onclick=async()=>{await client.auth.signOut();currentUser=null;appLoadUserId=null;trades=[];mySetups=[];subscriptionActive=false;$('app').classList.remove('subscription-only');hide('app');hide('userBar');show('authBox')};
 function openPasswordRecovery(session){if(!session)return;currentUser=session.user;pendingIdentifier=session.user.email||'';$('authIdentifier').value=pendingIdentifier;hide('app');hide('userBar');show('authBox');setAuthFlow('reset_password');$('authIdentifier').value=pendingIdentifier;$('authIdentifier').disabled=true;message('authMessage','Email verify ho gaya. Aapka email upar bhara hua hai. Naya password aur confirm password daal kar Update Password dabayein.','good');show('authMessage')}
-(async()=>{if(!window.supabase){message('setupNotice','Login service load nahi hua. Internet check karke page refresh karein.','error');show('setupNotice');return}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);initDateParts();setDateParts(localISODate());try{const {data,error}=await client.auth.getSession();if(error)throw error;const recoveryHash=/(?:^|&)type=recovery(?:&|$)/.test((window.location.hash||'').replace(/^#/,'').replace(/^.*\?/,'&'));if(recoveryHash&&data.session){openPasswordRecovery(data.session)}else if(data.session){showApp(data.session.user)}client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session){openPasswordRecovery(session);return;}if(event==='SIGNED_OUT'||!session){hide('app');hide('userBar');show('authBox')}})}catch(err){message('setupNotice','App start nahi ho paya: '+(err.message||err), 'error');show('setupNotice')}})().catch(err=>{const n=document.getElementById('setupNotice');if(n){n.textContent='App mein error aaya: '+(err.message||err);n.classList.remove('hidden');n.classList.add('error')}});
-</script>
-
-<script id="explore-demo-script">
-(()=>{const modal=document.getElementById('demoModal');if(!modal)return;
-const descriptions={
-'Dashboard':'यहाँ Total Trades, Winning Trades, Losing Trades, Win Rate, Net P&L और setup/day-wise charts का sample preview दिखेगा।',
-'Setup & Day Reports':'यहाँ setup-wise performance, weekday-wise best setup और हर setup की holding-time details देखी जा सकती हैं।',
-'New Trade Entry':'यहाँ Market, Asset, Setup, Entry/Exit, Quantity, Risk और Reward भरकर trade save किया जा सकता है।',
-'Trading Journal':'यहाँ saved trades की list, search/filter, profit-loss colors, edit और delete विकल्प मिलते हैं।',
-'Rules Checklist':'हर trade के लिए execution checklist और discipline percentage का review sample यहाँ दिखाया गया है।',
-'Excel Export':'Trading Journal से trade records को Excel file में download करने का विकल्प उपलब्ध है।',
-'Analytics':'यहाँ daily P&L trend और Indian Market, Bitcoin तथा Gold की performance compare की जा सकती है।',
-'More Features':'अलग-अलग markets, custom rules, setup colors, trade editing और reports जैसे अतिरिक्त फीचर्स शामिल हैं।'
-};
-document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>{const name=btn.dataset.demo;document.getElementById('demoModalTitle').textContent=name;document.getElementById('demoModalText').textContent=descriptions[name]||'Sample feature preview.';modal.classList.add('open')}));
-document.getElementById('demoModalClose').addEventListener('click',()=>modal.classList.remove('open'));
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-})();
+(async()=>{
+ if(!window.supabase){message('setupNotice','Login service load nahi hua. Internet check karke page refresh karein.','error');show('setupNotice');return;}
+ client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+  auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'implicit'}
+ });
+ initDateParts();setDateParts(localISODate());
+ try{
+  // Register before getSession so the PASSWORD_RECOVERY event cannot be missed.
+  let recoveryHandled=false;
+  client.auth.onAuthStateChange((event,session)=>{
+   if(event==='PASSWORD_RECOVERY'&&session&&!recoveryHandled){
+    recoveryHandled=true;
+    openPasswordRecovery(session);
+    return;
+   }
+   if(event==='SIGNED_OUT'){
+    hide('app');hide('userBar');show('authBox');
+   }
+  });
+  const {data,error}=await client.auth.getSession();
+  if(error)throw error;
+  const hashParams=new URLSearchParams((window.location.hash||'').replace(/^#/,''));
+  const queryParams=new URLSearchParams(window.location.search||'');
+  const recoveryHash=hashParams.get('type')==='recovery'||queryParams.get('type')==='recovery';
+  const authError=hashParams.get('error_code')||queryParams.get('error_code');
+  if(authError==='otp_expired'){
+   show('authBox');
+   setAuthFlow('login');
+   message('authMessage','यह Password Reset लिंक Expired या पहले इस्तेमाल हो चुका है। वेबसाइट से Forgot Password दबाकर नया ईमेल मँगाएँ और सबसे नए ईमेल का लिंक तुरंत खोलें।','error');
+   show('authMessage');
+  }else if(recoveryHash&&data.session&&!recoveryHandled){
+   recoveryHandled=true;
+   openPasswordRecovery(data.session);
+  }else if(data.session&&!recoveryHandled){
+   showApp(data.session.user);
+  }
+ }catch(err){
+  message('setupNotice','App start nahi ho paya: '+(err.message||err),'error');show('setupNotice');
+ }
+})().catch(err=>{
+ const n=document.getElementById('setupNotice');
+ if(n){n.textContent='App mein error aaya: '+(err.message||err);n.classList.remove('hidden');n.classList.add('error');}
+});
 </script>
 
 
