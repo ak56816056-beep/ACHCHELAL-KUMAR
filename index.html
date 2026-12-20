@@ -165,30 +165,6 @@ body{background:#0b1726!important}
 /* Trade Logic: spacious writing area for detailed trade reasoning */
 #tradeLogic{display:block;width:100%;min-height:280px;height:280px;box-sizing:border-box;padding:16px;line-height:1.65;font-size:15px;resize:vertical;white-space:pre-wrap;}
 #tradeLogic:focus{min-height:280px;}
-
-/* Requested auth action button colors: Create Account green, Forgot Password red */
-body.login-screen #authBox .auth-form #switchAuth{
-  background:linear-gradient(100deg,#079b68,#16b978)!important;
-  color:#ffffff!important;
-  border:1px solid #20d58b!important;
-  text-decoration:none!important;
-  box-shadow:0 4px 14px rgba(16,185,129,.22)!important;
-}
-body.login-screen #authBox .auth-form #forgotPassword{
-  background:linear-gradient(100deg,#c62838,#e04452)!important;
-  color:#ffffff!important;
-  border:1px solid #ff6975!important;
-  text-decoration:none!important;
-  padding:11px 12px!important;
-  border-radius:9px!important;
-  box-shadow:0 4px 14px rgba(220,53,69,.22)!important;
-}
-
-
-.market-summary-list{display:flex;flex-direction:column;gap:0;margin-top:8px;min-width:0}
-.market-summary-list .statline{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:12px 4px;flex-wrap:wrap}
-.market-summary-list .statline>span{display:inline-flex;align-items:center;min-width:0}
-.market-summary-list .statline>b{white-space:normal;text-align:right;overflow-wrap:anywhere;font-size:14px}
 </style>
 <style>
 /* Additive mobile safety: keep every existing section and control intact. */
@@ -272,7 +248,6 @@ body.login-screen #authBox .auth-form #forgotPassword{
 #app>.nav button[data-page="dashboard"]:before{content:"⌂"}
 #app>.nav button[data-page="entry"]:before{content:"✎"}
 #app>.nav button[data-page="journal"]:before{content:"▤"}
-#app>.nav button[data-page="calendar"]:before{content:"▦"}
 #app>.nav button[data-page="notebook"]:before{content:"▣"}
 #app>.nav button[data-page="reports"]:before{content:"▥"}
 #app>.nav button[data-page="rules"]:before{content:"✓"}
@@ -285,12 +260,7 @@ body.login-screen #authBox .auth-form #forgotPassword{
 
 <style id="final-dashboard-layout-fixes">
 html,body{width:100%;min-height:100%;margin:0}main{width:100%;max-width:none!important;margin:0!important;padding:18px clamp(10px,1.4vw,24px)!important;box-sizing:border-box}header{width:100%;box-sizing:border-box;padding:14px clamp(14px,2vw,32px)!important}
-#app{width:100%;max-width:none!important}.app-shell{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;width:100%;align-items:start}.app-shell>.nav{display:flex;flex-direction:column;gap:10px;margin:0;padding:16px 12px;background:linear-gradient(180deg,#10253b,#091827);border:1px solid #24425f;border-radius:16px;min-height:calc(100vh - 150px);position:sticky;top:12px}.app-shell>.nav button{width:100%;text-align:left;padding:14px 13px;border-radius:11px;font-size:14px}.app-content{min-width:0;width:100%}#page-dashboard .dashboard-heading{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:24px clamp(18px,2vw,32px);min-height:118px;background:linear-gradient(110deg,#103a4b,#142b4a 58%,#203b61)}#page-dashboard .dashboard-title{text-align:left;width:auto}#page-dashboard .dashboard-title h2{font-size:clamp(25px,2.4vw,38px)}#page-dashboard .dashboard-heading>.field{margin:0;max-width:240px}#page-dashboard .dashboard-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap}#page-dashboard .cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#page-dashboard .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#page-dashboard .chart-panel{min-height:300px;padding:18px;background:linear-gradient(145deg,#10243a,#0b1a2c);border-color:#234968}
-#page-dashboard .market-summary-card{min-height:300px;padding:22px 24px}
-#page-dashboard .market-summary-card .market-summary-list{margin:14px 0 0;padding:0 4px}
-#page-dashboard .market-summary-card .market-summary-list .statline{padding:14px 10px;gap:16px}
-#page-dashboard .market-summary-card .market-summary-list .statline>b{padding-right:4px;line-height:1.5}
-#page-dashboard .chart-wrap{height:235px;position:relative}#page-dashboard .chart-panel.wide{grid-column:span 1}#page-dashboard .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app{width:100%;max-width:none!important}.app-shell{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;width:100%;align-items:start}.app-shell>.nav{display:flex;flex-direction:column;gap:10px;margin:0;padding:16px 12px;background:linear-gradient(180deg,#10253b,#091827);border:1px solid #24425f;border-radius:16px;min-height:calc(100vh - 150px);position:sticky;top:12px}.app-shell>.nav button{width:100%;text-align:left;padding:14px 13px;border-radius:11px;font-size:14px}.app-content{min-width:0;width:100%}#page-dashboard .dashboard-heading{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:24px clamp(18px,2vw,32px);min-height:118px;background:linear-gradient(110deg,#103a4b,#142b4a 58%,#203b61)}#page-dashboard .dashboard-title{text-align:left;width:auto}#page-dashboard .dashboard-title h2{font-size:clamp(25px,2.4vw,38px)}#page-dashboard .dashboard-heading>.field{margin:0;max-width:240px}#page-dashboard .dashboard-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap}#page-dashboard .cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#page-dashboard .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#page-dashboard .chart-panel{min-height:300px;padding:18px;background:linear-gradient(145deg,#10243a,#0b1a2c);border-color:#234968}#page-dashboard .chart-wrap{height:235px;position:relative}#page-dashboard .chart-panel.wide{grid-column:span 1}#page-dashboard .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:1100px){.app-shell{grid-template-columns:190px minmax(0,1fr)}#page-dashboard .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.app-shell{grid-template-columns:1fr}.app-shell>.nav{position:static;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.app-shell>.nav button{padding:10px;font-size:12px}.app-content{width:100%}#page-dashboard .dashboard-heading{display:block}#page-dashboard .dashboard-filters{margin-top:15px}#page-dashboard .cards{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .chart-grid,#page-dashboard .summary-grid{grid-template-columns:1fr}#page-dashboard .chart-panel.wide{grid-column:auto}}
 </style>
@@ -993,313 +963,65 @@ html body #app .page *,html body #app header *,html body #app nav *,html body #a
 #app .app-shell>.nav button .nav-label{min-width:0}
 .demo-icon{font-family:Arial,sans-serif;font-size:24px;font-weight:600}
 </style>
-
-<style id="login-video-background-style">
-  body { position: relative; }
-  #loginVideoBackground {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    object-position: center center;
-    display: none;
-    z-index: 0;
-    pointer-events: none;
-  }
-  body.login-screen #loginVideoBackground { display: block; }
-  body.login-screen > header,
-  body.login-screen > main { position: relative; z-index: 1; }
-  body.login-screen { background: transparent !important; }
-  @media (max-width: 700px) {
-    body.login-screen #loginVideoBackground { object-position: center center; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #loginVideoBackground { display: none !important; }
-    body.login-screen { background: #07111f !important; }
-  }
+<style id="professional-login-reference-redesign">
+/* Login page: premium navy / cyan layout inspired by the supplied reference */
+body.login-mode{background:#041329!important;color:#f5faff!important}
+body.login-mode>header{position:relative;z-index:5;min-height:76px;padding:10px clamp(16px,3vw,46px)!important;display:flex;align-items:center;gap:18px;background:linear-gradient(100deg,#06152e,#071b3c 58%,#04132b)!important;border:1px solid rgba(39,180,255,.4)!important;border-radius:0 0 16px 16px;box-shadow:0 8px 30px #00102b88!important}
+body.login-mode>header .brand-header{display:flex;align-items:center;gap:12px;min-width:250px}
+body.login-mode>header .brand-header h1{font-size:clamp(18px,2vw,25px)!important;color:#f5fbff!important;letter-spacing:.5px}
+body.login-mode>header .brand-header h1:after{content:"";display:inline-block;width:0}
+body.login-mode>header #jtLanguagePicker{margin-left:auto!important;display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #2775b5;border-radius:999px;background:#071d3c;white-space:nowrap}
+body.login-mode>header #jtLanguagePicker select{width:auto;min-width:90px;padding:7px 10px;border:1px solid #31689b;background:#0b2447;color:#fff;border-radius:999px}
+body.login-mode>header #userBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.login-mode>header .profile-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.login-mode>header #journalWhatsAppSupport{margin:0!important}
+body.login-mode main{max-width:1500px!important;padding:clamp(14px,2vw,28px)!important}
+body.login-mode #authBox.auth{max-width:1320px!important;margin:12px auto 0!important;grid-template-columns:minmax(0,1.04fr) minmax(390px,.96fr)!important;gap:0!important;overflow:hidden!important;border:1px solid rgba(28,202,255,.8)!important;border-radius:24px!important;background:linear-gradient(130deg,rgba(3,18,43,.86),rgba(4,25,56,.76))!important;box-shadow:0 0 0 1px #0d477a,0 0 30px #008dff35!important;position:relative}
+body.login-mode #authBox .auth-visual{min-width:0;min-height:560px!important;padding:clamp(28px,4vw,58px)!important;justify-content:center!important;gap:30px;background:radial-gradient(ellipse at 20% 45%,rgba(0,149,255,.25),transparent 55%),linear-gradient(135deg,rgba(3,20,48,.52),rgba(2,17,39,.28))!important;border-right:1px solid rgba(37,179,255,.22)}
+body.login-mode #authBox .auth-visual>.brand{font-size:14px;letter-spacing:1.5px;color:#8eeaff!important}
+body.login-mode #authBox .auth-visual .kicker{color:#2feaff!important}
+body.login-mode #authBox .auth-visual h2{font-size:clamp(34px,4vw,58px)!important;line-height:1.08!important;color:#fff!important;letter-spacing:-1px;margin:16px 0!important}
+body.login-mode #authBox .auth-visual h2:after{content:"";display:block;width:170px;height:5px;margin-top:16px;border-radius:9px;background:linear-gradient(90deg,#00dfff,#1267ff,transparent);box-shadow:0 0 12px #00bfff}
+body.login-mode #authBox .auth-visual p{max-width:540px;color:#d8eaff!important;font-size:clamp(14px,1.2vw,17px);line-height:1.65!important}
+body.login-mode #authBox .points{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:25px!important;color:#f1f8ff!important;font-weight:650}
+body.login-mode #authBox .points>div{display:flex;align-items:center;gap:9px}
+body.login-mode #authBox .points>div: first-letter{color:#2bdfff}
+body.login-mode #authBox .auth-visual small{color:#a9d9f4!important}
+body.login-mode #authBox .auth-form{align-self:center;margin:28px!important;padding:clamp(24px,3vw,42px)!important;border:1px solid #168fe9!important;border-radius:24px!important;background:linear-gradient(155deg,rgba(5,27,62,.96),rgba(3,14,37,.96))!important;box-shadow:0 0 18px #007bff38,inset 0 0 22px #0c5da51c!important;min-width:0}
+body.login-mode #authBox .auth-form:before{content:"🔒";display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#087cff,#0646b8);box-shadow:0 0 15px #078cff66;font-size:20px}
+body.login-mode #authBox .auth-form .kicker{text-align:center;color:#68dfff!important;letter-spacing:2px}
+body.login-mode #authBox .auth-form h2{text-align:center;font-size:clamp(25px,2.3vw,34px)!important;color:#fff!important;margin:8px 0 4px!important}
+body.login-mode #authBox .auth-form>p{text-align:center;color:#b9d1e9!important;font-size:13px;line-height:1.5;margin:0 0 16px}
+body.login-mode #authBox .field label{color:#bfeaff!important;font-size:11px;letter-spacing:.6px}
+body.login-mode #authBox .field input{background:#f4f8ff!important;color:#172b43!important;border:1px solid #b8d8f8!important;border-radius:11px!important;min-height:46px;padding:12px 15px!important}
+body.login-mode #authBox .auth-actions{gap:10px!important;margin-top:15px!important}
+body.login-mode #authBox .auth-actions button,body.login-mode #authBox .auth-actions a{min-height:44px!important;border-radius:11px!important;display:flex;align-items:center;justify-content:center;font-weight:800!important;text-decoration:none!important}
+body.login-mode #authBox #authButton{background:linear-gradient(100deg,#05c9ed,#0757f2)!important;color:#fff!important;box-shadow:0 5px 16px #006bff38!important}
+body.login-mode #authBox #switchAuth{background:linear-gradient(100deg,#00c878,#00a75d)!important;color:#fff!important;border:1px solid #39f3a5!important}
+body.login-mode #authBox #forgotPassword{background:linear-gradient(100deg,#ff4b4b,#d90027)!important;color:#fff!important;border:1px solid #ff7777!important;text-decoration:none!important;padding:12px!important}
+body.login-mode #authBox .apk-download{background:linear-gradient(100deg,#078cba,#0759d8)!important;color:#fff!important;border:1px solid #38caff!important;border-radius:11px!important}
+body.login-mode #authBox .auth-form>.muted{color:#c5ddf5!important;text-align:center;line-height:1.5}
+body.login-mode #authBox #loginWhatsAppSupport{margin:12px auto 0!important}
+body.login-mode #authBox .explore-demo{grid-column:1/-1!important;margin:0 22px 22px!important;padding:18px 22px!important;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,2.15fr);align-items:center;gap:18px;border:1px solid #08caff!important;border-radius:20px!important;background:linear-gradient(100deg,rgba(3,20,51,.96),rgba(4,31,68,.94))!important;box-shadow:0 0 18px #008dff38!important}
+body.login-mode #authBox .demo-heading{margin:0!important}
+body.login-mode #authBox .demo-heading h2{font-size:clamp(22px,2vw,30px)!important;margin:0 0 5px!important;color:#fff!important}
+body.login-mode #authBox .demo-heading p{font-size:12px!important;margin:0!important;color:#c7e6ff!important}
+body.login-mode #authBox .demo-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+body.login-mode #authBox .demo-card{padding:12px!important;min-width:0;border:1px solid #1676bc!important;border-radius:14px!important;background:linear-gradient(145deg,#0b2a52,#071b3c)!important;box-shadow:inset 0 0 12px #168dff18!important}
+body.login-mode #authBox .demo-card p,body.login-mode #authBox .demo-mini{display:none!important}
+body.login-mode #authBox .demo-card h3{font-size:13px!important;color:#eafaff!important}
+body.login-mode #authBox .demo-icon{color:#29dfff!important;font-size:25px!important}
+body.login-mode #authBox .demo-btn{width:100%;padding:8px!important;font-size:11px!important;background:linear-gradient(100deg,#087fc6,#124bd0)!important}
+@media(max-width:980px){body.login-mode #authBox.auth{grid-template-columns:1fr!important}body.login-mode #authBox .auth-visual{min-height:0!important;padding:28px!important}body.login-mode #authBox .auth-form{max-width:620px;width:calc(100% - 36px);margin:18px auto!important}body.login-mode #authBox .explore-demo{grid-template-columns:1fr!important}}
+@media(max-width:650px){body.login-mode>header{gap:9px!important}body.login-mode>header .brand-header{min-width:0;width:100%}body.login-mode>header #jtLanguagePicker{margin-left:0!important}body.login-mode>header #userBar{width:100%}body.login-mode #authBox .points{grid-template-columns:1fr!important}body.login-mode #authBox .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.login-mode #authBox .explore-demo{margin:0 10px 12px!important;padding:13px!important}body.login-mode #authBox .auth-form{padding:20px!important}}
 </style>
 
-<style id="login-card-glass-refresh">
-/* Login-only refresh: show the complete source video frame and make the form compact. */
-body.login-screen{background:#07111f!important;min-height:100vh;overflow-x:hidden}
-body.login-screen>header{background:transparent!important;border-bottom:0!important;box-shadow:none!important}
-body.login-screen>main{min-height:calc(100vh - 78px);display:flex;flex-direction:column;justify-content:center;padding:10px clamp(12px,3vw,34px)!important;background:transparent!important}
-body.login-screen #loginVideoBackground{object-fit:contain!important;object-position:center center!important;background:#07111f}
-body.login-screen #authBox.auth{width:min(820px,100%);max-width:820px;margin:8px auto 16px;padding:0;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);gap:0;overflow:hidden;border:1px solid rgba(157,211,255,.58);border-radius:18px;background:transparent!important;box-shadow:0 12px 34px rgba(0,0,0,.18)}
-body.login-screen #authBox .auth-visual{min-width:0;min-height:0;padding:clamp(18px,2.4vw,28px);justify-content:space-between;background:transparent!important}
-body.login-screen #authBox .auth-visual .brand,body.login-screen #authBox .auth-visual .kicker,body.login-screen #authBox .auth-visual h2,body.login-screen #authBox .auth-visual p,body.login-screen #authBox .auth-visual .points,body.login-screen #authBox .auth-visual small{color:#fff!important;text-shadow:0 2px 9px rgba(0,0,0,.72)}
-body.login-screen #authBox .auth-visual h2{font-size:clamp(27px,3vw,38px);margin:12px 0;line-height:1.12}
-body.login-screen #authBox .auth-visual p{font-size:13px;line-height:1.55}
-body.login-screen #authBox .auth-visual .points{gap:8px;margin-top:14px;font-size:12px}
-body.login-screen #authBox .auth-form{min-width:0;padding:clamp(18px,2.5vw,30px);justify-content:center;background:rgba(231,243,255,.94)!important;color:#102b49!important;border:1px solid rgba(255,255,255,.72);border-radius:16px}
-body.login-screen #authBox .auth-form .kicker{color:#1767a5!important}
-body.login-screen #authBox .auth-form h2{color:#102b49!important;font-size:clamp(21px,2.2vw,27px);margin:6px 0}
-body.login-screen #authBox .auth-form p,body.login-screen #authBox .auth-form .muted{color:#46627d!important}
-body.login-screen #authBox .auth-form .field label{color:#244968!important}
-body.login-screen #authBox .auth-form input{background:#fff!important;color:#142f4a!important;border:1px solid #b6cde1!important;padding:10px 12px}
-body.login-screen #authBox .auth-form .auth-actions{gap:8px;margin-top:14px}
-body.login-screen #authBox .auth-form .auth-actions button{padding:11px 12px}
-body.login-screen #authBox .auth-form #authButton{background:linear-gradient(100deg,#087bd4,#2457c5)!important;color:#fff!important}
-body.login-screen #authBox .auth-form button.secondary{background:#d8e9f8!important;color:#17466e!important;border:1px solid #b4cce2!important}
-body.login-screen #authBox .auth-form #forgotPassword{color:#1767a5!important}
-body.login-screen #authBox .auth-form .notice{color:#183b59!important;background:#d7e9f8!important}
-body.login-screen #authBox .auth-form #loginWhatsAppSupport{margin-top:10px}
-@media(max-width:760px){
- body.login-screen>main{justify-content:flex-start;padding-top:8px!important}
- body.login-screen #authBox.auth{width:min(520px,100%);grid-template-columns:1fr;margin:6px auto 14px}
- body.login-screen #authBox .auth-visual{padding:16px 18px 10px;gap:8px}
- body.login-screen #authBox .auth-visual h2{font-size:26px;margin:8px 0}
- body.login-screen #authBox .auth-visual p{margin:6px 0;font-size:12px}
- body.login-screen #authBox .auth-visual .points{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;font-size:11px}
- body.login-screen #authBox .auth-visual small{display:none}
- body.login-screen #authBox .auth-form{padding:17px 18px}
-}
-@media(max-width:420px){body.login-screen #authBox .auth-visual .points{grid-template-columns:1fr 1fr}body.login-screen #authBox .auth-form{padding:15px}}
-</style>
-
-
-<style id="login-demo-wide-apk-fix">
-/* Keep Explore Demo on its own full-width row inside the login layout. */
-body.login-screen #authBox.auth{
-  width:min(1120px,100%);
-  max-width:1120px;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  align-items:stretch;
-}
-body.login-screen #authBox #exploreDemo.explore-demo{
-  grid-column:1 / -1;
-  width:100%;
-  min-width:0;
-  margin:0;
-  padding:16px 18px;
-  box-sizing:border-box;
-}
-body.login-screen #exploreDemo .demo-heading{margin-bottom:12px}
-body.login-screen #exploreDemo .demo-grid{
-  width:100%;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-}
-body.login-screen #exploreDemo .demo-card{
-  min-width:0;
-  padding:11px;
-  gap:8px;
-}
-body.login-screen #exploreDemo .demo-card p{min-height:0}
-body.login-screen #exploreDemo .demo-mini{height:64px}
-@media(max-width:760px){
-  body.login-screen #authBox.auth{width:min(560px,100%);grid-template-columns:minmax(0,1fr)}
-  body.login-screen #authBox #exploreDemo.explore-demo{grid-column:1;padding:13px}
-  body.login-screen #exploreDemo .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-}
-@media(max-width:420px){
-  body.login-screen #exploreDemo .demo-grid{grid-template-columns:1fr}
-}
-</style>
-
-
-<style id="requested-login-demo-language-fix">
-/* Only the two outer card surfaces are transparent; keep video and all animation layers untouched. */
-body.login-screen #authBox .auth-form{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#000!important}
-body.login-screen #authBox .auth-form .kicker,
-body.login-screen #authBox .auth-form h2,
-body.login-screen #authBox .auth-form p,
-body.login-screen #authBox .auth-form .muted,
-body.login-screen #authBox .auth-form .field label,
-body.login-screen #authBox .auth-form .notice{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
-body.login-screen #exploreDemo.explore-demo{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#000!important}
-body.login-screen #exploreDemo .demo-heading h2,
-body.login-screen #exploreDemo .demo-heading p,
-body.login-screen #exploreDemo .demo-foot{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
-/* Keep input fields and buttons readable and retain their original appearance. */
-body.login-screen #authBox .auth-form input{background:rgba(255,255,255,.88)!important;color:#000!important}
-body.login-screen #authBox .auth-form input::placeholder{color:#333!important}
-/* Put language control in the header flow, before the user profile; no overlap. */
-#jtLanguagePicker{position:static!important;inset:auto!important;transform:none!important;margin-left:auto!important;flex:0 0 auto!important;z-index:20!important}
-header #jtLanguagePicker{align-self:center!important}
-@media(max-width:760px){
-  header #jtLanguagePicker{order:2!important;margin-left:auto!important}
-  header #userBar{order:3!important;width:100%!important;justify-content:flex-end!important;flex-wrap:wrap!important}
-  #jtLanguagePicker{max-width:100%!important}
-}
-</style>
-<script id="place-language-picker-in-header">
-(()=>{const move=()=>{const picker=document.getElementById('jtLanguagePicker');const header=document.querySelector('body>header');const userBar=document.getElementById('userBar');if(picker&&header&&picker.parentElement!==header)header.insertBefore(picker,userBar||null)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',move,{once:true});else move()})();
-</script>
-
-<style id="final-login-demo-white-contrast-fix">
-/* Improve contrast on transparent login and demo surfaces without touching video/animation. */
-body.login-screen #authBox .auth-form,
-body.login-screen #authBox .auth-form .kicker,
-body.login-screen #authBox .auth-form h2,
-body.login-screen #authBox .auth-form p,
-body.login-screen #authBox .auth-form .muted,
-body.login-screen #authBox .auth-form .field label,
-body.login-screen #authBox .auth-form .notice,
-body.login-screen #authBox .auth-form .notice *,
-body.login-screen #exploreDemo.explore-demo,
-body.login-screen #exploreDemo .demo-heading h2,
-body.login-screen #exploreDemo .demo-heading p,
-body.login-screen #exploreDemo .demo-foot,
-body.login-screen #exploreDemo .demo-card h3,
-body.login-screen #exploreDemo .demo-card p,
-body.login-screen #exploreDemo .demo-card,
-body.login-screen #exploreDemo .demo-stat {
-  color:#fff!important; -webkit-text-fill-color:#fff!important; text-shadow:0 1px 5px rgba(0,0,0,.9)!important;
-}
-/* Keep typed credentials readable on their light input fields. */
-body.login-screen #authBox .auth-form input,
-body.login-screen #authBox .auth-form input:focus { color:#142f4a!important; -webkit-text-fill-color:#142f4a!important; background:rgba(255,255,255,.94)!important; }
-body.login-screen #authBox .auth-form input::placeholder { color:#526579!important; -webkit-text-fill-color:#526579!important; }
-/* Preserve readable button labels on their existing button surfaces. */
-body.login-screen #authBox .auth-form button,
-body.login-screen #authBox .auth-form button.secondary,
-body.login-screen #authBox .auth-form #forgotPassword { color:#fff!important; -webkit-text-fill-color:#fff!important; text-shadow:0 1px 3px rgba(0,0,0,.45)!important; }
-body.login-screen #authBox .auth-form #loginWhatsAppSupport,
-body.login-screen #authBox .auth-form #loginWhatsAppSupport * { color:#073b20!important; -webkit-text-fill-color:#073b20!important; text-shadow:none!important; }
-</style>
-
-
-<style id="trade-calendar-styles">
-.mistake-trades-scroll{max-height:360px;overflow-y:auto;padding-right:6px;overscroll-behavior:contain}.mistake-trades-scroll::-webkit-scrollbar{width:8px}.mistake-trades-scroll::-webkit-scrollbar-thumb{background:#426b8d;border-radius:8px}.trade-calendar-panel{margin-top:14px}.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}.cal-nav,.cal-mode{display:flex;align-items:center;gap:8px}.cal-nav button,.cal-mode button{border:1px solid #31516b;background:#10253a;color:#eaf4ff;border-radius:9px;padding:8px 12px;cursor:pointer}.cal-mode button.active{background:#087f67;border-color:#21c58b}.cal-title{font-weight:800;color:#f4f8ff}.trade-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-weekday{text-align:center;color:#9fb4ca;font-size:12px;padding:6px 0}.cal-day{min-height:76px;border:1px solid #263f58;border-radius:9px;padding:7px;background:#0b1b2c;color:#eaf4ff;text-align:left;cursor:pointer;min-width:0}.cal-day.empty{visibility:hidden}.cal-day.selected{outline:2px solid #62a8ff;border-color:#62a8ff}.cal-day .day-num{font-size:12px;color:#b9cce0}.cal-day .day-count{font-size:10px;color:#a9bfd2;margin-top:5px}.cal-day .day-net{font-size:12px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}.cal-day.profit{background:rgba(20,135,82,.28);border-color:#218b61}.cal-day.loss{background:rgba(176,45,57,.25);border-color:#a94350}.cal-day.flat{background:#14283b}.cal-year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.cal-month{border:1px solid #29445e;background:#10243a;border-radius:10px;padding:12px;color:#eaf4ff;cursor:pointer;text-align:left}.cal-month strong{display:block;margin-bottom:6px}.cal-month span{font-weight:800}.cal-detail{margin-top:14px;border:1px solid #29445e;background:#0b1b2b;border-radius:12px;padding:14px}.cal-detail-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.cal-trade-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid #263d54}.cal-trade-row:last-child{border-bottom:0}@media(max-width:650px){.trade-calendar-grid{gap:3px}.cal-day{min-height:64px;padding:4px}.cal-day .day-net{font-size:10px}.cal-day .day-count{font-size:9px}.cal-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-
-
-<style id="equal-report-card-sizes">
-/* Keep every Setup & Day Reports card the same height and allow long content to scroll inside. */
-#page-reports .report-grid {
-  align-items: stretch !important;
-}
-#page-reports .report-grid > .panel {
-  height: 380px !important;
-  min-height: 380px !important;
-  max-height: 380px !important;
-  min-width: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  box-sizing: border-box !important;
-  scrollbar-width: thin;
-  scrollbar-color: #4b83ad #102238;
-}
-#page-reports .report-grid > .panel::-webkit-scrollbar {
-  width: 8px;
-}
-#page-reports .report-grid > .panel::-webkit-scrollbar-thumb {
-  background: #4b83ad;
-  border-radius: 8px;
-}
-@media (max-width: 700px) {
-  #page-reports .report-grid > .panel {
-    height: 340px !important;
-    min-height: 340px !important;
-    max-height: 340px !important;
-  }
-}
-</style>
-
-
-<style id="dashboard-neon-six-kpi-v1">
-#page-dashboard .cards {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
-#page-dashboard .cards > .metric {--accent:#00cfff;--rgb:0,207,255;position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;min-width:0!important;min-height:190px!important;padding:16px 12px 45px!important;border:1.5px solid var(--accent)!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(var(--rgb),.20),#071321 72%)!important;box-shadow:inset 0 0 18px rgba(var(--rgb),.20),0 0 10px rgba(var(--rgb),.45)!important;filter:none!important;color:#fff!important}
-#page-dashboard .cards > .metric:nth-child(2){--accent:#27f574;--rgb:39,245,116}
-#page-dashboard .cards > .metric:nth-child(3){--accent:#ff315d;--rgb:255,49,93}
-#page-dashboard .cards > .metric:nth-child(4){--accent:#c438ff;--rgb:196,56,255}
-#page-dashboard .cards > .metric:nth-child(5){--accent:#ffbf18;--rgb:255,191,24}
-#page-dashboard .cards > .metric:nth-child(6){--accent:#00e5d4;--rgb:0,229,212}
-#page-dashboard .cards > .metric::before{content:""!important;position:absolute!important;inset:auto 9px 9px!important;height:32px!important;width:auto!important;border:0!important;opacity:.9!important;pointer-events:none;box-shadow:none!important;background:var(--accent)!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 32 Q15 30 25 21 T50 24 T75 20 T100 8 T125 12 T150 16 T175 7 T200 3' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;filter:drop-shadow(0 0 4px var(--accent))!important}
-#page-dashboard .cards > .metric::after{content:""!important;position:absolute!important;inset:0!important;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(var(--rgb),.05) 17px 23px,transparent 24px 32px)!important;opacity:.35!important;box-shadow:none!important;border:0!important;z-index:-1}
-#page-dashboard .cards > .metric > p{display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;color:#fff!important;font-size:clamp(11px,1vw,15px)!important;font-weight:700!important;min-height:42px!important;text-shadow:none!important}
-#page-dashboard .cards > .metric .metric-emoji{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;background:rgba(var(--rgb),.20)!important;border:1px solid var(--accent)!important;color:var(--accent)!important;font-size:23px!important;box-shadow:0 0 12px rgba(var(--rgb),.6)!important;text-shadow:none!important}
-#page-dashboard .cards > .metric > h2{color:#fff!important;font-size:clamp(19px,2.25vw,38px)!important;font-weight:800!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;line-height:1.2!important;margin:14px 0 5px!important}
-#page-dashboard .cards > .metric:nth-child(5)>h2{font-size:clamp(15px,1.65vw,28px)!important}
-#page-dashboard .cards > .metric > small{display:block!important;color:#b9d5e2!important;text-align:center!important;font-size:10px!important}
-@media(max-width:1100px){#page-dashboard .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:600px){#page-dashboard .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#page-dashboard .cards>.metric{min-height:160px!important}#page-dashboard .cards>.metric>h2{font-size:23px!important}#page-dashboard .cards>.metric:nth-child(5)>h2{font-size:16px!important}}
-</style>
-
-<style>
-/* Neon glass sidebar — presentation only; existing navigation and access rules unchanged. */
-#app .app-shell>.nav{background:radial-gradient(ellipse at 0 0,#123b59 0,transparent 45%),linear-gradient(165deg,#071827,#040d1c)!important;border:1px solid #237ca1!important;box-shadow:inset 0 0 22px #007ca32b,0 0 18px #008cba33!important;border-radius:19px!important;padding:12px 9px!important;gap:10px!important}
-#app .app-shell>.nav button[data-page]{--nc:#20f5a0;--rgb:32,245,160;position:relative!important;isolation:isolate;overflow:hidden;min-height:49px!important;padding:10px 11px!important;border:1px solid var(--nc)!important;border-radius:13px!important;background:linear-gradient(110deg,rgba(var(--rgb),.26),rgba(var(--rgb),.07) 70%),#071525!important;color:#f4f9ff!important;box-shadow:inset 0 0 12px rgba(var(--rgb),.20),0 0 7px rgba(var(--rgb),.35)!important;transition:box-shadow .18s,transform .18s,background .18s!important;gap:10px!important;text-align:left!important}
-#app .nav button[data-page=entry]{--nc:#28aaff;--rgb:40,170,255}
-#app .nav button[data-page=journal],#app .nav button[data-page=setups]{--nc:#c653ff;--rgb:198,83,255}
-#app .nav button[data-page=calendar],#app .nav button[data-page=admin]{--nc:#ffb91e;--rgb:255,185,30}
-#app .nav button[data-page=notebook]{--nc:#16f5e3;--rgb:22,245,227}
-#app .nav button[data-page=reports],#app .nav button[data-page=subscription]{--nc:#4297ff;--rgb:66,151,255}
-#app .nav button[data-page=rules]{--nc:#ff397c;--rgb:255,57,124}
-#app .nav button[data-page=mistakes]{--nc:#59f52b;--rgb:89,245,43}
-#app .app-shell>.nav button[data-page] .nav-icon{color:var(--nc)!important;filter:drop-shadow(0 0 5px rgba(var(--rgb),.8));flex:0 0 27px!important}
-#app .app-shell>.nav button[data-page] .nav-label{color:#f4f9ff!important;font-weight:700!important;line-height:1.2;flex:1;min-width:0}
-#app .app-shell>.nav button[data-page]:after{content:'›'!important;display:block!important;position:static!important;color:var(--nc)!important;font-size:23px!important;line-height:1!important;flex:0 0 auto;text-shadow:none!important}
-#app .app-shell>.nav button[data-page]:hover,#app .app-shell>.nav button[data-page].active{background:linear-gradient(105deg,rgba(var(--rgb),.48),rgba(var(--rgb),.16)),#071525!important;border-color:var(--nc)!important;box-shadow:inset 0 0 16px rgba(var(--rgb),.35),0 0 13px rgba(var(--rgb),.65)!important}
-#app .app-shell>.nav button[data-page].active{outline:1px solid var(--nc);outline-offset:1px}
-#app .app-shell>.nav button.hidden{display:none!important}
-@media(max-width:900px){#app .app-shell>.nav{gap:8px!important}#app .app-shell>.nav button[data-page]{min-height:42px!important;padding:8px!important;white-space:normal!important}#app .app-shell>.nav button[data-page]:after{display:none!important}}
-@media(prefers-reduced-motion:reduce){#app .app-shell>.nav button[data-page]{transition:none!important}}
-
-</style>
-
-<style id="distinct-sidebar-colors">
-#app .app-shell>.nav button[data-page="dashboard"]{--nc:#00cfff!important;--rgb:0,207,255!important;}
-#app .app-shell>.nav button[data-page="entry"]{--nc:#4285ff!important;--rgb:66,133,255!important;}
-#app .app-shell>.nav button[data-page="journal"]{--nc:#b35aff!important;--rgb:179,90,255!important;}
-#app .app-shell>.nav button[data-page="calendar"]{--nc:#ffad20!important;--rgb:255,173,32!important;}
-#app .app-shell>.nav button[data-page="notebook"]{--nc:#00f5b5!important;--rgb:0,245,181!important;}
-#app .app-shell>.nav button[data-page="reports"]{--nc:#f255cf!important;--rgb:242,85,207!important;}
-#app .app-shell>.nav button[data-page="rules"]{--nc:#ff526a!important;--rgb:255,82,106!important;}
-#app .app-shell>.nav button[data-page="mistakes"]{--nc:#ff7733!important;--rgb:255,119,51!important;}
-#app .app-shell>.nav button[data-page="setups"]{--nc:#a4ed25!important;--rgb:164,237,37!important;}
-#app .app-shell>.nav button[data-page="subscription"]{--nc:#6577ff!important;--rgb:101,119,255!important;}
-#app .app-shell>.nav button[data-page="admin"]{--nc:#e9c54a!important;--rgb:233,197,74!important;}
-#app .app-shell>.nav button[data-page]{background:linear-gradient(110deg,rgba(var(--rgb),.32),rgba(var(--rgb),.07) 80%),#071525!important;border-color:var(--nc)!important;box-shadow:inset 0 0 12px rgba(var(--rgb),.22),0 0 8px rgba(var(--rgb),.32)!important;min-height:49px!important;box-sizing:border-box!important;}
-#app .app-shell>.nav button[data-page].active,#app .app-shell>.nav button[data-page]:hover{background:linear-gradient(110deg,rgba(var(--rgb),.58),rgba(var(--rgb),.16)),#071525!important;box-shadow:inset 0 0 17px rgba(var(--rgb),.4),0 0 15px rgba(var(--rgb),.7)!important;}
-#app .app-shell>.nav button[data-page] .nav-icon{color:var(--nc)!important;}
-#app .app-shell>.nav button[data-page].hidden{display:none!important;}
-</style>
-<style id="learn-daily-header-style">
-header .learn-daily-banner{display:flex;align-items:center;justify-content:center;gap:9px;flex:0 1 auto;margin:0 auto;padding:4px 12px;white-space:nowrap;font-family:Outfit,Manrope,Arial,sans-serif;font-size:clamp(24px,2.6vw,42px);font-weight:900;letter-spacing:1px;line-height:1.2}
-header .learn-daily-banner>span:first-child{background:linear-gradient(100deg,#00f5d4 0%,#55baff 35%,#b97bff 68%,#ff58c7 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 7px #48aaff55)}
-header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
-@media(max-width:1100px){header .learn-daily-banner{font-size:25px;padding:4px 6px}}
-@media(max-width:850px){header .learn-daily-banner{order:1;flex:1 0 100%;justify-content:center;margin:2px 0;font-size:26px}}
-@media(max-width:480px){header .learn-daily-banner{font-size:22px}}
-@media(prefers-reduced-motion:reduce){header .learn-daily-banner>span{filter:none}}
-</style>
-<style id="sidebar-scroll-visibility-fix">
-/* Keep navigation accessible while dashboard content scrolls. */
-@media (min-width:901px){
- #app .app-shell{align-items:start!important;overflow:visible!important;}
- #app .app-shell > .nav{position:sticky!important;top:10px!important;align-self:start!important;max-height:calc(100vh - 20px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;scrollbar-color:#24b9d2 #071525;}
- #app .app-shell > .nav button[data-page]{flex-shrink:0!important;}
-}
-</style>
-<style>
-/* Admin subscription notifications */
-.admin-notify-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 18px;padding:18px 20px;border:1px solid #3976d5;border-radius:15px;background:linear-gradient(110deg,#123e91,#142e69 60%,#102647);box-shadow:0 10px 28px #0004}
-.admin-notify-main{display:flex;align-items:center;gap:14px;min-width:220px}
-.admin-notify-bell{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#ffffff18;font-size:27px}
-.admin-notify-banner h3{margin:0 0 4px;color:#fff;font-size:19px}
-.admin-notify-banner p{margin:0;color:#d9e8ff;font-size:13px}
-.admin-notify-banner button{background:#1878ef;border:1px solid #70aaff;padding:11px 16px}
-.admin-notify-count{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 7px;margin-left:8px;border-radius:99px;background:#ff4058;color:#fff;font-size:12px;font-weight:900}
-.admin-notify-list{display:grid;gap:8px;margin:12px 0 18px}
-.admin-notify-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid #315477;border-radius:11px;background:#10263d}
-.admin-notify-item strong{color:#f5f9ff}
-.admin-notify-item small{display:block;color:#a9bfd6;margin-top:4px}
-.admin-nav-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:auto;border-radius:99px;background:#ff4058;color:#fff;font-size:11px;font-weight:900}
-.admin-nav-badge.hidden{display:none!important}
-.payment-request{scroll-margin-top:20px}
-@media(max-width:600px){.admin-notify-banner{padding:14px}.admin-notify-main{align-items:flex-start}.admin-notify-banner h3{font-size:16px}}
-</style></head>
+</head>
 <body>
-<video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-  <source src="gemini_generated_video_937ce9e1.mp4" type="video/mp4">
-</video>
-<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div class="learn-daily-banner" aria-label="Learn Daily"><span>Learn Daily</span><span class="learn-daily-icon" aria-hidden="true">📈</span></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
+<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="jtLanguagePicker" aria-label="Language selection"><span>🌐 Language</span><select id="jtLanguageSelect"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
 <main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
-<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="field hidden" id="confirmPasswordField"><label>CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="THE%20JOURNAL%20TRADE.apk" download="THE JOURNAL TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><a id="loginWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Contact THE JOURNAL TRADE support on WhatsApp"><span aria-hidden="true">✆</span> WhatsApp Support</a><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
+<section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market-wise performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="https://raw.githubusercontent.com/ak56816056-beep/ACHCHELAL-KUMAR/main/THE%20JANARAL%20TRADE%20%281%29.apk" download="THE-JOURNAL-TRADE.apk">⬇ Download Mobile App (APK)</a><button id="authButton" type="button">Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button">Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0">Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><a id="loginWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Contact THE JOURNAL TRADE support on WhatsApp"><span aria-hidden="true">✆</span> WhatsApp Support</a><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
   <div class="demo-heading"><h2>↗ Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JOURNAL TRADE</strong> can do for you — sample preview only</p></div>
   <div class="demo-grid">
     <article class="demo-card"><div class="demo-card-top"><span class="demo-icon">▥</span><h3>Dashboard</h3></div><p>Track overall performance with clear charts and key metrics.</p><div class="demo-mini"><div class="demo-bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:66%"></i></div><div class="demo-stat">WIN RATE<br><b>68.5%</b><br>NET P&amp;L <b>+₹8,450</b></div></div><button class="demo-btn" data-demo="Dashboard">View Demo →</button></article>
@@ -1318,14 +1040,12 @@ header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
 </section>
 
 <section id="app" class="hidden">
-<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></span><span class="nav-label">Dashboard</span></button><button data-page="entry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="nav-label">New Trade Entry</span></button><button data-page="journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Trading Journal</span></button><button data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg></span><span class="nav-label">Trading Calendar</span></button><button data-page="notebook"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span><span class="nav-label">Auto Trading Plan</span></button><button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="nav-label">Setup & Day Reports</span></button><button data-page="rules"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM8 12l2.5 2.5L16 9"/></svg></span><span class="nav-label">Trading Rules</span></button><button data-page="mistakes"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3zM12 9v5M12 17.5v.2"/></svg></span><span class="nav-label">Mistake Tracker</span></button><button data-page="setups"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19 13.5l2-1.5-2-1.5-.7-2.1.8-2.4-2.4-1.2-2.1.8L12 3l-2.6 2.6-2.1-.8-2.4 1.2.8 2.4L5 10.5 3 12l2 1.5.7 2.1-.8 2.4 2.4 1.2 2.1-.8L12 21l2.6-2.6 2.1.8 2.4-1.2-.8-2.4z"/></svg></span><span class="nav-label">My Setups</span></button><button data-page="subscription"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="nav-label">Subscription</span></button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12h6M12 9v6"/></svg></span><span class="nav-label">Admin Panel</span><span id="adminNavBadge" class="admin-nav-badge hidden">0</span></button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>♉</span><span>♟</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">⌁　⌁　◎</div></div></aside><div class="app-content">
+<div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></span><span class="nav-label">Dashboard</span></button><button data-page="entry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="nav-label">New Trade Entry</span></button><button data-page="journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Trading Journal</span></button><button data-page="notebook"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span><span class="nav-label">Auto Trading Plan</span></button><button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="nav-label">Setup & Day Reports</span></button><button data-page="rules"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM8 12l2.5 2.5L16 9"/></svg></span><span class="nav-label">Trading Rules</span></button><button data-page="mistakes"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3zM12 9v5M12 17.5v.2"/></svg></span><span class="nav-label">Mistake Tracker</span></button><button data-page="setups"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19 13.5l2-1.5-2-1.5-.7-2.1.8-2.4-2.4-1.2-2.1.8L12 3l-2.6 2.6-2.1-.8-2.4 1.2.8 2.4L5 10.5 3 12l2 1.5.7 2.1-.8 2.4 2.4 1.2 2.1-.8L12 21l2.6-2.6 2.1.8 2.4-1.2-.8-2.4z"/></svg></span><span class="nav-label">My Setups</span></button><button data-page="subscription"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="nav-label">Subscription</span></button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12h6M12 9v6"/></svg></span><span class="nav-label">Admin Panel</span></button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>♉</span><span>♟</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">⌁　⌁　◎</div></div></aside><div class="app-content">
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
 <div class="cards"><div class="metric"><p><span class="metric-emoji">▥</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">♛</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">×</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">◎</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">₹</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">⬡</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
-<div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide"><h3>Daily P&amp;L Trend</h3><p>Daily net result based on saved trades</p><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div><div class="chart-panel market-summary-card"><h3>Market Summary</h3><p>Har market ka total net P&amp;L aur trades ki sankhya.</p><div id="marketSummary" class="market-summary-list"></div></div></div>
-</section>
-<section id="page-calendar" class="page"><div class="topline"><div><div class="kicker">DAILY TRADE HISTORY</div><h2>Trading Calendar</h2><p class="muted">Kisi bhi date par click karke us din ke sabhi trades, setups aur final net result dekhein.</p></div></div><div class="panel trade-calendar-panel"><div class="topline"><div><h3>Trading Calendar · Daily Overall P&amp;L</h3><p class="muted">Kisi bhi date par click karke us din ke sabhi trades aur final net result dekhein.</p></div></div><div class="cal-toolbar"><div class="cal-nav"><button type="button" id="calPrev">←</button><span class="cal-title" id="calPeriodTitle"></span><button type="button" id="calNext">→</button></div><div class="cal-mode"><select id="calJumpMonth" aria-label="Choose month" style="width:auto;min-width:125px;padding:8px"></select><select id="calJumpYear" aria-label="Choose year" style="width:auto;min-width:95px;padding:8px"></select><button type="button" id="calJumpGo" class="secondary">Go</button><button type="button" id="calMonthly" class="active">Monthly</button><button type="button" id="calYearly">Yearly</button></div></div><div id="tradeCalendar"></div><div id="calendarDayDetail" class="cal-detail"></div></div>
-</section>
-<section id="page-entry" class="page"><h2 id="formTitle">Add New Trade</h2><form id="tradeForm"><input type="hidden" id="editId"><div class="grid"><div class="field"><label>Market</label><select id="marketType"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label>Index / Asset</label><select id="instrument"><option>SENSEX</option><option>NIFTY</option><option>BANK NIFTY</option><option>BITCOIN</option><option>GOLD</option></select></div><div class="field"><label id="tradeTypeLabel">CALL / PUT</label><select id="tradeType"><option value="">Not applicable</option><option value="CALL">CALL</option><option value="PUT">PUT</option></select></div><div class="field"><label for="setup">Setup (sirf aapke added setups)</label><select id="setup" required><option value="">Pehle My Setups mein setup add karein</option></select><small class="muted">Yahan sirf aapke account mein add kiye gaye setups dikhenge.</small></div><div class="field"><label>Date (DD / MM / YYYY) — default today</label><div class="date-parts"><select id="tradeDay" aria-label="Day" required><option value="">Day</option></select><select id="tradeMonth" aria-label="Month" required><option value="">Month</option></select><select id="tradeYear" aria-label="Year" required><option value="">Year</option></select></div><input type="hidden" id="tradeDate"></div><div class="field"><label>Entry Time</label><input type="time" id="entryTime"></div><div class="field"><label>Exit Time</label><input type="time" id="exitTime"></div><div class="field"><label>Entry Price</label><input type="number" id="entryPrice" step="any" required></div><div class="field"><label>Exit Price</label><input type="number" id="exitPrice" step="any" required></div><div class="field"><label>Risk (₹) — Auto</label><input type="number" id="entryRisk" min="0" step="any" placeholder="Auto calculated" readonly></div><div class="field"><label>Reward (₹) — Auto</label><input type="number" id="entryReward" min="0" step="any" placeholder="Auto calculated" readonly></div><div class="field"><label>Quantity</label><input type="number" id="quantity" min="0.00000001" step="any" required></div><div class="field"><label>Stop Loss Price</label><input type="number" id="stopLossPrice" step="any" placeholder="Stop loss price"></div><div class="field"><label>MARKET-OP (Gap points)</label><input type="number" id="marketOp" step="any" placeholder="Opening gap points"></div><div class="field"><label for="tradeScreenshot">Trade Screenshot (Candle / Price Move)</label><button type="button" class="upload-trigger" id="tradeScreenshotButton">▧ Choose Screenshot / फोटो चुनें</button><input type="file" id="tradeScreenshot" accept="image/*" aria-label="Choose trade screenshot" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><small class="muted">Mobile par yahan tap karke Gallery ya Camera se photo select karein · JPG, PNG ya WEBP · Max 5 MB</small><div id="tradeScreenshotPreview" class="muted" style="font-size:12px"></div></div></div><div class="field" style="margin-top:14px"><label for="tradeLogic" class="trade-logic-heading">TRADE LOGIC / TRADE LENE KA REASON</label><textarea id="tradeLogic" rows="10" maxlength="6000" placeholder="1. ENTRY KYUN LI?
+<div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide"><h3>Daily P&amp;L Trend</h3><p>Daily net result based on saved trades</p><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div></div>
+<div class="summary-grid"><div class="panel"><h3>Market Summary</h3><div id="marketSummary"></div></div><div class="panel"><h3>Recent Performance</h3><div id="recentSummary"></div></div></div></section>
+<section id="page-entry" class="page"><h2 id="formTitle">Add New Trade</h2><form id="tradeForm"><input type="hidden" id="editId"><div class="grid"><div class="field"><label>Market</label><select id="marketType"><option value="INDIAN">Indian Market</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label>Index / Asset</label><select id="instrument"><option>SENSEX</option><option>NIFTY</option><option>BANK NIFTY</option><option>BITCOIN</option><option>GOLD</option></select></div><div class="field"><label id="tradeTypeLabel">CALL / PUT</label><select id="tradeType"><option value="">Not applicable</option><option value="CALL">CALL</option><option value="PUT">PUT</option></select></div><div class="field"><label>Setup</label><input id="setup" list="setupOptions" placeholder="9:20, MS1, MS2, JD, GOLDEN" required><datalist id="setupOptions"></datalist></div><div class="field"><label>Date (DD / MM / YYYY) — default today</label><div class="date-parts"><select id="tradeDay" aria-label="Day" required><option value="">Day</option></select><select id="tradeMonth" aria-label="Month" required><option value="">Month</option></select><select id="tradeYear" aria-label="Year" required><option value="">Year</option></select></div><input type="hidden" id="tradeDate"></div><div class="field"><label>Entry Time</label><input type="time" id="entryTime"></div><div class="field"><label>Exit Time</label><input type="time" id="exitTime"></div><div class="field"><label>Entry Price</label><input type="number" id="entryPrice" step="any" required></div><div class="field"><label>Exit Price</label><input type="number" id="exitPrice" step="any" required></div><div class="field"><label>Risk (₹) — Auto</label><input type="number" id="entryRisk" min="0" step="any" placeholder="Auto calculated" readonly></div><div class="field"><label>Reward (₹) — Auto</label><input type="number" id="entryReward" min="0" step="any" placeholder="Auto calculated" readonly></div><div class="field"><label>Quantity</label><input type="number" id="quantity" min="0.00000001" step="any" required></div><div class="field"><label>Stop Loss Price</label><input type="number" id="stopLossPrice" step="any" placeholder="Stop loss price"></div><div class="field"><label>MARKET-OP (Gap points)</label><input type="number" id="marketOp" step="any" placeholder="Opening gap points"></div><div class="field"><label for="tradeScreenshot">Trade Screenshot (Candle / Price Move)</label><button type="button" class="upload-trigger" id="tradeScreenshotButton">▧ Choose Screenshot / फोटो चुनें</button><input type="file" id="tradeScreenshot" accept="image/*" aria-label="Choose trade screenshot" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><small class="muted">Mobile par yahan tap karke Gallery ya Camera se photo select karein · JPG, PNG ya WEBP · Max 5 MB</small><div id="tradeScreenshotPreview" class="muted" style="font-size:12px"></div></div></div><div class="field" style="margin-top:14px"><label for="tradeLogic" class="trade-logic-heading">TRADE LOGIC / TRADE LENE KA REASON</label><textarea id="tradeLogic" rows="10" maxlength="6000" placeholder="1. ENTRY KYUN LI?
 2. BREAKOUT / BREAKDOWN KI KYA CONFIRMATION THI?
 3. KAUN-SA SETUP AUR KAUN-SE RULES FOLLOW KIYE?
 4. KYA KOI RULE TODA YA GALTI HUI?
@@ -1341,7 +1061,7 @@ Apna poora trade logic yahan detail mein likhein..."></textarea><small class="mu
 </div>
 <div class="actions"><button type="submit" id="saveButton">Save Trade</button><button type="button" id="cancelEdit" class="secondary hidden">Cancel Edit</button></div></form><div id="tradeMessage" class="notice hidden"></div></section>
 <section id="page-journal" class="page"><div class="topline"><h2>Trading Journal</h2><button id="exportBtn">Download Excel</button></div><div class="grid"><div class="field"><label>Market / Asset Filter</label><select id="filterMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field"><label>Setup Filter</label><select id="filterSetup"><option value="ALL">All Setups</option></select></div><div class="field"><label>From Date</label><input type="date" id="fromDate"></div><div class="field"><label>To Date</label><input type="date" id="toDate"></div><div class="field"><label>Search Setup / Asset</label><input id="searchText" placeholder="Search setup or asset"><label style="margin-top:8px;display:block">Filter Day</label><select id="filterDay"><option value="ALL">All Days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div></div><div class="wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Market</th><th>Asset</th><th>Trade Side / Option</th><th>Setup</th><th>Entry Time</th><th>Exit Time</th><th>Holding Time</th><th>Discipline</th><th>Entry</th><th>Exit</th><th>Qty</th><th>MARKET-OP</th><th>Gross P&amp;L</th><th>Profit</th><th>Loss</th><th>Result</th><th>Action</th></tr></thead><tbody id="tradeRows"></tbody></table></div><div id="journalEmpty" class="empty hidden">No trades found.</div></section>
-<section id="page-reports" class="page"><h2>Setup-wise &amp; Day-wise Reports</h2><div class="report-grid"><div class="panel"><h3>Setup-wise P&amp;L</h3><div id="setupReport"></div></div><div class="panel"><h3>Weekday-wise P&amp;L</h3><div id="dayReport"></div></div><div class="panel"><h3>♛ Weekday-wise Best Setup</h3><p class="muted">Har weekday par sabse zyada trades kis setup mein liye gaye aur total trades mein unka percentage kitna raha.</p><div id="weekdayBestSetupReport"></div></div><div class="panel"><h3>Setup-wise Holding Time</h3><p class="muted">Har setup par total, average, minimum aur maximum holding duration</p><div id="setupHoldingReport"></div></div></div></section>
+<section id="page-reports" class="page"><h2>Setup-wise &amp; Day-wise Reports</h2><div class="report-grid"><div class="panel"><h3>Setup-wise P&amp;L</h3><div id="setupReport"></div></div><div class="panel"><h3>Date-wise Trades &amp; P&amp;L</h3><div id="dateReport"></div></div><div class="panel"><h3>Weekday-wise P&amp;L</h3><div id="dayReport"></div></div><div class="panel"><h3>♛ Weekday-wise Best Setup</h3><p class="muted">Har weekday par sabse zyada trades kis setup mein liye gaye aur total trades mein unka percentage kitna raha.</p><div id="weekdayBestSetupReport"></div></div><div class="panel"><h3>Setup-wise Holding Time</h3><p class="muted">Har setup par total, average, minimum aur maximum holding duration</p><div id="setupHoldingReport"></div></div></div></section>
 <section id="page-rules" class="page">
 <div class="topline"><div><div class="kicker">DISCIPLINE & RULE ANALYTICS</div><h2>Rules Performance</h2><p class="muted">New Trade Entry mein save kiye gaye rule percentages ka date-wise analysis.</p></div><button type="button" class="secondary" onclick="renderRulesDashboard()">Refresh</button></div>
 <div class="panel" style="margin:14px 0"><div class="topline"><div><h3>⚙ My Personal Rules</h3><p class="muted">Yahan Correct Rules aur Wrong Rules alag add karein. Personal Mistakes Mistake Tracker mein alag rahengi.</p></div></div><div class="grid"><div class="field"><label>Rule ka naam</label><input id="customRuleText" placeholder="Jaise: Stop loss follow karna"></div><div class="field"><label>Rule Category</label><select id="customRuleType"><option value="good">✓ Correct Rule</option><option value="wrong">× Wrong Rule</option></select></div></div><div class="actions"><button type="button" id="addCustomRule">+ Add Rule</button><button type="button" class="secondary" id="cancelCustomRule" style="display:none">Cancel Edit</button></div><div id="customRulesList" style="margin-top:12px"></div></div>
@@ -1361,7 +1081,7 @@ Apna poora trade logic yahan detail mein likhein..."></textarea><small class="mu
 </div>
 <div class="chart-grid"><div class="chart-panel"><h3>Most Repeated Mistakes</h3><p>Selected mistakes ki total frequency</p><div class="chart-wrap"><canvas id="mistakeFrequencyChart"></canvas></div></div><div class="chart-panel"><h3>Mistake-wise P&amp;L</h3><p>Jin trades mein galti mark ki gayi, unka net P&amp;L</p><div class="chart-wrap"><canvas id="mistakePnlChart"></canvas></div></div></div>
 <div class="panel" style="margin:14px 0"><h3>▥ Mistake-wise Details</h3><div id="mistakePerformanceRows"></div></div>
-<div class="panel" style="margin:14px 0"><h3>▦️ Recent Trades With Mistakes</h3><div id="mistakeTradeRows" class="mistake-trades-scroll"></div></div>
+<div class="panel" style="margin:14px 0"><h3>▦️ Recent Trades With Mistakes</h3><div id="mistakeTradeRows"></div></div>
 </section>
 <section id="page-setups" class="page">
 <div class="topline"><div><div class="kicker">PERSONAL SETUP LIBRARY</div><h2>My Setups</h2><p class="muted">Yahan banaye gaye setups sirf aapke account mein dikhenge.</p></div></div>
@@ -1394,11 +1114,6 @@ Apna poora trade logic yahan detail mein likhein..."></textarea><small class="mu
  <div class="panel" style="margin-top:16px"><h3>Your Subscription</h3><div id="mySubscriptionStatus" class="muted">Loading…</div><h3>Payment History</h3><div id="myPaymentHistory" class="muted">No payment requests.</div></div>
 </section>
 <section id="page-admin" class="page"><div class="kicker">OWNER CONTROLS</div><h2>Admin Panel — Payment Verification</h2><p class="muted">UTR ko bank / UPI app mein verify karne ke baad hi approve karein.</p>
- <div class="admin-notify-banner">
-  <div class="admin-notify-main"><div class="admin-notify-bell">🔔</div><div><h3>New Subscription Notifications <span id="adminNotificationCount" class="admin-notify-count">0</span></h3><p id="adminNotificationText">New payment requests will appear here for verification.</p></div></div>
-  <button type="button" id="viewPendingNotifications">View Pending Requests →</button>
- </div>
- <div id="adminRecentNotifications" class="admin-notify-list"><div class="muted">Notifications load ho rahi hain…</div></div>
  <div class="cards"><div class="metric"><p>Pending</p><h2 id="adminPendingCount">0</h2></div><div class="metric"><p>Approved</p><h2 id="adminApprovedCount">0</h2></div><div class="metric"><p>Rejected</p><h2 id="adminRejectedCount">0</h2></div></div>
  <button type="button" id="refreshAdminPayments">Refresh Payments</button><div id="adminPaymentsList" class="panel" style="margin-top:14px">Loading…</div>
  <div class="panel" style="margin-top:18px"><h3>▤ COUPON CODE MANAGER</h3><p class="muted">Discount percentage set karein. User ko selected plan par utna hi discount milega.</p><input type="hidden" id="couponEditId"><div class="grid"><div class="field"><label for="adminCouponCode">COUPON CODE</label><input id="adminCouponCode" maxlength="40" placeholder="WELCOME20"></div><div class="field"><label for="adminCouponPercent">DISCOUNT PERCENTAGE (%)</label><input id="adminCouponPercent" type="number" min="1" max="100" step="1" placeholder="20"></div></div><div class="actions"><button type="button" id="saveCouponBtn">Save Coupon</button><button type="button" class="secondary" id="cancelCouponEditBtn">Clear / New Coupon</button></div><div id="couponAdminMessage" class="notice hidden"></div><div id="adminCouponsList" style="margin-top:12px">Coupons load ho rahe hain…</div></div>
@@ -1415,8 +1130,7 @@ const SUPABASE_URL='https://jhououcvowcblrpnvdqw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_7SbeZiUeXb-2ZyU1uRAMqQ_TsA828_a';
 const $=id=>document.getElementById(id);let client=null,currentUser=null,isSignup=false,trades=[],mySetups=[],customRulesCache=[];const chartRefs={};
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-function syncLoginVideo(){const auth=document.getElementById('authBox');const video=document.getElementById('loginVideoBackground');const active=!!(auth&&!auth.classList.contains('hidden'));document.body.classList.toggle('login-screen',active);if(video){if(active){const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{});}else{video.pause();}}}
-function show(id){$(id).classList.remove('hidden');if(id==='authBox')syncLoginVideo()}function hide(id){$(id).classList.add('hidden');if(id==='authBox')syncLoginVideo()}function message(id,text,kind=''){const el=$(id);el.textContent=text;el.className='notice '+kind}
+function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}function message(id,text,kind=''){const el=$(id);el.textContent=text;el.className='notice '+kind}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function pnl(t){return Number(t.pnl??t.gross_pnl??0)}function asset(t){return String(t.instrument??t.index_name??'')}
 function market(t){const m=String(t.market_category??t.market_type??'').toUpperCase(),a=asset(t).toUpperCase();if(m.includes('BTC')||m.includes('BITCOIN')||a.includes('BTC')||a.includes('BITCOIN'))return 'BITCOIN';if(m.includes('GOLD')||a.includes('GOLD'))return 'GOLD';return 'INDIAN'}
@@ -1426,44 +1140,15 @@ function holdingDuration(t){if(!t.entry_time||!t.exit_time)return '—';const [e
 function dayName(t){const raw=String(t.day??'').trim();const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];if(raw){if(/^\\d+$/.test(raw)){const n=Number(raw);if(n>=0&&n<=6)return names[n];if(n>=1&&n<=7)return names[n%7]}const hit=names.find(n=>n.toLowerCase()===raw.toLowerCase());if(hit)return hit;}return t.trade_date?new Date(t.trade_date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'}):'Unknown'}
 function currentTrades(){const m=$('dashMarket').value,range=$('dashMonth')?.value||'ALL';const now=new Date(),cutoff=new Date(now.getFullYear(),now.getMonth(),1);if(range!=='ALL')cutoff.setMonth(cutoff.getMonth()-(Number(range)-1));const from=`${cutoff.getFullYear()}-${String(cutoff.getMonth()+1).padStart(2,'0')}-01`;const to=localISODate();return trades.filter(t=>matchesMarketFilter(t,m)&&(range==='ALL'||(t.trade_date&&t.trade_date>=from&&t.trade_date<=to)))}
 function populateDashboardMonths(){const el=$('dashMonth');if(!el)return;if(!el.value)el.value='ALL'}
-// Neon dashboard chart treatment; other reports retain their existing rendering.
-const journalNeonCharts = {id:'journalNeonCharts', beforeDatasetsDraw(chart){
- const id=chart.canvas.id; if(!['setupChart','dayChart','trendChart','marketChart'].includes(id))return;
- const area=chart.chartArea, ds=chart.data.datasets[0]; if(!area||!ds)return;
- const ctx=chart.ctx, palette=['#00ffb3','#39a0ff','#b16bff','#ffb000','#00e5df','#ff4da6'];
- const meta=chart.getDatasetMeta(0); if(!meta)return;
- if(chart.config.type==='bar'){
-  meta.data.forEach((bar,i)=>{const c=ds.data[i]<0?'#ff4269':palette[i%palette.length];
-   const g=ctx.createLinearGradient(0,area.top,0,area.bottom);g.addColorStop(0,c);g.addColorStop(1,c+'55');bar.options.backgroundColor=g;bar.options.borderColor=c;bar.options.borderWidth=1.5;bar.options.borderRadius=7;
-  });
- } else if(chart.config.type==='line'){
-  const g=ctx.createLinearGradient(0,area.top,0,area.bottom);g.addColorStop(0,'rgba(18,245,190,.30)');g.addColorStop(1,'rgba(18,245,190,.015)');ds.backgroundColor=g;
- }
-}};
-// Daily realized P&L candles: each day starts at zero; wick shows the
-// highest and lowest cumulative realized P&L after closed trades.
-function dailyPnlCandles(list,dates){
- if(!window.Chart)return; const el=$('trendChart'); if(!el)return;
- if(chartRefs.trendChart)chartRefs.trendChart.destroy();
- const grouped=new Map(); list.forEach((t,i)=>{const d=t.trade_date||'Unknown';if(!grouped.has(d))grouped.set(d,[]);grouped.get(d).push({t,i});});
- const candles=dates.map(d=>{let close=0,high=0,low=0;const rows=grouped.get(d)||[];rows.sort((a,b)=>String(a.t.exit_time||a.t.entry_time||'').localeCompare(String(b.t.exit_time||b.t.entry_time||''))||a.i-b.i);rows.forEach(({t})=>{const v=pnl(t);if(Number.isFinite(v))close+=v;high=Math.max(high,close);low=Math.min(low,close);});return {open:0,high,low,close,count:rows.length};});
- const up='#00ffae',down='#ff315f';
- const wick={id:'dailyPnlWicks',afterDatasetsDraw(c){const ctx=c.ctx,y=c.scales.y;const meta=c.getDatasetMeta(0);ctx.save();meta.data.forEach((bar,i)=>{const v=candles[i];if(!v)return;ctx.strokeStyle=v.close>=0?up:down;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(bar.x,y.getPixelForValue(v.high));ctx.lineTo(bar.x,y.getPixelForValue(v.low));ctx.stroke();});ctx.restore();}};
- chartRefs.trendChart=new Chart(el,{type:'bar',data:{labels:dates,datasets:[{label:'Daily realized P&L',data:candles.map(v=>[Math.min(v.open,v.close),Math.max(v.open,v.close)]),backgroundColor:candles.map(v=>v.close>=0?'rgba(0,255,174,.88)':'rgba(255,49,95,.88)'),borderColor:candles.map(v=>v.close>=0?up:down),borderWidth:1,borderRadius:2,maxBarThickness:32,categoryPercentage:.75,barPercentage:.8}]},plugins:[wick],options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const v=candles[c.dataIndex];return ['Open: '+money(v.open),'High: '+money(v.high),'Low: '+money(v.low),'Close: '+money(v.close),'Trades: '+v.count];}}}},scales:{x:{ticks:{color:'#d5e4f5',autoSkip:true,maxRotation:0},grid:{color:'rgba(160,180,205,.12)'}},y:{min:Math.min(0,...candles.map(v=>v.low)),max:Math.max(0,...candles.map(v=>v.high))||undefined,ticks:{color:'#f0d9ff',callback:v=>'₹'+Number(v).toLocaleString('en-IN')},grid:{color:'rgba(160,180,205,.12)'}}}}});
-}
-function chart(id,type,labels,data,label='Net P&L',horizontal=false){if(!window.Chart)return;const el=$(id);if(!el)return;if(chartRefs[id])chartRefs[id].destroy();const isLine=type==='line',isPercent=String(label).includes('%');chartRefs[id]=new Chart(el,{plugins:[journalNeonCharts],type,data:{labels,datasets:[{label,data,backgroundColor:isLine?'rgba(33,197,139,.18)':data.map((v,i)=>v<0?'rgba(255,98,109,.9)':['rgba(33,197,139,.9)','rgba(98,168,255,.9)','rgba(167,139,250,.9)','rgba(245,158,11,.9)','rgba(45,212,191,.9)','rgba(244,114,182,.9)'][i%6]),borderColor:isLine?'#21c58b':data.map(v=>v>=0?'#21c58b':'#ff626d'),borderWidth:2,borderRadius:7,fill:isLine,tension:.35,pointRadius:isLine?3:0}]},options:{indexAxis:horizontal?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+(isPercent?Number(c.raw).toFixed(1)+'%':money(c.raw))}}},scales:{x:{type:'category',ticks:{color:'#d5e4f5',autoSkip:true,maxRotation:0,callback:function(value){return horizontal?'₹'+Number(this.getLabelForValue(value)).toLocaleString('en-IN'):this.getLabelForValue(value)}},grid:{color:'rgba(160,180,205,.12)'}},y:{beginAtZero:true,ticks:{color:'#f0d9ff',font:{weight:'700',size:11},callback:function(value){return horizontal?labels[value]??value:(isPercent?Number(value).toFixed(0)+'%':'₹'+Number(value).toLocaleString('en-IN'))}},grid:{color:'rgba(160,180,205,.08)'}}}}})}
-let calendarDate=new Date();calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);let calendarMode='month',calendarSelectedDate=localISODate();
-function renderTradeCalendar(source){const root=$('tradeCalendar');if(!root)return;const list=source||currentTrades();const byDate={};list.forEach(t=>{const d=String(t.trade_date||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;if(!byDate[d])byDate[d]={trades:[],net:0,wins:0,losses:0};byDate[d].trades.push(t);byDate[d].net+=pnl(t);if(pnl(t)>0)byDate[d].wins++;else if(pnl(t)<0)byDate[d].losses++;});const year=calendarDate.getFullYear(),month=calendarDate.getMonth();const jm=$('calJumpMonth'),jy=$('calJumpYear');if(jm&&!jm.options.length)jm.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${new Date(2000,i,1).toLocaleDateString('en-IN',{month:'long'})}</option>`).join('');if(jy){const years=[...new Set([new Date().getFullYear(),...list.map(t=>Number(String(t.trade_date||'').slice(0,4))).filter(Number.isFinite)])].filter(y=>y>=1900&&y<=2200).sort((a,b)=>b-a);jy.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');jy.value=String(year);}if(jm)jm.value=String(month);$('calPeriodTitle').textContent=calendarMode==='year'?String(year):calendarDate.toLocaleDateString('en-IN',{month:'long',year:'numeric'});$('calMonthly').classList.toggle('active',calendarMode==='month');$('calYearly').classList.toggle('active',calendarMode==='year');if(calendarMode==='year'){let html='<div class="cal-year-grid">';for(let m=0;m<12;m++){const prefix=`${year}-${String(m+1).padStart(2,'0')}`,items=Object.entries(byDate).filter(([d])=>d.startsWith(prefix));const count=items.reduce((n,[,v])=>n+v.trades.length,0),net=items.reduce((n,[,v])=>n+v.net,0);html+=`<button type="button" class="cal-month" data-cal-month="${m}"><strong>${new Date(year,m,1).toLocaleDateString('en-IN',{month:'long'})}</strong><small>${count} trades</small><br><span class="${net>=0?'green':'red'}">${money(net)}</span></button>`;}root.innerHTML=html+'</div>';}else{const first=new Date(year,month,1),offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate();let html='<div class="trade-calendar-grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="cal-weekday">${x}</div>`).join('');for(let i=0;i<offset;i++)html+='<div class="cal-day empty"></div>';for(let day=1;day<=days;day++){const key=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,v=byDate[key],cls=v?(v.net>0?'profit':v.net<0?'loss':'flat'):'',selected=calendarSelectedDate===key?'selected':'';html+=`<button type="button" class="cal-day ${cls} ${selected}" data-cal-date="${key}"><span class="day-num">${day}</span>${v?`<div class="day-count">${v.trades.length} trade${v.trades.length===1?'':'s'}</div><div class="day-net ${v.net>=0?'green':'red'}">${money(v.net)}</div>`:'<div class="day-count">No trades</div>'}</button>`;}root.innerHTML=html+'</div>';}renderCalendarDayDetail(byDate[calendarSelectedDate],calendarSelectedDate);}
-async function renderCalendarDayDetail(v,date){const el=$('calendarDayDetail');if(!el)return;const d=new Date(date+'T12:00:00');const title=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(!v){el.innerHTML=`<div class="cal-detail-head"><strong>${esc(title)}</strong><b class="muted">No trades on this date</b></div>`;return;}const setupStats={};v.trades.forEach(t=>{const key=String(t.setup||'Other / Not selected');if(!setupStats[key])setupStats[key]={count:0,net:0,wins:0,losses:0};const x=setupStats[key];x.count++;x.net+=pnl(t);if(pnl(t)>0)x.wins++;else if(pnl(t)<0)x.losses++;});const setupHtml=Object.entries(setupStats).sort((a,b)=>b[1].count-a[1].count).map(([name,x])=>`<div class="cal-setup-chip"><strong>${esc(name)}</strong><span>${x.count} trade${x.count===1?'':'s'}</span><b class="${x.net>=0?'green':'red'}">${money(x.net)}</b><small class="muted">${x.wins} Win · ${x.losses} Loss</small></div>`).join('');const rows=v.trades.slice().sort((a,b)=>String(a.entry_time||'').localeCompare(String(b.entry_time||''))).map((t,i)=>{const saved=getReview(t.id),logic=String(saved.trade_logic||'').trim(),shot=saved.screenshot_path||t.rule_review?.screenshot_path;return `<div class="cal-trade-row" style="grid-template-columns:minmax(0,1fr) auto;align-items:start"><span><b>#${i+1} ${esc(asset(t)||market(t))}</b><span class="cal-trade-meta">Setup: <strong>${esc(t.setup||'Not selected')}</strong> · ${esc(String(t.trade_type||t.type||t.option_type||'Trade'))} · Entry ${esc(t.entry_time||'—')}${t.exit_time?' · Exit '+esc(t.exit_time):''}</span><div class="cal-trade-extra" style="margin-top:9px;padding:10px;border:1px solid #29445e;border-radius:9px;background:#10243a"><b>Trade Logic / Entry Reason</b><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px">${logic?esc(logic):'<span class="muted">Is trade ka logic save nahi hai.</span>'}</div>${shot?`<div class="calendar-shot-wrap" data-calendar-shot="${i}" data-shot-path="${esc(shot)}" style="margin-top:10px"><b>Trade Screenshot</b><div class="muted">Screenshot load ho raha hai…</div></div>`:'<div class="muted" style="margin-top:8px">Trade screenshot upload nahi kiya gaya.</div>'}</div></span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`;}).join('');el.innerHTML=`<div class="cal-detail-head"><strong>${esc(title)} · ${v.trades.length} trades</strong><div><b class="${v.net>=0?'green':'red'}">Overall Net P&amp;L: ${money(v.net)}</b><small class="muted"> · ${v.wins} Profit · ${v.losses} Loss</small></div></div><div class="cal-setup-summary"><h4>Setup-wise Trades on this Date</h4><div class="cal-setup-grid">${setupHtml}</div></div><div class="cal-trade-list-title">All Trades of the Day · Trade Logic &amp; Screenshots</div>${rows}`;const shotEls=[...el.querySelectorAll('[data-calendar-shot]')];for(const node of shotEls){const path=node.dataset.shotPath;try{const {data,error}=await client.storage.from('trade-screenshots').createSignedUrl(path,3600);if(!node.isConnected)continue;node.innerHTML=error?'<b>Trade Screenshot</b><div class="muted">Screenshot load nahi hua. Storage permission check karein.</div>':`<b>Trade Screenshot</b><a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="Trade screenshot" loading="lazy" style="display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;border:1px solid #35516e;margin-top:7px"></a>`;}catch(err){if(node.isConnected)node.innerHTML='<b>Trade Screenshot</b><div class="muted">Screenshot abhi load nahi ho saka.</div>';}}}
-$('calJumpGo').addEventListener('click',()=>{const y=Number($('calJumpYear').value),m=Number($('calJumpMonth').value);if(Number.isFinite(y)&&Number.isFinite(m)){calendarDate=new Date(y,m,1);calendarMode='month';renderTradeCalendar();}});$('calPrev').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()-(calendarMode==='year'?12:1),1);renderTradeCalendar()});$('calNext').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+(calendarMode==='year'?12:1),1);renderTradeCalendar()});$('calMonthly').addEventListener('click',()=>{calendarMode='month';renderTradeCalendar()});$('calYearly').addEventListener('click',()=>{calendarMode='year';renderTradeCalendar()});$('tradeCalendar').addEventListener('click',e=>{const day=e.target.closest('[data-cal-date]'),mon=e.target.closest('[data-cal-month]');if(day){calendarSelectedDate=day.dataset.calDate;const d=new Date(calendarSelectedDate+'T12:00:00');calendarDate=new Date(d.getFullYear(),d.getMonth(),1);renderTradeCalendar();}if(mon){calendarDate=new Date(calendarDate.getFullYear(),Number(mon.dataset.calMonth),1);calendarMode='month';renderTradeCalendar();}});
+function chart(id,type,labels,data,label='Net P&L',horizontal=false){if(!window.Chart)return;const el=$(id);if(!el)return;if(chartRefs[id])chartRefs[id].destroy();const isLine=type==='line',isPercent=String(label).includes('%');chartRefs[id]=new Chart(el,{type,data:{labels,datasets:[{label,data,backgroundColor:isLine?'rgba(33,197,139,.18)':data.map((v,i)=>v<0?'rgba(255,98,109,.9)':['rgba(33,197,139,.9)','rgba(98,168,255,.9)','rgba(167,139,250,.9)','rgba(245,158,11,.9)','rgba(45,212,191,.9)','rgba(244,114,182,.9)'][i%6]),borderColor:isLine?'#21c58b':data.map(v=>v>=0?'#21c58b':'#ff626d'),borderWidth:2,borderRadius:7,fill:isLine,tension:.35,pointRadius:isLine?3:0}]},options:{indexAxis:horizontal?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+(isPercent?Number(c.raw).toFixed(1)+'%':money(c.raw))}}},scales:{x:{type:'category',ticks:{color:'#d5e4f5',autoSkip:true,maxRotation:0,callback:function(value){return horizontal?'₹'+Number(this.getLabelForValue(value)).toLocaleString('en-IN'):this.getLabelForValue(value)}},grid:{color:'rgba(160,180,205,.12)'}},y:{beginAtZero:true,ticks:{color:'#f0d9ff',font:{weight:'700',size:11},callback:function(value){return horizontal?labels[value]??value:(isPercent?Number(value).toFixed(0)+'%':'₹'+Number(value).toLocaleString('en-IN'))}},grid:{color:'rgba(160,180,205,.08)'}}}}})}
 function renderDashboard(){populateDashboardMonths();const a=currentTrades(),wins=a.filter(t=>pnl(t)>0).length,losses=a.filter(t=>pnl(t)<0).length,net=a.reduce((s,t)=>s+pnl(t),0);$('total').textContent=a.length;$('wins').textContent=wins;$('losses').textContent=losses;$('rate').textContent=(a.length?wins/a.length*100:0).toFixed(1)+'%';$('netPnl').textContent=money(net);$('netPnl').className=net>=0?'green':'red';const disciplineTrades=a.filter(t=>{const r=getReview(t.id);return r&&Object.keys(r).length>0&&(r.discipline!==undefined||GOOD_RULES().length||WRONG_RULES().length||MISTAKE_RULES().length)});const avgDiscipline=disciplineTrades.length?disciplineTrades.reduce((sum,t)=>sum+disciplineFromData(getReview(t.id)),0)/disciplineTrades.length:null;if($('dashboardDiscipline'))$('dashboardDiscipline').textContent=avgDiscipline===null?'—':avgDiscipline.toFixed(1)+'%';
 const setups={};a.forEach(t=>{const k=t.setup||'Unknown';setups[k]=(setups[k]||0)+pnl(t)});const se=Object.entries(setups).sort((x,y)=>y[1]-x[1]);chart('setupChart','bar',se.map(x=>x[0]),se.map(x=>x[1]),'Net P&L',false);
 const order=['Monday','Tuesday','Wednesday','Thursday','Friday'],days={};a.forEach(t=>{const d=dayName(t);days[d]=(days[d]||0)+pnl(t)});chart('dayChart','bar',order,order.map(d=>days[d]||0));
-const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateMap[d]||0)+pnl(t)});const dates=Object.keys(dateMap).sort();dailyPnlCandles(a,dates);
+const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateMap[d]||0)+pnl(t)});const dates=Object.keys(dateMap).sort();chart('trendChart','line',dates,dates.map(d=>dateMap[d]),'Daily P&L');
 const ms=['INDIAN','BITCOIN','GOLD'],mv=ms.map(m=>a.filter(t=>market(t)===m).reduce((s,t)=>s+pnl(t),0));chart('marketChart','bar',['Indian Market','Bitcoin','Gold'],mv);
 const monthly={};a.forEach(t=>{const k=String(t.trade_date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(k))monthly[k]=(monthly[k]||0)+pnl(t)});const mkeys=Object.keys(monthly).sort();chart('monthlyPnlChart','bar',mkeys.map(k=>new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})),mkeys.map(k=>monthly[k]),'Monthly Net P&L');const selected=$('dashMonth').value,selectedTrades=a,selectedNet=selectedTrades.reduce((sum,t)=>sum+pnl(t),0),monthLabel=selected==='ALL'?'All available data':`Last ${selected} month${selected==='1'?'':'s'}`;$('selectedMonthSummary').innerHTML=`<div><strong>${esc(monthLabel)}</strong> · ${selectedTrades.length} trades · <b class=\"${selectedNet>=0?'green':'red'}\">${money(selectedNet)}</b></div><div style=\"margin-top:4px\">Winning: ${selectedTrades.filter(t=>pnl(t)>0).length} · Losing: ${selectedTrades.filter(t=>pnl(t)<0).length}</div>`;
-$('marketSummary').innerHTML=ms.map(m=>{const list=a.filter(t=>market(t)===m),v=list.reduce((s,t)=>s+pnl(t),0);return `<div class="statline"><span>${marketBadge({market_category:m})}</span><b class="${v>=0?'green':'red'}">${money(v)} · ${list.length} trades</b></div>`}).join('');const recent=[...a].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||'')).slice(0,5);const recentEl=$('recentSummary');if(recentEl)recentEl.innerHTML=recent.length?recent.map(t=>`<div class="statline"><span>${esc(t.trade_date)} · ${setupBadge(t.setup)}</span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`).join(''):'<p class="muted">No trades yet.</p>';renderTradeCalendar(a)}
-function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='calendar')renderTradeCalendar(currentTrades());if(name==='journal')renderJournal();if(name==='notebook')loadNotebookPlans();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='mistakes')renderMistakeDashboard();if(name==='entry'&&$('editId').value==='')renderEntryMistakes([]);if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin'){loadAdminPayments();loadAdminCoupons();}if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
+$('marketSummary').innerHTML=ms.map(m=>{const list=a.filter(t=>market(t)===m),v=list.reduce((s,t)=>s+pnl(t),0);return `<div class="statline"><span>${marketBadge({market_category:m})}</span><b class="${v>=0?'green':'red'}">${money(v)} · ${list.length} trades</b></div>`}).join('');const recent=[...a].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||'')).slice(0,5);$('recentSummary').innerHTML=recent.length?recent.map(t=>`<div class="statline"><span>${esc(t.trade_date)} · ${setupBadge(t.setup)}</span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`).join(''):'<p class="muted">No trades yet.</p>'}
+function page(name){if(currentUser&&!isAdminUser()&&!subscriptionActive&&name!=='subscription'){name='subscription';}if(name==='admin'&&!isAdminUser()){name='subscription';}const gated=!!(currentUser&&!isAdminUser()&&!subscriptionActive);$('app').classList.toggle('subscription-only',gated);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='dashboard')renderDashboard();if(name==='journal')renderJournal();if(name==='notebook')loadNotebookPlans();if(name==='reports')renderReports();if(name==='rules')renderRulesDashboard();if(name==='mistakes')renderMistakeDashboard();if(name==='entry'&&$('editId').value==='')renderEntryMistakes([]);if(name==='subscription'){loadSubscriptionStatus();loadMyPayments();}if(name==='admin'){loadAdminPayments();loadAdminCoupons();}if(name==='entry'&&!$('editId').value){initDateParts();setDateParts(localISODate());}}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('dashMarket').addEventListener('change',renderDashboard);$('dashMonth').addEventListener('change',renderDashboard);
 function filtered(){const m=$('filterMarket').value,setup=$('filterSetup')?.value||'ALL',from=$('fromDate').value,to=$('toDate').value,q=$('searchText').value.trim().toLowerCase(),d=$('filterDay')?.value||'ALL';return trades.filter(t=>matchesMarketFilter(t,m)&&(setup==='ALL'||String(t.setup||'')===setup)&&(!from||t.trade_date>=from)&&(!to||t.trade_date<=to)&&(d==='ALL'||dayName(t)===d)&&(!q||`${t.setup||''} ${asset(t)} ${market(t)}`.toLowerCase().includes(q)))}
@@ -1672,7 +1357,7 @@ function renderMistakeDashboard(){
 }
 
 function renderJournal(){const setupFilter=$('filterSetup');if(setupFilter){const prior=setupFilter.value;const setups=[...new Set(trades.map(t=>String(t.setup||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));setupFilter.innerHTML='<option value="ALL">All Setups</option>'+setups.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');setupFilter.value=setups.includes(prior)?prior:'ALL';}const list=filtered();$('tradeRows').innerHTML=list.map(t=>{const v=pnl(t),cls=v>0?'profit-row':v<0?'loss-row':'';return `<tr class="${cls}"><td>${formatJournalDate(t.trade_date)}</td><td>${dayBadge(t)}</td><td>${marketBadge(t)}</td><td>${assetBadge(t)}</td><td>${tradeTypeBadge(t.trade_type)}</td><td>${setupBadge(t.setup)}</td><td>${esc(t.entry_time||'')}</td><td>${esc(t.exit_time||'')}</td><td><span class="holding-pill">${holdingDuration(t)}</span></td><td><button class="small" data-review="${esc(t.id)}">${getReview(t.id).discipline!==undefined?Number(getReview(t.id).discipline).toFixed(0)+'% · View':'View Rules'}</button></td><td>${esc(t.entry_price)}</td><td>${esc(t.exit_price)}</td><td>${esc(t.quantity)}</td><td>${marketOpBadge(t.market_op)}</td><td class="pnl">${money(v)}</td><td>${money(t.profit??Math.max(v,0))}</td><td>${money(t.loss??Math.max(-v,0))}</td><td class="result">${esc(t.result||(v>0?'WIN':v<0?'LOSS':'BREAKEVEN'))}</td><td><button class="small" data-edit="${esc(t.id)}">Edit</button> <button class="small danger" data-delete="${esc(t.id)}">Delete</button></td></tr>`}).join('');$('journalEmpty').classList.toggle('hidden',list.length>0)}
-function renderReports(){const agg=key=>{const o={};trades.forEach(t=>{const k=t[key]||'Unknown';o[k]=(o[k]||0)+pnl(t)});return Object.entries(o).sort((a,b)=>b[1]-a[1])};const make=(arr,kind)=>arr.length?arr.map(([k,v])=>`<div class="statline"><span>${kind==='setup'?setupBadge(k):`<span class=\"color-tag day-tag ${tagClass(k)}\">▦ ${esc(k)}</span>`}</span><b class="${v>=0?'green':'red'}">${money(v)}</b></div>`).join(''):'<p class="muted">No data yet.</p>';$('setupReport').innerHTML=make(agg('setup'),'setup');$('dayReport').innerHTML=make(agg('day'),'day');const weekdaySetups={};trades.forEach(t=>{const d=dayName(t),k=t.setup||'Unknown';if(!weekdaySetups[d])weekdaySetups[d]={total:0,setups:{}};weekdaySetups[d].total++;if(!weekdaySetups[d].setups[k])weekdaySetups[d].setups[k]={pnl:0,count:0};weekdaySetups[d].setups[k].pnl+=pnl(t);weekdaySetups[d].setups[k].count++});const weekdayOrder=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];$('weekdayBestSetupReport').innerHTML=weekdayOrder.filter(d=>weekdaySetups[d]).map(d=>{const day=weekdaySetups[d],entries=Object.entries(day.setups).sort((a,b)=>b[1].count-a[1].count||b[1].pnl-a[1].pnl),best=entries[0],bestPct=best[1].count/day.total*100;return `<div class="panel" style="margin:9px 0;padding:12px"><div class="topline"><b>▦ ${esc(d)}</b><small class="muted">${day.total} total trades</small></div><div class="statline"><span>♛ Best Setup<br>${setupBadge(best[0])} <small class="muted">${best[1].count} trades</small></span><b class="green" style="font-size:20px">${bestPct.toFixed(1)}%</b></div><div style="height:8px;background:#263a56;border-radius:99px;overflow:hidden;margin:6px 0 10px"><div style="height:100%;width:${bestPct.toFixed(1)}%;background:linear-gradient(90deg,#21c58b,#62a8ff);border-radius:99px"></div></div><small class="muted">Setup-wise trade share</small>${entries.map(([name,v])=>{const pct=v.count/day.total*100;return `<div class="statline"><span>${setupBadge(name)} <small class="muted">${v.count} trades</small></span><b>${pct.toFixed(1)}%</b></div>`}).join('')}</div>`}).join('')||'<p class="muted">Abhi data nahi hai.</p>';const dates={};trades.forEach(t=>{const k=t.trade_date||'Unknown';if(!dates[k])dates[k]={day:dayName(t),count:0,pnl:0};dates[k].count++;dates[k].pnl+=pnl(t)});if($('dateReport'))$('dateReport').innerHTML=Object.entries(dates).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,v])=>`<div class="statline"><span>${formatJournalDate(d)} · ${dayBadge({day:v.day})} · ${v.count} trades</span><b class="${v.pnl>=0?'green':'red'}">${money(v.pnl)}</b></div>`).join('')||'<p class="muted">No data yet.</p>';const hold={};trades.forEach(t=>{if(!t.entry_time||!t.exit_time)return;const key=t.setup||'Unknown';const [eh,em]=t.entry_time.split(':').map(Number),[xh,xm]=t.exit_time.split(':').map(Number);let mins=(xh*60+xm)-(eh*60+em);if(mins<0)mins+=1440;if(!hold[key])hold[key]=[];hold[key].push({t,mins})});const fmt=m=>`${Math.floor(m/60)}h ${m%60}m`; $('setupHoldingReport').innerHTML=Object.entries(hold).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,items])=>`<div class="panel" style="margin:8px 0;padding:12px"><b>${setupBadge(k)}</b>${items.sort((a,b)=>String(b.t.trade_date||'').localeCompare(String(a.t.trade_date||''))).map(({t,mins})=>`<div class="statline"><span>${formatJournalDate(t.trade_date)} · ${esc(t.entry_time)}–${esc(t.exit_time)}</span><b class="holding-pill">${fmt(mins)}</b></div>`).join('')}</div>`).join('')||'<p class="muted">Entry/Exit time wale trades abhi nahi hain.</p>'}
+function renderReports(){const agg=key=>{const o={};trades.forEach(t=>{const k=t[key]||'Unknown';o[k]=(o[k]||0)+pnl(t)});return Object.entries(o).sort((a,b)=>b[1]-a[1])};const make=(arr,kind)=>arr.length?arr.map(([k,v])=>`<div class="statline"><span>${kind==='setup'?setupBadge(k):`<span class=\"color-tag day-tag ${tagClass(k)}\">▦ ${esc(k)}</span>`}</span><b class="${v>=0?'green':'red'}">${money(v)}</b></div>`).join(''):'<p class="muted">No data yet.</p>';$('setupReport').innerHTML=make(agg('setup'),'setup');$('dayReport').innerHTML=make(agg('day'),'day');const weekdaySetups={};trades.forEach(t=>{const d=dayName(t),k=t.setup||'Unknown';if(!weekdaySetups[d])weekdaySetups[d]={total:0,setups:{}};weekdaySetups[d].total++;if(!weekdaySetups[d].setups[k])weekdaySetups[d].setups[k]={pnl:0,count:0};weekdaySetups[d].setups[k].pnl+=pnl(t);weekdaySetups[d].setups[k].count++});const weekdayOrder=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];$('weekdayBestSetupReport').innerHTML=weekdayOrder.filter(d=>weekdaySetups[d]).map(d=>{const day=weekdaySetups[d],entries=Object.entries(day.setups).sort((a,b)=>b[1].count-a[1].count||b[1].pnl-a[1].pnl),best=entries[0],bestPct=best[1].count/day.total*100;return `<div class="panel" style="margin:9px 0;padding:12px"><div class="topline"><b>▦ ${esc(d)}</b><small class="muted">${day.total} total trades</small></div><div class="statline"><span>♛ Best Setup<br>${setupBadge(best[0])} <small class="muted">${best[1].count} trades</small></span><b class="green" style="font-size:20px">${bestPct.toFixed(1)}%</b></div><div style="height:8px;background:#263a56;border-radius:99px;overflow:hidden;margin:6px 0 10px"><div style="height:100%;width:${bestPct.toFixed(1)}%;background:linear-gradient(90deg,#21c58b,#62a8ff);border-radius:99px"></div></div><small class="muted">Setup-wise trade share</small>${entries.map(([name,v])=>{const pct=v.count/day.total*100;return `<div class="statline"><span>${setupBadge(name)} <small class="muted">${v.count} trades</small></span><b>${pct.toFixed(1)}%</b></div>`}).join('')}</div>`}).join('')||'<p class="muted">Abhi data nahi hai.</p>';const dates={};trades.forEach(t=>{const k=t.trade_date||'Unknown';if(!dates[k])dates[k]={day:dayName(t),count:0,pnl:0};dates[k].count++;dates[k].pnl+=pnl(t)});$('dateReport').innerHTML=Object.entries(dates).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,v])=>`<div class="statline"><span>${formatJournalDate(d)} · ${dayBadge({day:v.day})} · ${v.count} trades</span><b class="${v.pnl>=0?'green':'red'}">${money(v.pnl)}</b></div>`).join('')||'<p class="muted">No data yet.</p>';const hold={};trades.forEach(t=>{if(!t.entry_time||!t.exit_time)return;const key=t.setup||'Unknown';const [eh,em]=t.entry_time.split(':').map(Number),[xh,xm]=t.exit_time.split(':').map(Number);let mins=(xh*60+xm)-(eh*60+em);if(mins<0)mins+=1440;if(!hold[key])hold[key]=[];hold[key].push({t,mins})});const fmt=m=>`${Math.floor(m/60)}h ${m%60}m`; $('setupHoldingReport').innerHTML=Object.entries(hold).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,items])=>`<div class="panel" style="margin:8px 0;padding:12px"><b>${setupBadge(k)}</b>${items.sort((a,b)=>String(b.t.trade_date||'').localeCompare(String(a.t.trade_date||''))).map(({t,mins})=>`<div class="statline"><span>${formatJournalDate(t.trade_date)} · ${esc(t.entry_time)}–${esc(t.exit_time)}</span><b class="holding-pill">${fmt(mins)}</b></div>`).join('')}</div>`).join('')||'<p class="muted">Entry/Exit time wale trades abhi nahi hain.</p>'}
 async function loadTrades(){const {data,error}=await client.from('trades').select('*').eq('user_id',currentUser.id).order('trade_date',{ascending:false});if(error){message('tradeMessage','Trades load nahi hue: '+error.message,'error');return}trades=data||[];
  // One-time per-device migration: copy older local review values to the new cloud JSONB column.
  let legacy={};try{legacy=JSON.parse(localStorage.getItem(reviewStoreKey())||'{}')}catch(e){}
@@ -1684,12 +1369,7 @@ async function loadMySetups(){
  mySetups=data||[];renderMySetups();
 }
 function renderMySetups(){
- const setupSelect=$('setup');
- if(setupSelect){
-  const prior=setupSelect.value;
-  setupSelect.innerHTML='<option value="">Apna saved setup select karein</option>'+mySetups.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');
-  setupSelect.value=mySetups.some(x=>x.name===prior)?prior:'';
- }
+ const dl=$('setupOptions');if(dl)dl.innerHTML=mySetups.map(x=>`<option value="${esc(x.name)}"></option>`).join('');
  const box=$('mySetupList');if(!box)return;
  box.innerHTML=mySetups.length?mySetups.map(x=>`<div class="statline"><span>${esc(x.name)}</span><span style="display:flex;gap:8px"><button class="small secondary" data-rename-setup="${esc(x.id)}">Rename</button><button class="small danger" data-delete-setup="${esc(x.id)}">Delete</button></span></div>`).join(''):'<p class="muted">Abhi koi setup nahi hai. Upar naam likhkar Add Setup karein.</p>';
 }
@@ -1722,7 +1402,7 @@ async function showApp(user){
  await loadSubscriptionStatus();
  if(isAdminUser()||subscriptionActive){page('dashboard');}
  else{page('subscription');}
- await loadMyPayments();if(isAdminUser()){await loadAdminPayments();await loadAdminCoupons();startAdminPaymentNotifications();}
+ await loadMyPayments();if(isAdminUser()){await loadAdminPayments();await loadAdminCoupons();}
  // Load private trading records only after membership is active (admin is always active).
  if(!isAdminUser()&&!subscriptionActive){return;}
  if(appLoadUserId===uid)return;appLoadUserId=uid;
@@ -1734,9 +1414,9 @@ async function showApp(user){
  if(currentUser?.id===uid&&subscriptionActive){renderDashboard();renderJournal();page('dashboard');}
 }
 function initDateParts(){const d=$('tradeDay'),m=$('tradeMonth'),y=$('tradeYear');if(!d||d.options.length>1)return;for(let i=1;i<=31;i++)d.add(new Option(String(i).padStart(2,'0'),String(i).padStart(2,'0')));const months=['January','February','March','April','May','June','July','August','September','October','November','December'];months.forEach((name,i)=>m.add(new Option(name,String(i+1).padStart(2,'0'))));const current=new Date().getFullYear();for(let yr=current+1;yr>=current-10;yr--)y.add(new Option(String(yr),String(yr)));[d,m,y].forEach(el=>el.addEventListener('change',syncDateParts));}function syncDateParts(){const day=$('tradeDay').value,month=$('tradeMonth').value,year=$('tradeYear').value;if(day&&month&&year){const max=new Date(Number(year),Number(month),0).getDate();if(Number(day)>max){$('tradeDay').value='';$('tradeDate').value='';return}$('tradeDate').value=`${year}-${month}-${day}`}else $('tradeDate').value='';}function setDateParts(iso){initDateParts();const [year,month,day]=(iso||'').split('-');$('tradeDay').value=day||'';$('tradeMonth').value=month||'';$('tradeYear').value=year||'';syncDateParts();}
-function resetForm(){$('tradeForm').reset();$('setup').value='';$('tradeLogic').value='';$('tradeScreenshotPreview').textContent='';$('editId').value='';$('formTitle').textContent='Add New Trade';$('saveButton').textContent='Save Trade';hide('cancelEdit');$('marketType').value='INDIAN';$('instrument').value='SENSEX';configureTradeType('INDIAN');renderEntryRules();renderEntryMistakes([]);setDateParts(localISODate());updateEntryRiskReward();hide('tradeMessage')}
+function resetForm(){$('tradeForm').reset();$('tradeLogic').value='';$('tradeScreenshotPreview').textContent='';$('editId').value='';$('formTitle').textContent='Add New Trade';$('saveButton').textContent='Save Trade';hide('cancelEdit');$('marketType').value='INDIAN';$('instrument').value='SENSEX';configureTradeType('INDIAN');renderEntryRules();renderEntryMistakes([]);setDateParts(localISODate());updateEntryRiskReward();hide('tradeMessage')}
 function configureTradeType(m,selected=''){const sel=$('tradeType'),label=$('tradeTypeLabel');label.textContent=m==='INDIAN'?'CALL / PUT':'BUY / SELL';const values=m==='INDIAN'?['CALL','PUT']:['BUY','SELL'];sel.innerHTML='<option value="">Select</option>'+values.map(v=>`<option value="${v}">${v}</option>`).join('');sel.value=values.includes(selected)?selected:'';}
-$('marketType').onchange=()=>{const m=$('marketType').value;$('instrument').value=m==='INDIAN'?'SENSEX':m==='BITCOIN'?'BITCOIN':'GOLD';configureTradeType(m);};
+$('marketType').onchange=()=>{const m=$('marketType').value;$('instrument').value=m==='INDIAN'?'SENSEX':m==='BITCOIN'?'BITCOIN':'GOLD';configureTradeType(m);if(m==='BITCOIN')$('setup').value='GOLDEN'};
 configureTradeType($('marketType').value);
 renderEntryRules();renderEntryMistakes();
 $('addDashboardMistake').onclick=addMistakeFromDashboard;
@@ -1762,7 +1442,7 @@ $('tradeForm').onsubmit=async e=>{
  }catch(error){message('tradeMessage','Save nahi hua: '+error.message,'error');}
  finally{saveBtn.disabled=false;saveBtn.textContent=oldText;}
 };
-$('tradeRows').onclick=async e=>{if(e.target.dataset.review){openReview(e.target.dataset.review);return}const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;if(e.target.dataset.delete){if(!confirm('Kya aap ye trade permanently delete karna chahte hain?'))return;const {error}=await client.from('trades').delete().eq('id',id).eq('user_id',currentUser.id);if(error){message('tradeMessage','Delete nahi hua: '+error.message,'error');return}await loadTrades();return}const t=trades.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('marketType').value=market(t);$('instrument').value=asset(t);configureTradeType(market(t),t.trade_type||'');if(t.setup&&!mySetups.some(x=>x.name===t.setup))$('setup').insertAdjacentHTML('beforeend',`<option value="${esc(t.setup)}">${esc(t.setup)} (purane trade ka saved setup)</option>`);$('setup').value=t.setup||'';setDateParts(t.trade_date||'');$('entryTime').value=t.entry_time||'';$('exitTime').value=t.exit_time||'';$('entryPrice').value=t.entry_price;$('exitPrice').value=t.exit_price;$('quantity').value=t.quantity;$('marketOp').value=t.market_op??'';const savedReview=t.rule_review&&typeof t.rule_review==='object'?t.rule_review:getReview(t.id);$('stopLossPrice').value=savedReview.stopLossPrice??'';$('tradeLogic').value=savedReview.trade_logic||'';$('tradeScreenshot').value='';$('tradeScreenshotPreview').textContent=savedReview.screenshot_path?'Existing screenshot saved. Naya screenshot select karne par replace ho jayega.':'';updateEntryRiskReward();renderEntryRules(savedReview);renderEntryMistakes(savedReview.selectedMistakes||[]);$('formTitle').textContent='Edit Trade';$('saveButton').textContent='Update Trade';show('cancelEdit');page('entry')};
+$('tradeRows').onclick=async e=>{if(e.target.dataset.review){openReview(e.target.dataset.review);return}const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;if(e.target.dataset.delete){if(!confirm('Kya aap ye trade permanently delete karna chahte hain?'))return;const {error}=await client.from('trades').delete().eq('id',id).eq('user_id',currentUser.id);if(error){message('tradeMessage','Delete nahi hua: '+error.message,'error');return}await loadTrades();return}const t=trades.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('marketType').value=market(t);$('instrument').value=asset(t);configureTradeType(market(t),t.trade_type||'');$('setup').value=t.setup||'';setDateParts(t.trade_date||'');$('entryTime').value=t.entry_time||'';$('exitTime').value=t.exit_time||'';$('entryPrice').value=t.entry_price;$('exitPrice').value=t.exit_price;$('quantity').value=t.quantity;$('marketOp').value=t.market_op??'';const savedReview=t.rule_review&&typeof t.rule_review==='object'?t.rule_review:getReview(t.id);$('stopLossPrice').value=savedReview.stopLossPrice??'';$('tradeLogic').value=savedReview.trade_logic||'';$('tradeScreenshot').value='';$('tradeScreenshotPreview').textContent=savedReview.screenshot_path?'Existing screenshot saved. Naya screenshot select karne par replace ho jayega.':'';updateEntryRiskReward();renderEntryRules(savedReview);renderEntryMistakes(savedReview.selectedMistakes||[]);$('formTitle').textContent='Edit Trade';$('saveButton').textContent='Update Trade';show('cancelEdit');page('entry')};
 $('cancelEdit').onclick=resetForm;['filterMarket','filterSetup','fromDate','toDate','searchText','filterDay'].forEach(id=>$(id).addEventListener('input',renderJournal));$('dashMarket').onchange=renderDashboard;
 ['rulesFromDate','rulesToDate','rulesCategoryFilter'].forEach(id=>$(id)?.addEventListener('change',renderRulesDashboard));
 ['mistakeFromDate','mistakeToDate','mistakeMarketFilter','mistakeNameFilter'].forEach(id=>$(id)?.addEventListener('change',renderMistakeDashboard));
@@ -1781,24 +1461,7 @@ async function applySubscriptionCoupon(){if(!selectedPaymentPlan){$('couponMessa
 async function loadSubscriptionStatus(){if(!currentUser)return;isSiteAdmin=isAdminUser();$('adminNav').classList.toggle('hidden',!isSiteAdmin);if(isSiteAdmin){subscriptionActive=true;$('mySubscriptionStatus').textContent='Admin account — unlimited access.';return;}const {data,error}=await client.from('user_subscriptions').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){subscriptionActive=false;$('mySubscriptionStatus').textContent='Status load nahi hua: '+error.message;return;}subscriptionActive=!!(data?.expires_at&&new Date(data.expires_at)>new Date());$('mySubscriptionStatus').innerHTML=data?`<b class="${subscriptionActive?'status-approved':'status-rejected'}">${subscriptionActive?'Active':'Expired'}</b><br>Plan: ${esc(data.plan_code)}<br>Valid until: ${new Date(data.expires_at).toLocaleString('en-IN')}`:'No active plan. Access unlock karne ke liye payment karein.';}
 async function loadMyPayments(){if(!currentUser)return;const {data,error}=await client.from('subscription_payments').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);if(error){$('myPaymentHistory').textContent=error.message;return;}$('myPaymentHistory').innerHTML=(data||[]).map(p=>`<div class="statline"><span>${esc(p.plan_code)} · ₹${p.amount} · ${new Date(p.created_at).toLocaleDateString('en-IN')}</span><b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b></div>`).join('')||'No payment requests yet.';}
 async function submitSubscriptionPayment(e){e.preventDefault();if(!selectedPaymentPlan){alert('Pehle plan select karein.');return;}const b=$('paymentSubmitBtn');const originalText=b.textContent;b.disabled=true;b.textContent='Please wait… Submitting';b.setAttribute('aria-busy','true');try{const utr=$('paymentUtr').value.trim();if(utr.length<6)throw new Error('Valid UTR number daalein.');let proof_path=null;const f=$('paymentProof').files[0];if(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)throw new Error('Image JPG/PNG/WEBP aur 5 MB tak honi chahiye.');const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';proof_path=`${currentUser.id}/${Date.now()}.${ext}`;const u=await client.storage.from('payment-proofs').upload(proof_path,f,{contentType:f.type});if(u.error)throw u.error;}let coupon_code=null,discount_percent=0,original_amount=selectedPaymentPlan.amount,final_amount=selectedPaymentPlan.amount;if(appliedCoupon){const {data:validCoupon,error:couponErr}=await client.from('subscription_coupons').select('code,discount_percent,is_active').eq('code',appliedCoupon.code).eq('is_active',true).maybeSingle();if(couponErr||!validCoupon)throw new Error('Coupon ab valid nahi hai. Dobara apply karein.');coupon_code=validCoupon.code;discount_percent=Number(validCoupon.discount_percent);final_amount=Math.max(0,Math.round(original_amount*(1-discount_percent/100)));}const {error}=await client.from('subscription_payments').insert({user_id:currentUser.id,email:currentUser.email,plan_code:selectedPaymentPlan.code,amount:final_amount,original_amount,discount_percent,coupon_code,duration_days:selectedPaymentPlan.days,utr,proof_path,status:'pending'});if(error)throw error;$('paymentSubmitForm').reset();message('paymentMessage','Payment request submit ho gayi. Admin verification pending hai.','good');show('paymentMessage');await loadMyPayments();}catch(err){message('paymentMessage','Submit nahi hua: '+err.message,'error');show('paymentMessage');}finally{b.disabled=false;b.textContent=originalText;b.removeAttribute('aria-busy');}}
-async function loadAdminPayments(){
- if(!isAdminUser())return;
- const {data,error}=await client.from('subscription_payments').select('*').order('created_at',{ascending:false}).limit(100);
- if(error){$('adminPaymentsList').textContent=error.message;if($('adminRecentNotifications'))$('adminRecentNotifications').textContent='Notifications load nahi hui: '+error.message;return;}
- const rows=data||[],pending=rows.filter(p=>p.status==='pending');
- $('adminPendingCount').textContent=pending.length;
- $('adminApprovedCount').textContent=rows.filter(p=>p.status==='approved').length;
- $('adminRejectedCount').textContent=rows.filter(p=>p.status==='rejected').length;
- const badge=$('adminNavBadge'),count=$('adminNotificationCount');
- if(badge){badge.textContent=pending.length>99?'99+':String(pending.length);badge.classList.toggle('hidden',pending.length===0);}
- if(count)count.textContent=pending.length>99?'99+':String(pending.length);
- if($('adminNotificationText'))$('adminNotificationText').textContent=pending.length?`${pending.length} subscription payment request${pending.length===1?' is':'s are'} waiting for your verification.`:'No new pending subscription requests.';
- if($('adminRecentNotifications')){
-  $('adminRecentNotifications').innerHTML=pending.slice(0,5).map(p=>`<div class="admin-notify-item"><div><strong>🔔 New Subscription Request — ${esc(p.email)}</strong><small>${esc(p.plan_code)} · ₹${Number(p.amount||0).toLocaleString('en-IN')} · UTR ${esc(p.utr)} · ${new Date(p.created_at).toLocaleString('en-IN')}</small></div><button type="button" class="small" data-jump-payment="${esc(p.id)}">Verify Request</button></div>`).join('')||'<div class="muted">Abhi koi pending subscription request nahi hai.</div>';
- }
- $('adminPaymentsList').innerHTML=rows.map(p=>`<div class="payment-request" id="payment-row-${esc(p.id)}"><b>${esc(p.email)}</b> · <b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b><p>${esc(p.plan_code)} · ₹${p.amount} · ${p.duration_days} days${p.coupon_code?` · Coupon ${esc(p.coupon_code)} (${Number(p.discount_percent||0)}% off; original ₹${Number(p.original_amount||p.amount)})`:''}</p><p>UTR: <b>${esc(p.utr)}</b> · ${new Date(p.created_at).toLocaleString('en-IN')}</p><div id="proof-${esc(p.id)}">${p.proof_path?'Loading proof…':'No screenshot attached.'}</div>${p.status==='pending'?`<div class="actions"><button data-approve-payment="${esc(p.id)}">Approve</button><button class="danger" data-reject-payment="${esc(p.id)}">Reject</button></div>`:''}</div>`).join('')||'No payment requests yet.';
- await Promise.all(rows.filter(p=>p.proof_path).map(async p=>{const {data:s}=await client.storage.from('payment-proofs').createSignedUrl(p.proof_path,3600);const el=$('proof-'+p.id);if(s?.signedUrl&&el)el.innerHTML=`<a target="_blank" rel="noopener" href="${s.signedUrl}">View payment screenshot</a>`;}));
-}
+async function loadAdminPayments(){if(!isAdminUser())return;const {data,error}=await client.from('subscription_payments').select('*').order('created_at',{ascending:false}).limit(100);if(error){$('adminPaymentsList').textContent=error.message;return;}const rows=data||[];$('adminPendingCount').textContent=rows.filter(p=>p.status==='pending').length;$('adminApprovedCount').textContent=rows.filter(p=>p.status==='approved').length;$('adminRejectedCount').textContent=rows.filter(p=>p.status==='rejected').length;$('adminPaymentsList').innerHTML=rows.map(p=>`<div class="payment-request"><b>${esc(p.email)}</b> · <b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b><p>${esc(p.plan_code)} · ₹${p.amount} · ${p.duration_days} days${p.coupon_code?` · Coupon ${esc(p.coupon_code)} (${Number(p.discount_percent||0)}% off; original ₹${Number(p.original_amount||p.amount)})`:''}</p><p>UTR: <b>${esc(p.utr)}</b> · ${new Date(p.created_at).toLocaleString('en-IN')}</p><div id="proof-${esc(p.id)}">${p.proof_path?'Loading proof…':'No screenshot attached.'}</div>${p.status==='pending'?`<div class="actions"><button data-approve-payment="${esc(p.id)}">Approve</button><button class="danger" data-reject-payment="${esc(p.id)}">Reject</button></div>`:''}</div>`).join('')||'No payment requests yet.';await Promise.all(rows.filter(p=>p.proof_path).map(async p=>{const {data:s}=await client.storage.from('payment-proofs').createSignedUrl(p.proof_path,3600);const el=$('proof-'+p.id);if(s?.signedUrl&&el)el.innerHTML=`<a target="_blank" rel="noopener" href="${s.signedUrl}">View payment screenshot</a>`;}));}
 async function decidePayment(id,approve){if(!isAdminUser())return;const {data:p,error:e}=await client.from('subscription_payments').select('*').eq('id',id).single();if(e||!p)return;if(!confirm(approve?`Bank/UPI mein ₹${p.amount} ka payment verify kar liya? Approve karein?`:'Payment reject karein?'))return;const {error}=await client.from('subscription_payments').update({status:approve?'approved':'rejected',reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq('id',id);if(error){alert(error.message);return;}if(approve){const {data:old}=await client.from('user_subscriptions').select('expires_at').eq('user_id',p.user_id).maybeSingle();const now=new Date(),oldDate=old?.expires_at?new Date(old.expires_at):null,start=oldDate&&oldDate>now?oldDate:now,expiry=new Date(start.getTime()+p.duration_days*86400000).toISOString();const up=await client.from('user_subscriptions').upsert({user_id:p.user_id,plan_code:p.plan_code,expires_at:expiry,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(up.error){alert('Payment status approved, subscription update error: '+up.error.message);return;}}message('adminMessage',approve?'Payment approved. Subscription activate / extend ho gayi.':'Payment rejected.','good');show('adminMessage');await loadAdminPayments();}
 
 async function loadAdminCoupons(){if(!isAdminUser())return;const {data,error}=await client.from('subscription_coupons').select('*').order('created_at',{ascending:false});if(error){$('adminCouponsList').textContent='Coupon list load nahi hui: '+error.message;return;}$('adminCouponsList').innerHTML=(data||[]).map(c=>`<div class="statline" style="gap:10px;flex-wrap:wrap"><span><b>${esc(c.code)}</b> · ${Number(c.discount_percent)}% OFF · ${c.is_active?'Active':'Inactive'}</span><span class="actions" style="margin:0"><button type="button" class="small" data-edit-coupon="${esc(c.id)}" data-code="${esc(c.code)}" data-percent="${Number(c.discount_percent)}">Edit</button><button type="button" class="small secondary" data-toggle-coupon="${esc(c.id)}" data-active="${c.is_active?'1':'0'}">${c.is_active?'Deactivate':'Activate'}</button><button type="button" class="small danger" data-delete-coupon="${esc(c.id)}">Delete</button></span></div>`).join('')||'Abhi koi coupon nahi banaya gaya.';}
@@ -1810,25 +1473,10 @@ $('copyUpiBtn').addEventListener('click',async()=>{const value=$('paymentUpiId')
 $('paymentSubmitForm').addEventListener('submit',submitSubscriptionPayment);
 $('refreshAdminPayments').addEventListener('click',loadAdminPayments);
 $('adminPaymentsList').addEventListener('click',e=>{if(e.target.dataset.approvePayment)decidePayment(e.target.dataset.approvePayment,true);if(e.target.dataset.rejectPayment)decidePayment(e.target.dataset.rejectPayment,false);});
-$('adminRecentNotifications')?.addEventListener('click',e=>{const id=e.target.closest('[data-jump-payment]')?.dataset.jumpPayment;if(!id)return;page('admin');document.getElementById('payment-row-'+id)?.scrollIntoView({behavior:'smooth',block:'center'});});
-$('viewPendingNotifications')?.addEventListener('click',()=>{const first=document.querySelector('#adminPaymentsList .payment-request .status-pending');if(first)first.closest('.payment-request')?.scrollIntoView({behavior:'smooth',block:'center'});else $('adminPaymentsList').scrollIntoView({behavior:'smooth',block:'start'});});
-let adminPaymentChannel=null,adminPaymentPoll=null;
-function startAdminPaymentNotifications(){
- if(!isAdminUser()||!client)return;
- if(adminPaymentChannel)return;
- // Realtime gives an immediate alert when Supabase Realtime is enabled for subscription_payments.
- adminPaymentChannel=client.channel('admin-subscription-payment-alerts')
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'subscription_payments'},payload=>{
-   if(payload?.new?.status==='pending'){loadAdminPayments();if(document.hidden&&'Notification'in window&&Notification.permission==='granted'){new Notification('THE JOURNAL TRADE',{body:'A new subscription payment is waiting for verification.'});}}
-  }).subscribe();
- // Fallback refresh also works when Realtime publication is not enabled.
- adminPaymentPoll=setInterval(()=>{if(isAdminUser()&&currentUser)loadAdminPayments();},30000);
-}
-
 
 let authFlow='login',pendingIdentifier='';
 function normalizeIdentifier(raw){const v=String(raw||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw new Error('Sahi email address daalein.');return {kind:'email',value:v}}
-function setAuthFlow(flow){authFlow=flow;hide('authMessage');hide('otpField');hide('newPasswordField');hide('confirmPasswordField');hide('resendOtp');show('passwordField');$('password').value='';$('authOtp').value='';$('newPassword').value='';$('confirmNewPassword').value='';$('authIdentifier').disabled=false;$('switchAuth').classList.toggle('hidden',flow==='signup_otp'||flow==='forgot_otp'||flow==='reset_password');$('forgotPassword').classList.toggle('hidden',flow!=='login');$('authTitle').textContent=flow==='signup'?'Create your account':flow==='signup_otp'?'Verify your email':flow==='forgot_otp'?'Verify email OTP':flow==='reset_password'?'Set new password':'Login to your account';$('authButton').textContent=flow==='signup'?'Sign up':flow==='signup_otp'||flow==='forgot_otp'?'Verify OTP':flow==='reset_password'?'Update Password':'Login';$('switchAuth').textContent=flow==='signup'?'Back to Login':'Create new account';if(flow==='signup_otp'||flow==='forgot_otp'){hide('passwordField');show('otpField');show('resendOtp');$('authIdentifier').disabled=true;$('otpLabel').textContent='6-DIGIT EMAIL OTP';}if(flow==='reset_password'){hide('passwordField');hide('otpField');show('newPasswordField');show('confirmPasswordField');$('authIdentifier').disabled=true;}}
+function setAuthFlow(flow){authFlow=flow;hide('authMessage');hide('otpField');hide('newPasswordField');hide('resendOtp');show('passwordField');$('password').value='';$('authOtp').value='';$('newPassword').value='';$('authIdentifier').disabled=false;$('switchAuth').classList.toggle('hidden',flow==='signup_otp'||flow==='forgot_otp'||flow==='reset_password');$('forgotPassword').classList.toggle('hidden',flow!=='login');$('authTitle').textContent=flow==='signup'?'Create your account':flow==='signup_otp'?'Verify your email':flow==='forgot_otp'?'Verify email OTP':flow==='reset_password'?'Set new password':'Login to your account';$('authButton').textContent=flow==='signup'?'Sign up':flow==='signup_otp'||flow==='forgot_otp'?'Verify OTP':flow==='reset_password'?'Update Password':'Login';$('switchAuth').textContent=flow==='signup'?'Back to Login':'Create new account';if(flow==='signup_otp'||flow==='forgot_otp'){hide('passwordField');show('otpField');show('resendOtp');$('authIdentifier').disabled=true;$('otpLabel').textContent='6-DIGIT EMAIL OTP';}if(flow==='reset_password'){hide('passwordField');hide('otpField');show('newPasswordField');$('authIdentifier').disabled=true;}}
 function authBusy(on,label){const b=$('authButton');b.disabled=on;if(on)b.textContent=label;else b.textContent=authFlow==='signup'?'Sign up':authFlow==='signup_otp'||authFlow==='forgot_otp'?'Verify OTP':authFlow==='reset_password'?'Update Password':'Login'}
 async function sendSignupOtp(){const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');pendingIdentifier=id.value;const {data,error}=await client.auth.signUp({email:id.value,password});if(error)throw error;if(data.session&&data.user){await showApp(data.user);return}setAuthFlow('signup_otp');message('authMessage','Aapke email par verification OTP bheja gaya hai. Inbox/Spam check karein.','good')}
 async function verifySignupOtp(){const token=$('authOtp').value.trim();if(!/^\d{6}$/.test(token))throw new Error('6-digit OTP sahi se daalein.');const {data,error}=await client.auth.verifyOtp({email:pendingIdentifier,token,type:'signup'});if(error)throw error;if(data.user)await showApp(data.user);else message('authMessage','OTP verify ho gaya. Ab Login karein.','good')}
@@ -1837,52 +1485,27 @@ async function verifyForgotOtp(){const token=$('authOtp').value.trim();if(!/^\d{
 $('switchAuth').onclick=()=>setAuthFlow(authFlow==='signup'?'login':'signup');
 $('forgotPassword').onclick=async()=>{try{hide('authMessage');if(!client)throw new Error('Login service load nahi hua. Page refresh karein.');await startForgot()}catch(e){message('authMessage',e.message||'OTP nahi bheja ja saka.','error')}};
 $('resendOtp').onclick=async()=>{try{if(authFlow==='signup_otp'){const r=await client.auth.resend({type:'signup',email:pendingIdentifier});if(r.error)throw r.error;}else if(authFlow==='forgot_otp'){const r=await client.auth.resetPasswordForEmail(pendingIdentifier);if(r.error)throw r.error;}message('authMessage','Email par naya OTP/reset email bhej diya gaya.','good')}catch(e){message('authMessage',e.message||'Email resend nahi hua.','error')}};
-$('authButton').onclick=async()=>{hide('authMessage');if(!client){message('authMessage','Supabase connection is not ready. Refresh the page and try again.','error');return}authBusy(true,'Please wait...');try{if(authFlow==='signup'){await sendSignupOtp()}else if(authFlow==='signup_otp'){await verifySignupOtp()}else if(authFlow==='forgot_otp'){await verifyForgotOtp()}else if(authFlow==='reset_password'){const p=$('newPassword').value,cp=$('confirmNewPassword').value;if(p.length<6)throw new Error('Naya password kam se kam 6 characters ka rakhein.');if(p!==cp)throw new Error('Dono password match nahi karte.');const {error}=await client.auth.updateUser({password:p});if(error)throw error;await client.auth.signOut();setAuthFlow('login');message('authMessage','Password successfully change ho gaya. Ab naye password se Login karein.','good')}else{const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');const {data,error}=await client.auth.signInWithPassword({email:id.value,password});if(error)throw error;if(data.user)await showApp(data.user)}}catch(e){message('authMessage',e.message||'Authentication nahi ho paya.','error')}finally{authBusy(false)}};
+$('authButton').onclick=async()=>{hide('authMessage');if(!client){message('authMessage','Supabase connection is not ready. Refresh the page and try again.','error');return}authBusy(true,'Please wait...');try{if(authFlow==='signup'){await sendSignupOtp()}else if(authFlow==='signup_otp'){await verifySignupOtp()}else if(authFlow==='forgot_otp'){await verifyForgotOtp()}else if(authFlow==='reset_password'){const p=$('newPassword').value;if(p.length<6)throw new Error('Naya password kam se kam 6 characters ka rakhein.');const {error}=await client.auth.updateUser({password:p});if(error)throw error;await client.auth.signOut();setAuthFlow('login');message('authMessage','Password successfully change ho gaya. Ab naye password se Login karein.','good')}else{const id=normalizeIdentifier($('authIdentifier').value),password=$('password').value;if(password.length<6)throw new Error('Password kam se kam 6 characters ka hona chahiye.');const {data,error}=await client.auth.signInWithPassword({email:id.value,password});if(error)throw error;if(data.user)await showApp(data.user)}}catch(e){message('authMessage',e.message||'Authentication nahi ho paya.','error')}finally{authBusy(false)}};
 $('logout').onclick=async()=>{await client.auth.signOut();currentUser=null;appLoadUserId=null;trades=[];mySetups=[];subscriptionActive=false;$('app').classList.remove('subscription-only');hide('app');hide('userBar');show('authBox')};
-function openPasswordRecovery(session){if(!session)return;currentUser=session.user;pendingIdentifier=session.user.email||'';$('authIdentifier').value=pendingIdentifier;hide('app');hide('userBar');show('authBox');setAuthFlow('reset_password');$('authIdentifier').value=pendingIdentifier;$('authIdentifier').disabled=true;message('authMessage','Email verify ho gaya. Aapka email upar bhara hua hai. Naya password aur confirm password daal kar Update Password dabayein.','good');show('authMessage')}
-(async()=>{
- if(!window.supabase){message('setupNotice','Login service load nahi hua. Internet check karke page refresh karein.','error');show('setupNotice');return;}
- client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-  auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'implicit'}
- });
- initDateParts();setDateParts(localISODate());
- try{
-  // Register before getSession so the PASSWORD_RECOVERY event cannot be missed.
-  let recoveryHandled=false;
-  client.auth.onAuthStateChange((event,session)=>{
-   if(event==='PASSWORD_RECOVERY'&&session&&!recoveryHandled){
-    recoveryHandled=true;
-    openPasswordRecovery(session);
-    return;
-   }
-   if(event==='SIGNED_OUT'){
-    hide('app');hide('userBar');show('authBox');
-   }
-  });
-  const {data,error}=await client.auth.getSession();
-  if(error)throw error;
-  const hashParams=new URLSearchParams((window.location.hash||'').replace(/^#/,''));
-  const queryParams=new URLSearchParams(window.location.search||'');
-  const recoveryHash=hashParams.get('type')==='recovery'||queryParams.get('type')==='recovery';
-  const authError=hashParams.get('error_code')||queryParams.get('error_code');
-  if(authError==='otp_expired'){
-   show('authBox');
-   setAuthFlow('login');
-   message('authMessage','यह Password Reset लिंक Expired या पहले इस्तेमाल हो चुका है। वेबसाइट से Forgot Password दबाकर नया ईमेल मँगाएँ और सबसे नए ईमेल का लिंक तुरंत खोलें।','error');
-   show('authMessage');
-  }else if(recoveryHash&&data.session&&!recoveryHandled){
-   recoveryHandled=true;
-   openPasswordRecovery(data.session);
-  }else if(data.session&&!recoveryHandled){
-   showApp(data.session.user);
-  }
- }catch(err){
-  message('setupNotice','App start nahi ho paya: '+(err.message||err),'error');show('setupNotice');
- }
-})().catch(err=>{
- const n=document.getElementById('setupNotice');
- if(n){n.textContent='App mein error aaya: '+(err.message||err);n.classList.remove('hidden');n.classList.add('error');}
-});
+(async()=>{if(!window.supabase){message('setupNotice','Login service load nahi hua. Internet check karke page refresh karein.','error');show('setupNotice');return}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);initDateParts();setDateParts(localISODate());try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session)showApp(data.session.user);client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session){currentUser=session.user;pendingIdentifier=session.user.email||'';$('authIdentifier').value=pendingIdentifier;hide('app');hide('userBar');show('authBox');setAuthFlow('reset_password');$('authIdentifier').value=pendingIdentifier;$('authIdentifier').disabled=true;message('authMessage','Email verify ho gaya. Aapka email upar bhara hua hai. Ab naya password daal kar Update Password dabayein.','good');show('authMessage');return;}if(event==='SIGNED_OUT'||!session){hide('app');hide('userBar');show('authBox')}})}catch(err){message('setupNotice','App start nahi ho paya: '+(err.message||err), 'error');show('setupNotice')}})().catch(err=>{const n=document.getElementById('setupNotice');if(n){n.textContent='App mein error aaya: '+(err.message||err);n.classList.remove('hidden');n.classList.add('error')}});
+</script>
+
+<script id="explore-demo-script">
+(()=>{const modal=document.getElementById('demoModal');if(!modal)return;
+const descriptions={
+'Dashboard':'यहाँ Total Trades, Winning Trades, Losing Trades, Win Rate, Net P&L और setup/day-wise charts का sample preview दिखेगा।',
+'Setup & Day Reports':'यहाँ setup-wise performance, weekday-wise best setup और हर setup की holding-time details देखी जा सकती हैं।',
+'New Trade Entry':'यहाँ Market, Asset, Setup, Entry/Exit, Quantity, Risk और Reward भरकर trade save किया जा सकता है।',
+'Trading Journal':'यहाँ saved trades की list, search/filter, profit-loss colors, edit और delete विकल्प मिलते हैं।',
+'Rules Checklist':'हर trade के लिए execution checklist और discipline percentage का review sample यहाँ दिखाया गया है।',
+'Excel Export':'Trading Journal से trade records को Excel file में download करने का विकल्प उपलब्ध है।',
+'Analytics':'यहाँ daily P&L trend और Indian Market, Bitcoin तथा Gold की performance compare की जा सकती है।',
+'More Features':'अलग-अलग markets, custom rules, setup colors, trade editing और reports जैसे अतिरिक्त फीचर्स शामिल हैं।'
+};
+document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>{const name=btn.dataset.demo;document.getElementById('demoModalTitle').textContent=name;document.getElementById('demoModalText').textContent=descriptions[name]||'Sample feature preview.';modal.classList.add('open')}));
+document.getElementById('demoModalClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+})();
 </script>
 
 
@@ -2500,11 +2123,11 @@ if ('serviceWorker' in navigator) {
 </style>
 
 <style>
-#jtLanguagePicker{position:fixed;right:14px;top:14px;z-index:999999;display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #21c58b;border-radius:12px;background:#101d30;color:#fff;box-shadow:0 4px 16px #0005;font:700 12px Manrope,Arial,sans-serif}
+#jtLanguagePicker{position:static;z-index:2;display:flex;flex:0 0 auto;align-items:center;gap:7px;margin-left:auto;padding:7px 10px;border:1px solid #21c58b;border-radius:12px;background:#101d30;color:#fff;box-shadow:0 4px 16px #0005;font:700 12px Manrope,Arial,sans-serif}
 #jtLanguagePicker select{background:#091626;color:#fff;border:1px solid #49617e;border-radius:8px;padding:6px 8px;font:700 12px inherit;min-width:112px}
-@media(max-width:600px){#jtLanguagePicker{top:8px;right:8px;padding:5px 7px}#jtLanguagePicker select{min-width:92px}}
+@media(max-width:600px){#jtLanguagePicker{margin:0 0 0 auto;padding:5px 7px}#jtLanguagePicker span{display:none}#jtLanguagePicker select{min-width:92px}}
 </style>
-<div id="jtLanguagePicker" aria-label="Language selection"><span>🌐 Language</span><select id="jtLanguageSelect"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+
 <script>
 (()=>{
 const translations={
@@ -2531,107 +2154,66 @@ let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestA
 })();
 </script>
 
-<script id="login-video-background-init">
-document.addEventListener('DOMContentLoaded',()=>{syncLoginVideo();});
-</script>
 
-<style id="login-demo-white-text-contrast-fix">
-/* Improve contrast on transparent login/demo surfaces; preserve video animation and controls. */
-body.login-screen #authBox .auth-form,
-body.login-screen #authBox .auth-form :is(h1,h2,h3,h4,p,span,label,small,strong,div:not(.notice)){
-  color:#fff !important;
-}
-body.login-screen #authBox .auth-form .kicker{color:#8fe8ff!important}
-body.login-screen #authBox .auth-form .muted,
-body.login-screen #authBox .auth-form p{color:#edf6ff!important}
-body.login-screen #authBox .auth-form input{color:#142f4a!important;background:#fff!important}
-body.login-screen #authBox .auth-form button,
-body.login-screen #authBox .auth-form button.secondary,
-body.login-screen #authBox .auth-form #forgotPassword{color:#fff!important}
-body.login-screen #authBox .auth-form #loginWhatsAppSupport{color:#073b20!important}
-body.login-screen #exploreDemo,
-body.login-screen #exploreDemo :is(h1,h2,h3,h4,p,span,label,small,strong,div){color:#fff!important}
-body.login-screen #exploreDemo .demo-btn{color:#fff!important}
-body.login-screen #exploreDemo .demo-stat b{color:#8fffe0!important}
-
-/* Login validation message: red alert box */
-body.login-screen #authBox #authMessage.notice{background:#c62828!important;color:#ffffff!important;border:1px solid #ff6b6b!important;-webkit-text-fill-color:#ffffff!important;box-shadow:0 4px 14px #c6282840!important}
-body.login-screen #authBox #authMessage.notice *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
-
-.cal-setup-summary{margin:12px 0 14px;padding:12px;border:1px solid rgba(98,168,255,.28);border-radius:12px;background:rgba(8,24,43,.55)}.cal-setup-summary h4{margin:0 0 10px;color:#dcecff;font-size:14px}.cal-setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.cal-setup-chip{display:grid;gap:4px;padding:9px;border:1px solid rgba(33,197,139,.28);border-radius:9px;background:rgba(14,43,53,.58);font-size:12px}.cal-setup-chip span,.cal-setup-chip small{color:#a9bfd3}.cal-trade-list-title{font-weight:800;color:#eaf4ff;margin:10px 0}.cal-trade-meta{display:block;color:#b5c8d9;font-size:11px;margin-top:4px}.cal-trade-row{gap:12px;align-items:center}
+<style id="jt-login-cinematic-background">
+/* Full-screen animated trading ambience: enabled only while the login screen is visible. */
+#jtLoginAtmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.2s ease;}
+body.login-mode #jtLoginAtmosphere{opacity:1;visibility:visible}
+body.login-mode{background:#040d1b!important;isolation:isolate}
+body.login-mode>header{position:relative;z-index:2;background:linear-gradient(100deg,rgba(5,20,37,.86),rgba(7,20,43,.72),rgba(5,31,39,.78))!important;border-bottom-color:rgba(45,213,218,.35)!important;backdrop-filter:blur(12px)}
+body.login-mode>main{position:relative;z-index:1;min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;background:transparent!important}
+body.login-mode #authBox{position:relative;z-index:2;background:rgba(5,19,35,.76)!important;border:1px solid rgba(55,203,224,.52)!important;box-shadow:0 24px 90px rgba(0,0,0,.48),0 0 38px rgba(0,190,210,.10)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.login-mode #authBox .auth-visual{background:linear-gradient(145deg,rgba(8,43,62,.56),rgba(7,20,39,.28) 72%)!important;border-right:1px solid rgba(75,196,220,.12)}
+body.login-mode #authBox .auth-form{background:rgba(4,15,29,.38)}
+body.login-mode #authBox input{background:rgba(4,17,33,.78);border-color:rgba(93,155,190,.42)}
+body.login-mode #exploreDemo{position:relative;z-index:2}
+@media(max-width:900px){body.login-mode>main{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#jtLoginAtmosphere{display:none!important}body.login-mode{background:radial-gradient(ellipse at 22% 30%,#0b3448,#040d1b 70%)!important}}
 </style>
-<style id="journal-kpi-vivid-candles-final">
-#app .page#page-dashboard .cards > .metric {position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:220px!important;padding:16px 13px 55px!important;border:2px solid var(--neon)!important;border-radius:18px!important;background:var(--cardbg)!important;box-shadow:0 0 13px var(--halo),inset 0 0 25px var(--halo)!important;color:#fff!important;filter:none!important}
-#app .page#page-dashboard .cards > .metric::after {content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:var(--candles) right 12px center / 55% 62% no-repeat!important;opacity:.38!important;box-shadow:none!important;mask:none!important}
-#app .page#page-dashboard .cards > .metric::before {content:""!important;position:absolute!important;inset:auto 10px 12px!important;width:auto!important;height:42px!important;z-index:0!important;pointer-events:none!important;background:var(--neon)!important;opacity:1!important;mask:var(--wave) center / 100% 100% no-repeat!important;filter:none!important;box-shadow:none!important}
-#app .page#page-dashboard .cards > .metric > p {position:relative!important;z-index:1!important;display:flex!important;align-items:center!important;gap:8px!important;color:#fff!important;font-size:clamp(11px,.95vw,15px)!important;font-weight:800!important;line-height:1.2!important;margin:0!important;min-height:44px!important;text-transform:none!important;text-shadow:none!important}
-#app .page#page-dashboard .cards > .metric .metric-emoji {display:inline-grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;border-radius:50%!important;background:linear-gradient(145deg,var(--mid),var(--neon))!important;border:1px solid var(--neon)!important;color:white!important;font-size:24px!important;box-shadow:0 0 12px var(--halo),inset 0 0 8px #ffffff55!important;text-shadow:0 0 5px #fff8!important}
-#app .page#page-dashboard .cards > .metric > h2 {position:relative!important;z-index:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:center!important;font-weight:800!important;font-size:clamp(24px,2.5vw,40px)!important;margin:20px 0 6px!important;line-height:1.15!important;text-shadow:0 0 9px var(--halo)!important;white-space:nowrap!important}
-#app .page#page-dashboard .cards > .metric:nth-child(5)>h2 {font-size:clamp(16px,1.6vw,28px)!important}
-#app .page#page-dashboard .cards > .metric > small {position:relative!important;z-index:1!important;display:block!important;text-align:center!important;color:#d7ffff!important;font-size:10px!important;margin:4px 0!important}
-#app .page#page-dashboard .cards > .metric:nth-child(1) {--neon:#00cfff;--mid:#0053a6;--halo:#00cfff88;--cardbg:radial-gradient(ellipse at 15% 0%,#0053a6 0%,#03152e 70%);--candles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20100%27%3E%3Cpath%20d%3D%27M13%2062v29%27%20stroke%3D%27%2300cfff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2770%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%2300cfff%27%2F%3E%3Cpath%20d%3D%27M32%2052v35%27%20stroke%3D%27%2300cfff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2760%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%2300cfff%27%2F%3E%3Cpath%20d%3D%27M51%2057v28%27%20stroke%3D%27%2300cfff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2746%27%20y%3D%2765%27%20width%3D%2710%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%2300cfff%27%2F%3E%3Cpath%20d%3D%27M70%2034v39%27%20stroke%3D%27%2300cfff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2742%27%20width%3D%2710%27%20height%3D%2723%27%20rx%3D%271%27%20fill%3D%27%2300cfff%27%2F%3E%3Cpath%20d%3D%27M89%2022v35%27%20stroke%3D%27%2300cfff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2784%27%20y%3D%2730%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%2300cfff%27%2F%3E%3Cpath%20d%3D%27M108%204v42%27%20stroke%3D%27%2300cfff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2726%27%20rx%3D%271%27%20fill%3D%27%2300cfff%27%2F%3E%3C%2Fsvg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2036%20C18%2035%2019%2018%2035%2024%20S56%2029%2070%2022%20S87%2028%20103%2016%20S125%205%20140%2013%20S163%2018%20177%209%20S190%207%20199%204%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%275%27%20r%3D%274%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E");}
-#app .page#page-dashboard .cards > .metric:nth-child(2) {--neon:#25ff67;--mid:#087b36;--halo:#25ff6788;--cardbg:radial-gradient(ellipse at 15% 0%,#087b36 0%,#031e15 70%);--candles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20100%27%3E%3Cpath%20d%3D%27M13%2062v29%27%20stroke%3D%27%2325ff67%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2770%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%2325ff67%27%2F%3E%3Cpath%20d%3D%27M32%2052v35%27%20stroke%3D%27%2325ff67%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2760%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%2325ff67%27%2F%3E%3Cpath%20d%3D%27M51%2057v28%27%20stroke%3D%27%2325ff67%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2746%27%20y%3D%2765%27%20width%3D%2710%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%2325ff67%27%2F%3E%3Cpath%20d%3D%27M70%2034v39%27%20stroke%3D%27%2325ff67%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2742%27%20width%3D%2710%27%20height%3D%2723%27%20rx%3D%271%27%20fill%3D%27%2325ff67%27%2F%3E%3Cpath%20d%3D%27M89%2022v35%27%20stroke%3D%27%2325ff67%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2784%27%20y%3D%2730%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%2325ff67%27%2F%3E%3Cpath%20d%3D%27M108%204v42%27%20stroke%3D%27%2325ff67%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2726%27%20rx%3D%271%27%20fill%3D%27%2325ff67%27%2F%3E%3C%2Fsvg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2036%20C18%2035%2019%2018%2035%2024%20S56%2029%2070%2022%20S87%2028%20103%2016%20S125%205%20140%2013%20S163%2018%20177%209%20S190%207%20199%204%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%275%27%20r%3D%274%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E");}
-#app .page#page-dashboard .cards > .metric:nth-child(3) {--neon:#ff315b;--mid:#a80032;--halo:#ff315b88;--cardbg:radial-gradient(ellipse at 15% 0%,#a80032 0%,#270617 70%);--candles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20100%27%3E%3Cpath%20d%3D%27M13%2062v29%27%20stroke%3D%27%23ff315b%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2770%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%23ff315b%27%2F%3E%3Cpath%20d%3D%27M32%2052v35%27%20stroke%3D%27%23ff315b%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2760%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%23ff315b%27%2F%3E%3Cpath%20d%3D%27M51%2057v28%27%20stroke%3D%27%23ff315b%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2746%27%20y%3D%2765%27%20width%3D%2710%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%23ff315b%27%2F%3E%3Cpath%20d%3D%27M70%2034v39%27%20stroke%3D%27%23ff315b%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2742%27%20width%3D%2710%27%20height%3D%2723%27%20rx%3D%271%27%20fill%3D%27%23ff315b%27%2F%3E%3Cpath%20d%3D%27M89%2022v35%27%20stroke%3D%27%23ff315b%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2784%27%20y%3D%2730%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%23ff315b%27%2F%3E%3Cpath%20d%3D%27M108%204v42%27%20stroke%3D%27%23ff315b%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2726%27%20rx%3D%271%27%20fill%3D%27%23ff315b%27%2F%3E%3C%2Fsvg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2036%20C18%2035%2019%2018%2035%2024%20S56%2029%2070%2022%20S87%2028%20103%2016%20S125%205%20140%2013%20S163%2018%20177%209%20S190%207%20199%204%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%275%27%20r%3D%274%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E");}
-#app .page#page-dashboard .cards > .metric:nth-child(4) {--neon:#d52bff;--mid:#7100b8;--halo:#d52bff88;--cardbg:radial-gradient(ellipse at 15% 0%,#7100b8 0%,#19052f 70%);--candles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20100%27%3E%3Cpath%20d%3D%27M13%2062v29%27%20stroke%3D%27%23d52bff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2770%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%23d52bff%27%2F%3E%3Cpath%20d%3D%27M32%2052v35%27%20stroke%3D%27%23d52bff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2760%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%23d52bff%27%2F%3E%3Cpath%20d%3D%27M51%2057v28%27%20stroke%3D%27%23d52bff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2746%27%20y%3D%2765%27%20width%3D%2710%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%23d52bff%27%2F%3E%3Cpath%20d%3D%27M70%2034v39%27%20stroke%3D%27%23d52bff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2742%27%20width%3D%2710%27%20height%3D%2723%27%20rx%3D%271%27%20fill%3D%27%23d52bff%27%2F%3E%3Cpath%20d%3D%27M89%2022v35%27%20stroke%3D%27%23d52bff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2784%27%20y%3D%2730%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%23d52bff%27%2F%3E%3Cpath%20d%3D%27M108%204v42%27%20stroke%3D%27%23d52bff%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2726%27%20rx%3D%271%27%20fill%3D%27%23d52bff%27%2F%3E%3C%2Fsvg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2036%20C18%2035%2019%2018%2035%2024%20S56%2029%2070%2022%20S87%2028%20103%2016%20S125%205%20140%2013%20S163%2018%20177%209%20S190%207%20199%204%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%275%27%20r%3D%274%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E");}
-#app .page#page-dashboard .cards > .metric:nth-child(5) {--neon:#ffcc12;--mid:#a75b00;--halo:#ffcc1288;--cardbg:radial-gradient(ellipse at 15% 0%,#a75b00 0%,#261804 70%);--candles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20100%27%3E%3Cpath%20d%3D%27M13%2062v29%27%20stroke%3D%27%23ffcc12%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2770%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%23ffcc12%27%2F%3E%3Cpath%20d%3D%27M32%2052v35%27%20stroke%3D%27%23ffcc12%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2760%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%23ffcc12%27%2F%3E%3Cpath%20d%3D%27M51%2057v28%27%20stroke%3D%27%23ffcc12%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2746%27%20y%3D%2765%27%20width%3D%2710%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%23ffcc12%27%2F%3E%3Cpath%20d%3D%27M70%2034v39%27%20stroke%3D%27%23ffcc12%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2742%27%20width%3D%2710%27%20height%3D%2723%27%20rx%3D%271%27%20fill%3D%27%23ffcc12%27%2F%3E%3Cpath%20d%3D%27M89%2022v35%27%20stroke%3D%27%23ffcc12%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2784%27%20y%3D%2730%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%23ffcc12%27%2F%3E%3Cpath%20d%3D%27M108%204v42%27%20stroke%3D%27%23ffcc12%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2726%27%20rx%3D%271%27%20fill%3D%27%23ffcc12%27%2F%3E%3C%2Fsvg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2036%20C18%2035%2019%2018%2035%2024%20S56%2029%2070%2022%20S87%2028%20103%2016%20S125%205%20140%2013%20S163%2018%20177%209%20S190%207%20199%204%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%275%27%20r%3D%274%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E");}
-#app .page#page-dashboard .cards > .metric:nth-child(6) {--neon:#00f5e4;--mid:#007e82;--halo:#00f5e488;--cardbg:radial-gradient(ellipse at 15% 0%,#007e82 0%,#03232b 70%);--candles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20100%27%3E%3Cpath%20d%3D%27M13%2062v29%27%20stroke%3D%27%2300f5e4%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2770%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%2300f5e4%27%2F%3E%3Cpath%20d%3D%27M32%2052v35%27%20stroke%3D%27%2300f5e4%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2760%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%2300f5e4%27%2F%3E%3Cpath%20d%3D%27M51%2057v28%27%20stroke%3D%27%2300f5e4%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2746%27%20y%3D%2765%27%20width%3D%2710%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%2300f5e4%27%2F%3E%3Cpath%20d%3D%27M70%2034v39%27%20stroke%3D%27%2300f5e4%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2742%27%20width%3D%2710%27%20height%3D%2723%27%20rx%3D%271%27%20fill%3D%27%2300f5e4%27%2F%3E%3Cpath%20d%3D%27M89%2022v35%27%20stroke%3D%27%2300f5e4%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%2784%27%20y%3D%2730%27%20width%3D%2710%27%20height%3D%2719%27%20rx%3D%271%27%20fill%3D%27%2300f5e4%27%2F%3E%3Cpath%20d%3D%27M108%204v42%27%20stroke%3D%27%2300f5e4%27%20stroke-width%3D%272%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2726%27%20rx%3D%271%27%20fill%3D%27%2300f5e4%27%2F%3E%3C%2Fsvg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2036%20C18%2035%2019%2018%2035%2024%20S56%2029%2070%2022%20S87%2028%20103%2016%20S125%205%20140%2013%20S163%2018%20177%209%20S190%207%20199%204%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%275%27%20r%3D%274%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E");}
-@media(max-width:1100px){#app .page#page-dashboard .cards > .metric{min-height:190px!important}}
-@media(max-width:600px){#app .page#page-dashboard .cards > .metric{min-height:175px!important;padding:10px 8px 45px!important}#app .page#page-dashboard .cards > .metric .metric-emoji{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:17px!important}#app .page#page-dashboard .cards > .metric > h2{margin:12px 0 4px!important;font-size:25px!important}#app .page#page-dashboard .cards > .metric:nth-child(5)>h2{font-size:16px!important}}
-</style>
-<style id="journal-four-chart-polish">
-#app #page-dashboard .chart-grid > .chart-panel {box-sizing:border-box;min-width:0;position:relative;overflow:hidden;padding:18px!important;border:1px solid var(--chart-accent,#28dfff)!important;background:linear-gradient(145deg,rgba(15,43,64,.95),rgba(3,16,31,.98))!important;box-shadow:inset 0 0 22px color-mix(in srgb,var(--chart-accent,#28dfff) 16%,transparent),0 0 12px color-mix(in srgb,var(--chart-accent,#28dfff) 40%,transparent)!important;border-radius:17px!important}
-#app #page-dashboard .chart-panel:has(#setupChart){--chart-accent:#24e4ff}
-#app #page-dashboard .chart-panel:has(#dayChart){--chart-accent:#ffbf36}
-#app #page-dashboard .chart-panel:has(#trendChart){--chart-accent:#ef54dc}
-#app #page-dashboard .chart-panel:has(#marketChart){--chart-accent:#24e9b2}
-#app #page-dashboard .chart-panel:has(#setupChart) > h3,#app #page-dashboard .chart-panel:has(#dayChart) > h3,#app #page-dashboard .chart-panel:has(#trendChart) > h3,#app #page-dashboard .chart-panel:has(#marketChart) > h3{border-color:var(--chart-accent)!important;box-shadow:0 0 12px color-mix(in srgb,var(--chart-accent) 48%,transparent)!important;color:#fff!important;margin:0 0 12px!important}
-#app #page-dashboard .chart-panel:has(#setupChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#dayChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#trendChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#marketChart) .chart-wrap{min-width:0;position:relative}
-</style>
-
-<style id="persistent-navigation-v2">
-/* Fixed navigation: independent of document scroll. */
-#app:not(.subscription-only) .app-shell > .nav {
- position:fixed!important; top:var(--nav-top,10px)!important; left:var(--nav-left,12px)!important;
- width:var(--nav-width,220px)!important; height:auto!important; min-height:0!important;
- max-height:calc(100dvh - var(--nav-top,10px) - 10px)!important;
- overflow-y:auto!important; overflow-x:hidden!important; z-index:100!important;
- display:flex!important; flex-direction:column!important; gap:clamp(3px,.65vh,8px)!important;
- padding:8px!important; box-sizing:border-box!important; align-self:start!important;
-}
-#app:not(.subscription-only) .app-shell > .app-content {grid-column:2!important; min-width:0!important;}
-#app:not(.subscription-only) .app-shell > .nav button[data-page] {
- flex:0 0 auto!important; min-height:clamp(30px,5.1vh,49px)!important;
- padding:clamp(4px,.65vh,10px) 8px!important; margin:0!important;
-}
-#app:not(.subscription-only) .app-shell > .nav button[data-page].hidden{display:none!important}
-#app .app-shell > .nav .sidebar-trading-art{display:none!important}
-@media(max-width:900px){
- #app:not(.subscription-only) .app-shell {display:block!important; padding-top:var(--nav-reserve,210px)!important;}
- #app:not(.subscription-only) .app-shell > .nav {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;padding:5px!important;}
- #app:not(.subscription-only) .app-shell > .nav button[data-page]{font-size:11px!important;min-height:32px!important;padding:4px!important;gap:4px!important;}
- #app .app-shell > .nav button .nav-icon{width:17px!important;height:17px!important;flex:0 0 17px!important;}
- #app .app-shell > .nav button .nav-icon svg{width:16px!important;height:16px!important;}
- #app .app-shell > .nav button[data-page]:after{display:none!important;}
- #app:not(.subscription-only) .app-shell > .app-content{width:100%!important;}
-}
-@media(max-width:420px){#app:not(.subscription-only) .app-shell > .nav button[data-page]{font-size:10px!important;}}
-</style>
-<script id="persistent-navigation-position-v2">
-(function(){
- function positionNav(){
-  const app=document.getElementById('app'), shell=app&&app.querySelector('.app-shell'), nav=shell&&shell.querySelector(':scope > .nav');
-  if(!nav||app.classList.contains('hidden')||app.classList.contains('subscription-only'))return;
-  const r=shell.getBoundingClientRect(), header=document.querySelector('body > header');
-  const top=Math.max(8,Math.min(window.innerHeight-60,header?header.getBoundingClientRect().bottom+8:8));
-  const mobile=window.matchMedia('(max-width:900px)').matches;
-  const width=mobile?r.width:(parseFloat(getComputedStyle(shell).gridTemplateColumns)||220);
-  nav.style.setProperty('--nav-top',top+'px');nav.style.setProperty('--nav-left',r.left+'px');nav.style.setProperty('--nav-width',width+'px');
-  if(mobile){shell.style.setProperty('--nav-reserve',(nav.getBoundingClientRect().height+10)+'px');}
- }
- let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;positionNav();});}
- window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',schedule);
- const app=document.getElementById('app');if(app){new MutationObserver(schedule).observe(app,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});}
- schedule();
+<canvas id="jtLoginAtmosphere" aria-hidden="true"></canvas>
+<script id="jt-login-cinematic-animation">
+(()=>{
+ const canvas=document.getElementById('jtLoginAtmosphere'); if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true}); if(!ctx)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const auth=document.getElementById('authBox');
+ const syncMode=()=>document.body.classList.toggle('login-mode',!!auth&&!auth.classList.contains('hidden'));
+ syncMode(); if(auth)new MutationObserver(syncMode).observe(auth,{attributes:true,attributeFilter:['class','style']});
+ if(reduced)return;
+ let w=0,h=0,dpr=1,raf=0,start=performance.now();
+ const resize=()=>{dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};
+ addEventListener('resize',resize,{passive:true});resize();
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ const particles=Array.from({length:58},()=>({x:Math.random(),y:Math.random(),r:rand(.5,1.8),v:rand(.0007,.0022),phase:rand(0,6.28)}));
+ const candles=Array.from({length:34},(_,i)=>({x:i/33,base:rand(.40,.70),height:rand(.035,.13),up:Math.random()>.43,phase:rand(0,6.28)}));
+ function glowLine(points,color,width,blur){ctx.save();ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.stroke();ctx.restore()}
+ function draw(now){if(!document.body.classList.contains('login-mode')){raf=requestAnimationFrame(draw);return}const t=((now-start)%10000)/10000;ctx.clearRect(0,0,w,h);
+  const bg=ctx.createRadialGradient(w*.22,h*.48,0,w*.22,h*.48,Math.max(w,h)*.78);bg.addColorStop(0,'rgba(0,160,175,.15)');bg.addColorStop(.48,'rgba(18,65,112,.12)');bg.addColorStop(1,'rgba(2,8,20,.05)');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  // Perspective grid with a gentle parallax drift.
+  ctx.save();ctx.strokeStyle='rgba(67,153,190,.105)';ctx.lineWidth=1;const horizon=h*.53;
+  for(let i=0;i<17;i++){let x=(i/16)*w;ctx.beginPath();ctx.moveTo(w*.5+(x-w*.5)*.16,horizon);ctx.lineTo(x,h*1.08);ctx.stroke()}
+  for(let i=0;i<11;i++){let p=i/10;let y=horizon+(h-horizon)*p*p;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
+  // Floating glass trading panels, intentionally soft and low contrast.
+  const panel=(x,y,pw,ph,alpha)=>{ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='rgba(8,30,51,.58)';ctx.strokeStyle='rgba(66,191,207,.25)';ctx.lineWidth=1;ctx.shadowColor='rgba(0,206,220,.16)';ctx.shadowBlur=24;ctx.beginPath();ctx.roundRect(x,y,pw,ph,12);ctx.fill();ctx.stroke();ctx.restore()};
+  const scale=Math.min(w/1440,1.25);panel(w*.055,h*.22,205*scale,112*scale,.78);panel(w*.72,h*.20,220*scale,126*scale,.55);panel(w*.70,h*.72,245*scale,90*scale,.45);
+  // Left glass panel: compact account metrics.
+  ctx.save();ctx.font=`600 ${Math.max(9,10*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(157,205,225,.78)';ctx.fillText('PERFORMANCE OVERVIEW',w*.055+16*scale,h*.22+24*scale);ctx.font=`700 ${Math.max(15,20*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(69,235,177,.9)';ctx.fillText('+12.8%',w*.055+16*scale,h*.22+54*scale);ctx.font=`${Math.max(8,9*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(179,208,225,.7)';ctx.fillText('WIN RATE     68.5%     NET P&L',w*.055+16*scale,h*.22+78*scale);ctx.restore();
+  // Right panel: small journal activity bars.
+  ctx.save();ctx.font=`600 ${Math.max(9,10*scale)}px Manrope,Arial`;ctx.fillStyle='rgba(157,205,225,.76)';ctx.fillText('TRADE JOURNAL',w*.72+15*scale,h*.20+23*scale);for(let i=0;i<7;i++){let bh=(18+((i*13)%29))*scale;ctx.fillStyle=i%3===0?'rgba(46,221,164,.58)':'rgba(68,164,219,.48)';ctx.beginPath();ctx.roundRect(w*.72+(17+i*25)*scale,h*.20+91*scale-bh,11*scale,bh,3);ctx.fill()}ctx.restore();
+  // Candlesticks and a softly animated price trace.
+  const left=w*.16,right=w*.88,top=h*.29,bottom=h*.76,pts=[];
+  candles.forEach((c,i)=>{let x=left+(right-left)*c.x;let wave=Math.sin(t*6.283+c.phase)*.018+Math.sin(t*3.14159+c.phase*.7)*.012;let mid=top+(bottom-top)*(c.base+wave);let hh=c.height*h*.58;let up=c.up;ctx.save();ctx.strokeStyle=up?'rgba(44,222,164,.55)':'rgba(157,116,229,.48)';ctx.fillStyle=up?'rgba(37,205,151,.58)':'rgba(137,108,205,.52)';ctx.lineWidth=1.15;ctx.shadowColor=up?'#23d9a0':'#9275d7';ctx.shadowBlur=7;ctx.beginPath();ctx.moveTo(x,mid-hh*.9);ctx.lineTo(x,mid+hh*.9);ctx.stroke();ctx.fillRect(x-3.2*scale,up?mid-hh*.48:mid,6.4*scale,hh*.48);ctx.restore();pts.push({x,y:mid+(up?-hh*.2:hh*.2)})});
+  glowLine(pts,'rgba(60,220,192,.34)',1.3,10);
+  // Subtle particle field with a complete ten-second phase loop.
+  particles.forEach(p=>{let x=((p.x+p.v*t*10)%1)*w;let y=p.y*h+Math.sin(t*6.283+p.phase)*7;let a=.20+.28*(.5+.5*Math.sin(t*6.283+p.phase));ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(92,221,225,${a})`;ctx.shadowColor='#36cfe0';ctx.shadowBlur=8;ctx.fill()});
+  // Slow orbiting cursor beacon and soft pulse (no simulated form interaction).
+  const cx=w*(.53+.035*Math.sin(t*6.283)),cy=h*(.48+.025*Math.cos(t*6.283));let pulse=(t%1);ctx.save();ctx.strokeStyle='rgba(75,224,190,.26)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,7+pulse*20,0,Math.PI*2);ctx.stroke();ctx.fillStyle='rgba(104,239,208,.68)';ctx.shadowColor='#42e7bd';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(cx,cy,2.5,0,Math.PI*2);ctx.fill();ctx.restore();
+  // Dark vignette keeps the login card readable.
+  const vig=ctx.createRadialGradient(w*.5,h*.48,Math.min(w,h)*.18,w*.5,h*.48,Math.max(w,h)*.76);vig.addColorStop(0,'rgba(2,8,18,.02)');vig.addColorStop(1,'rgba(1,6,15,.48)');ctx.fillStyle=vig;ctx.fillRect(0,0,w,h);
+  raf=requestAnimationFrame(draw)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{start=performance.now();raf=requestAnimationFrame(draw)}});
+ raf=requestAnimationFrame(draw);
 })();
 </script>
+
 </body></html>
