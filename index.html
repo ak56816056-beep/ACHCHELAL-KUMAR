@@ -1016,6 +1016,54 @@ body.login-mode #authBox .demo-btn{width:100%;padding:8px!important;font-size:11
 @media(max-width:650px){body.login-mode>header{gap:9px!important}body.login-mode>header .brand-header{min-width:0;width:100%}body.login-mode>header #jtLanguagePicker{margin-left:0!important}body.login-mode>header #userBar{width:100%}body.login-mode #authBox .points{grid-template-columns:1fr!important}body.login-mode #authBox .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.login-mode #authBox .explore-demo{margin:0 10px 12px!important;padding:13px!important}body.login-mode #authBox .auth-form{padding:20px!important}}
 </style>
 
+
+<style id="journal-login-reference-layout-v2">
+/* Login page layout refresh based on the user's reference screenshot. */
+body.login-mode{background:#031126!important;color:#f7fbff!important}
+body.login-mode>header{position:relative;min-height:78px;padding:12px 2.5%!important;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(100deg,#06152e 0%,#071b3b 58%,#06152d 100%)!important;border-bottom:1px solid rgba(0,196,255,.45)!important}
+body.login-mode>header:after{content:'📈  Learn  •  Plan  •  Improve';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 20px;border:1px solid rgba(30,177,255,.65);border-radius:30px;background:rgba(3,20,48,.88);color:#f3f8ff;font:800 16px Outfit,Manrope,Arial,sans-serif;white-space:nowrap;letter-spacing:.2px;box-shadow:0 0 18px rgba(0,145,255,.18)}
+body.login-mode>header .brand-header{position:relative;z-index:1}
+body.login-mode #jtLanguagePicker{position:relative;z-index:2;margin-left:auto;border-color:rgba(49,173,255,.7)!important;background:rgba(4,19,43,.92)!important;border-radius:24px!important;box-shadow:0 0 14px rgba(0,145,255,.12)!important}
+body.login-mode>main{max-width:1500px!important;width:100%;padding:22px 2.2% 26px!important;min-height:calc(100vh - 78px);justify-content:flex-start!important}
+body.login-mode #authBox{width:100%;max-width:1320px!important;margin:12px auto 0!important;grid-template-columns:minmax(0,1.04fr) minmax(420px,.96fr)!important;gap:0!important;min-height:520px;padding:0!important;border:1px solid rgba(0,190,255,.72)!important;border-radius:22px!important;background:linear-gradient(120deg,rgba(3,22,49,.91),rgba(4,24,53,.86))!important;box-shadow:0 0 0 1px rgba(0,115,220,.14),0 14px 44px rgba(0,0,0,.35),0 0 24px rgba(0,172,255,.16)!important;overflow:hidden}
+body.login-mode #authBox .auth-visual{min-width:0;min-height:520px;padding:34px 34px 30px!important;justify-content:center!important;gap:26px;background:radial-gradient(ellipse at 20% 48%,rgba(0,112,255,.18),transparent 52%),linear-gradient(145deg,rgba(4,32,70,.28),rgba(2,15,37,.10))!important;border-right:1px solid rgba(44,167,255,.22)!important}
+body.login-mode #authBox .auth-visual .brand{font-size:17px;letter-spacing:1.4px;color:#f7fbff!important}
+body.login-mode #authBox .auth-visual .kicker{color:#22d8f4!important;font-size:11px;letter-spacing:2px}
+body.login-mode #authBox .auth-visual h2{font-size:clamp(36px,4vw,54px)!important;line-height:1.04!important;letter-spacing:-1.2px;margin:16px 0!important;color:#fff!important}
+body.login-mode #authBox .auth-visual h2:after{content:'';display:block;width:150px;height:5px;margin-top:16px;border-radius:9px;background:linear-gradient(90deg,#00d9ff,#0878ff,transparent);box-shadow:0 0 14px rgba(0,190,255,.6)}
+body.login-mode #authBox .auth-visual p{max-width:560px;color:#d2e6fa!important;font-size:15px;line-height:1.65!important;margin:0}
+body.login-mode #authBox .auth-visual .points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px;margin-top:26px!important;color:#f0f7ff!important;font-weight:700;font-size:13px}
+body.login-mode #authBox .auth-visual small{color:#a9c5df!important}
+body.login-mode #authBox .auth-form{align-self:center;min-width:0;margin:22px 24px!important;padding:28px 30px!important;border:1px solid rgba(0,166,255,.72)!important;border-radius:22px!important;background:linear-gradient(155deg,rgba(5,25,62,.96),rgba(3,16,43,.97))!important;box-shadow:0 0 22px rgba(0,119,255,.13),inset 0 0 24px rgba(0,91,180,.08)!important;text-align:center}
+body.login-mode #authBox .auth-form .kicker{color:#55d9ff!important;letter-spacing:2px}
+body.login-mode #authBox .auth-form h2{font-size:clamp(27px,2.5vw,36px)!important;line-height:1.1;margin:8px 0!important;color:#fff!important}
+body.login-mode #authBox .auth-form>p{font-size:12px;line-height:1.45;color:#c5d8ef!important;margin:4px 0 14px}
+body.login-mode #authBox .auth-form .field{text-align:left}
+body.login-mode #authBox .auth-form .field label{font-size:10px;color:#b7d9f7!important;margin:8px 0 5px}
+body.login-mode #authBox .auth-form input{height:42px;padding:10px 13px!important;border:1px solid #c6dcf6!important;border-radius:10px!important;background:#f5f8ff!important;color:#14233b!important;font-size:13px}
+body.login-mode #authBox .auth-actions{gap:9px;margin-top:14px!important}
+body.login-mode #authBox .auth-actions button,body.login-mode #authBox .auth-actions a{min-height:42px;padding:10px 14px!important;border-radius:10px!important;font-size:13px;font-weight:800}
+body.login-mode #authBox .auth-actions #authButton{background:linear-gradient(90deg,#08bde9,#0756ed)!important;color:white!important}
+body.login-mode #authBox .auth-actions #switchAuth{background:linear-gradient(90deg,#00c77b,#00a85f)!important;color:white!important}
+body.login-mode #authBox .auth-actions #forgotPassword{background:linear-gradient(90deg,#ff424e,#df001d)!important;color:white!important;text-decoration:none!important;padding:10px 14px!important}
+body.login-mode #authBox .auth-actions .apk-download{background:linear-gradient(90deg,#087fc0,#0757dc)!important;border:1px solid #24caff!important}
+body.login-mode #authBox .auth-form>.muted{font-size:10px!important;color:#d0e4f7!important;margin-top:12px!important}
+body.login-mode #loginWhatsAppSupport{align-self:center;margin:10px auto 0!important;padding:9px 17px!important;border-radius:22px!important;background:linear-gradient(90deg,#10d77b,#00a957)!important;color:#062b1d!important;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 0 13px rgba(0,220,120,.22)}
+body.login-mode #exploreDemo{width:100%;max-width:1320px;margin:16px auto 0!important;padding:17px 20px!important;display:grid;grid-template-columns:minmax(230px,.9fr) minmax(0,2.1fr);align-items:center;gap:18px;border:1.5px solid #08c8ff!important;border-radius:19px!important;background:linear-gradient(110deg,rgba(3,23,54,.96),rgba(4,18,44,.96))!important;box-shadow:0 0 20px rgba(0,160,255,.15)!important}
+body.login-mode #exploreDemo .demo-heading{margin:0!important}
+body.login-mode #exploreDemo .demo-heading h2{font-size:25px!important;margin:0 0 5px!important;color:#fff!important}
+body.login-mode #exploreDemo .demo-heading p{font-size:11px!important;margin:0!important;color:#c7def4!important}
+body.login-mode #exploreDemo .demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important;margin:0!important}
+body.login-mode #exploreDemo .demo-card{min-width:0;min-height:80px;padding:11px 8px!important;border:1px solid rgba(0,176,255,.65)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(8,45,88,.9),rgba(4,23,53,.95))!important;box-shadow:0 0 12px rgba(0,120,255,.10)!important;text-align:center}
+body.login-mode #exploreDemo .demo-card-top{justify-content:center;gap:7px!important;margin:0!important}
+body.login-mode #exploreDemo .demo-icon{font-size:25px!important;color:#21d4ff!important}
+body.login-mode #exploreDemo .demo-card h3{font-size:12px!important;margin:0!important;color:#f4f9ff!important}
+body.login-mode #exploreDemo .demo-card p{display:none!important}
+@media(max-width:1050px){body.login-mode>header:after{position:static;transform:none;margin-left:auto;margin-right:8px;font-size:13px;padding:8px 12px}body.login-mode #authBox{grid-template-columns:minmax(0,1fr) minmax(360px,.95fr)!important}body.login-mode #exploreDemo{grid-template-columns:1fr}.auth-visual{padding:28px!important}}
+@media(max-width:760px){body.login-mode>header{align-items:center!important;min-height:70px;padding:10px 14px!important}body.login-mode>header:after{display:none}body.login-mode>main{padding:12px!important}body.login-mode #authBox{grid-template-columns:1fr!important;margin:8px auto 0!important}body.login-mode #authBox .auth-visual{min-height:auto;padding:25px 22px!important;gap:18px}body.login-mode #authBox .auth-visual h2{font-size:36px!important}body.login-mode #authBox .auth-visual .points{grid-template-columns:1fr 1fr;gap:12px;font-size:12px}body.login-mode #authBox .auth-form{margin:12px!important;padding:22px 18px!important}body.login-mode #exploreDemo{padding:14px!important;grid-template-columns:1fr!important}body.login-mode #exploreDemo .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){body.login-mode #authBox .auth-visual .points{grid-template-columns:1fr}body.login-mode #exploreDemo .demo-grid{grid-template-columns:1fr 1fr!important}}
+</style>
+
 </head>
 <body>
 <header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div id="jtLanguagePicker" aria-label="Language selection"><span>🌐 Language</span><select id="jtLanguageSelect"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
