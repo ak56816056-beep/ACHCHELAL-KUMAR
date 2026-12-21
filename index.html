@@ -1329,7 +1329,27 @@ header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
 <div class="app-shell"><aside class="nav"><button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></span><span class="nav-label">Dashboard</span></button><button data-page="entry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="nav-label">New Trade Entry</span></button><button data-page="journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Trading Journal</span></button><button data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg></span><span class="nav-label">Trading Calendar</span></button><button data-page="notebook"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span><span class="nav-label">Auto Trading Plan</span></button><button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="nav-label">Setup & Day Reports</span></button><button data-page="rules"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM8 12l2.5 2.5L16 9"/></svg></span><span class="nav-label">Trading Rules</span></button><button data-page="mistakes"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3zM12 9v5M12 17.5v.2"/></svg></span><span class="nav-label">Mistake Tracker</span></button><button data-page="setups"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19 13.5l2-1.5-2-1.5-.7-2.1.8-2.4-2.4-1.2-2.1.8L12 3l-2.6 2.6-2.1-.8-2.4 1.2.8 2.4L5 10.5 3 12l2 1.5.7 2.1-.8 2.4 2.4 1.2 2.1-.8L12 21l2.6-2.6 2.1.8 2.4-1.2-.8-2.4z"/></svg></span><span class="nav-label">My Setups</span></button><button data-page="subscription"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="nav-label">Subscription</span></button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12h6M12 9v6"/></svg></span><span class="nav-label">Admin Panel</span><span id="adminNavBadge" class="admin-nav-badge hidden">0</span></button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>♉</span><span>♟</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">⌁　⌁　◎</div></div></aside><div class="app-content">
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
 <div class="cards"><div class="metric"><p><span class="metric-emoji">▥</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">♛</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">×</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">◎</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">₹</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">⬡</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
-<div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide"><h3>Daily P&amp;L Trend</h3><p>Daily net result based on saved trades</p><div class="trend-scroll-wrap" id="trendScrollWrap"><div class="trend-chart-inner" id="trendChartInner"><div class="trend-y-axis" id="trendYAxis" aria-hidden="true"></div><canvas id="trendChart"></canvas></div></div></div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div><div class="chart-panel market-summary-card"><h3>Market Summary</h3><p>Har market ka total net P&amp;L aur trades ki sankhya.</p><div id="marketSummary" class="market-summary-list"></div></div></div>
+<div class="chart-grid"><div class="chart-panel"><h3>Setup-wise Performance</h3><p>Net profit / loss by trading setup</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Day-wise Performance</h3><p>Which weekday gives the highest net P&amp;L</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide daily-pnl-panel">
+<div class="daily-pnl-heading">
+  <h3 class="daily-pnl-title"><span class="daily-pnl-icon" aria-hidden="true">↗</span> DAILY P&amp;L TREND</h3>
+  <div class="daily-pnl-controls" aria-label="Daily P and L date range">
+    <div class="daily-pnl-ranges">
+      <button type="button" class="daily-pnl-range active" data-trend-range="7">7D</button>
+      <button type="button" class="daily-pnl-range" data-trend-range="30">30D</button>
+      <button type="button" class="daily-pnl-range" data-trend-range="90">90D</button>
+      <button type="button" class="daily-pnl-range" data-trend-range="365">1Y</button>
+    </div>
+    <button type="button" id="trendDateToggle" class="daily-pnl-date" aria-expanded="false"><span aria-hidden="true">▦</span><span id="trendDateLabel">Date range</span><span aria-hidden="true">⌄</span></button>
+    <div id="trendCustomDates" class="daily-pnl-custom-dates hidden">
+      <label>From <input type="date" id="trendFromDate"></label>
+      <label>To <input type="date" id="trendToDate"></label>
+      <button type="button" id="trendApplyDates">Apply</button>
+    </div>
+  </div>
+</div>
+<p class="daily-pnl-subtitle">Daily net result based on saved trades</p>
+<div class="trend-scroll-wrap" id="trendScrollWrap"><div class="trend-chart-inner" id="trendChartInner"><div class="trend-y-axis" id="trendYAxis" aria-hidden="true"></div><canvas id="trendChart"></canvas></div></div>
+</div><div class="chart-panel"><h3>Market Comparison</h3><p>Indian Market, Bitcoin and Gold performance</p><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div><div class="chart-panel"><h3>Monthly P&amp;L Report</h3><p>Month-wise net profit / loss from your saved trades</p><div class="chart-wrap"><canvas id="monthlyPnlChart"></canvas></div><div id="selectedMonthSummary" class="month-summary"></div></div><div class="chart-panel market-summary-card"><h3>Market Summary</h3><p>Har market ka total net P&amp;L aur trades ki sankhya.</p><div id="marketSummary" class="market-summary-list"></div></div></div>
 </section>
 <section id="page-calendar" class="page"><div class="topline"><div><div class="kicker">DAILY TRADE HISTORY</div><h2>Trading Calendar</h2><p class="muted">Kisi bhi date par click karke us din ke sabhi trades, setups aur final net result dekhein.</p></div></div><div class="panel trade-calendar-panel"><div class="topline"><div><h3>Trading Calendar · Daily Overall P&amp;L</h3><p class="muted">Kisi bhi date par click karke us din ke sabhi trades aur final net result dekhein.</p></div></div><div class="cal-toolbar"><div class="cal-nav"><button type="button" id="calPrev">←</button><span class="cal-title" id="calPeriodTitle"></span><button type="button" id="calNext">→</button></div><div class="cal-mode"><select id="calJumpMonth" aria-label="Choose month" style="width:auto;min-width:125px;padding:8px"></select><select id="calJumpYear" aria-label="Choose year" style="width:auto;min-width:95px;padding:8px"></select><button type="button" id="calJumpGo" class="secondary">Go</button><button type="button" id="calMonthly" class="active">Monthly</button><button type="button" id="calYearly">Yearly</button></div></div><div id="tradeCalendar"></div><div id="calendarDayDetail" class="cal-detail"></div></div>
 </section>
@@ -1450,28 +1470,62 @@ const journalNeonCharts = {id:'journalNeonCharts', beforeDatasetsDraw(chart){
 }};
 // Daily realized P&L candles: each day starts at zero; wick shows the
 // highest and lowest cumulative realized P&L after closed trades.
+let trendRangeDays=7,trendCustomRange=null,trendSourceList=[],trendSourceDates=[];
+function trendDateObj(v){const p=String(v||'').split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):new Date(NaN);}
+function trendDateText(v){const d=trendDateObj(v);return Number.isNaN(d.getTime())?String(v||''):d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function updateTrendDateLabel(from,to){
+ const el=$('trendDateLabel');if(el)el.textContent=(from&&to)?`${trendDateText(from)} – ${trendDateText(to)}`:'Date range';
+}
+function drawDailyPnl(){
+ const list=trendSourceList,allDates=trendSourceDates;
+ let dates=allDates.slice();
+ if(trendCustomRange&&trendCustomRange.from&&trendCustomRange.to){
+  dates=dates.filter(d=>d>=trendCustomRange.from&&d<=trendCustomRange.to);
+  updateTrendDateLabel(trendCustomRange.from,trendCustomRange.to);
+ }else if(dates.length){
+  const last=trendDateObj(dates[dates.length-1]),first=new Date(last);
+  first.setDate(first.getDate()-(trendRangeDays-1));
+  const from=`${first.getFullYear()}-${String(first.getMonth()+1).padStart(2,'0')}-${String(first.getDate()).padStart(2,'0')}`;
+  dates=dates.filter(d=>d>=from&&d<=allDates[allDates.length-1]);
+  updateTrendDateLabel(dates[0]||from,allDates[allDates.length-1]);
+ }
+ dailyPnlCandles(list,dates);
+}
 function dailyPnlCandles(list,dates){
  if(!window.Chart)return; const el=$('trendChart'),wrap=$('trendScrollWrap'),inner=$('trendChartInner'),axis=$('trendYAxis'); if(!el||!wrap||!inner||!axis)return;
  if(chartRefs.trendChart){chartRefs.trendChart.destroy();chartRefs.trendChart=null;}
- // One bar per calendar date. Multiple trades on the same date are combined.
- const grouped=new Map(); list.forEach((t,i)=>{const d=t.trade_date||'Unknown';if(!grouped.has(d))grouped.set(d,[]);grouped.get(d).push({t,i});});
+ // Aggregate every saved trade by calendar date; one crisp bar per date.
+ const grouped=new Map();list.forEach((t,i)=>{const d=t.trade_date||'Unknown';if(!grouped.has(d))grouped.set(d,[]);grouped.get(d).push({t,i});});
  const candles=dates.map(d=>{let close=0,high=0,low=0;const rows=grouped.get(d)||[];rows.sort((a,b)=>String(a.t.exit_time||a.t.entry_time||'').localeCompare(String(b.t.exit_time||b.t.entry_time||''))||a.i-b.i);rows.forEach(({t})=>{const v=pnl(t);if(Number.isFinite(v)){close+=v;high=Math.max(high,close);low=Math.min(low,close);}});return {open:0,high,low,close,count:rows.length};});
- const up='#00ffae',down='#ff315f',axisWidth=76,chartHeight=285;
+ const up='#08E6A5',down='#FF456B',axisWidth=64,chartHeight=285;
  const available=Math.max(320,wrap.clientWidth||el.parentElement.clientWidth||600);
  const perBar=dates.length>35?34:dates.length>18?38:42;
  const chartWidth=Math.max(available,Math.max(1,dates.length)*perBar+axisWidth+20);
  const plotWidth=Math.max(240,chartWidth-axisWidth);
  inner.style.width=chartWidth+'px';inner.style.minWidth=chartWidth+'px';inner.style.height=chartHeight+'px';inner.style.display='flex';inner.style.alignItems='stretch';
- axis.style.width=axisWidth+'px';axis.style.minWidth=axisWidth+'px';axis.style.height=chartHeight+'px';axis.style.position='sticky';axis.style.left='0';axis.style.flex='0 0 '+axisWidth+'px';axis.style.zIndex='5';axis.style.background='linear-gradient(180deg,#0a2034,#07182a)';axis.style.borderRight='1px solid rgba(160,180,205,.18)';axis.style.boxSizing='border-box';axis.style.pointerEvents='none';axis.innerHTML='';
+ axis.style.width=axisWidth+'px';axis.style.minWidth=axisWidth+'px';axis.style.height=chartHeight+'px';axis.style.position='sticky';axis.style.left='0';axis.style.flex='0 0 '+axisWidth+'px';axis.style.zIndex='5';axis.style.background='linear-gradient(180deg,#071b31,#06162a)';axis.style.borderRight='1px solid rgba(86,145,190,.28)';axis.style.boxSizing='border-box';axis.style.pointerEvents='none';axis.innerHTML='';
  el.style.width=plotWidth+'px';el.style.minWidth=plotWidth+'px';el.style.height=chartHeight+'px';el.style.display='block';el.style.flex='0 0 '+plotWidth+'px';
- const wick={id:'dailyPnlWicks',afterDatasetsDraw(c){const ctx=c.ctx,y=c.scales.y;const meta=c.getDatasetMeta(0);ctx.save();meta.data.forEach((bar,i)=>{const v=candles[i];if(!v)return;ctx.strokeStyle=v.close>=0?up:down;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bar.x,y.getPixelForValue(v.high));ctx.lineTo(bar.x,y.getPixelForValue(v.low));ctx.stroke();});ctx.restore();}};
- chartRefs.trendChart=new Chart(el,{type:'bar',data:{labels:dates,datasets:[{label:'Daily realized P&L',data:candles.map(v=>[Math.min(v.open,v.close),Math.max(v.open,v.close)]),backgroundColor:candles.map(v=>v.close>=0?'#08DFA5':'#FF456B'),borderColor:candles.map(v=>v.close>=0?'#00B982':'#D92F55'),borderWidth:1.25,borderRadius:1,maxBarThickness:23,categoryPercentage:.78,barPercentage:.86}]},plugins:[wick],options:{responsive:false,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const v=candles[c.dataIndex];return ['Daily P&L: '+money(v.close),'Intraday high: '+money(v.high),'Intraday low: '+money(v.low),'Trades: '+v.count];}}}},scales:{x:{offset:true,ticks:{color:'#d5e4f5',autoSkip:false,maxRotation:0,minRotation:0,font:{size:10}},grid:{color:'rgba(160,180,205,.12)'}},y:{min:Math.min(0,...candles.map(v=>v.low)),max:Math.max(0,...candles.map(v=>v.high))||undefined,ticks:{display:false,callback:v=>'₹'+Number(v).toLocaleString('en-IN')},border:{display:false},grid:{color:'rgba(160,180,205,.12)'}}}}});
- // Keep the price scale in a fixed left rail while the date bars scroll horizontally.
+ chartRefs.trendChart=new Chart(el,{type:'bar',data:{labels:dates,datasets:[{label:'Daily net P&L',data:candles.map(v=>[Math.min(0,v.close),Math.max(0,v.close)]),backgroundColor:candles.map(v=>v.close>=0?'#08E6A5':'#FF456B'),borderColor:candles.map(v=>v.close>=0?'#00C88E':'#E83259'),borderWidth:1,borderRadius:2,borderSkipped:false,maxBarThickness:23,categoryPercentage:.76,barPercentage:.82}]},options:{responsive:false,maintainAspectRatio:false,animation:false,layout:{padding:{top:8,right:8,bottom:2,left:0}},plugins:{legend:{display:false},tooltip:{displayColors:false,backgroundColor:'#07182b',borderColor:'#16d8c0',borderWidth:1,titleColor:'#fff',bodyColor:'#d7e7f5',callbacks:{label:c=>{const v=candles[c.dataIndex];return ['Daily P&L: '+money(v.close),'Intraday high: '+money(v.high),'Intraday low: '+money(v.low),'Trades: '+v.count];}}}},scales:{x:{offset:true,ticks:{color:'#d5e4f5',autoSkip:true,maxTicksLimit:Math.max(5,Math.floor(plotWidth/48)),maxRotation:0,minRotation:0,font:{size:10,weight:'500'},callback:(v,i,ticks)=>{const raw=dates[i]||'';return raw.length>=10?raw.slice(5).replace('-','-'):raw;}},grid:{color:'rgba(95,145,185,.16)',drawTicks:false},border:{color:'rgba(113,163,200,.32)'}},y:{min:Math.min(0,...candles.map(v=>v.low)),max:Math.max(0,...candles.map(v=>v.high))||undefined,ticks:{display:false,callback:v=>'₹'+Number(v).toLocaleString('en-IN')},border:{display:false},grid:{color:'rgba(95,145,185,.19)',drawTicks:false}}}}});
  const y=chartRefs.trendChart.scales.y;
  const ticks=(y.ticks||[]).map(t=>({value:t.value,label:'₹'+Number(t.value).toLocaleString('en-IN'),top:y.getPixelForValue(t.value)}));
- axis.innerHTML=ticks.map(t=>`<span style="position:absolute;right:7px;top:${Math.max(0,Math.min(chartHeight-16,t.top-8))}px;white-space:nowrap;color:#f0d9ff;font-size:10px;line-height:16px;text-align:right">${t.label}</span>`).join('');
- // Keep the fixed price scale visible; users can scroll the dates and bars independently.
+ axis.innerHTML=ticks.map(t=>`<span style="position:absolute;right:7px;top:${Math.max(0,Math.min(chartHeight-16,t.top-8))}px;white-space:nowrap;color:#e8f1ff;font-size:10px;font-weight:600;line-height:16px;text-align:right">${t.label}</span>`).join('');
  requestAnimationFrame(()=>{wrap.scrollLeft=0;});
+}
+function initDailyPnlControls(){
+ document.querySelectorAll('.daily-pnl-range').forEach(btn=>btn.addEventListener('click',()=>{
+  trendRangeDays=Number(btn.dataset.trendRange)||7;trendCustomRange=null;
+  document.querySelectorAll('.daily-pnl-range').forEach(b=>b.classList.toggle('active',b===btn));
+  drawDailyPnl();
+ }));
+ const toggle=$('trendDateToggle'),box=$('trendCustomDates');
+ if(toggle&&box)toggle.addEventListener('click',()=>{box.classList.toggle('hidden');toggle.setAttribute('aria-expanded',String(!box.classList.contains('hidden')));});
+ const apply=$('trendApplyDates');
+ if(apply)apply.addEventListener('click',()=>{
+  const from=$('trendFromDate')?.value,to=$('trendToDate')?.value;
+  if(!from||!to||from>to){alert('Please select a valid date range.');return;}
+  trendCustomRange={from,to};document.querySelectorAll('.daily-pnl-range').forEach(b=>b.classList.remove('active'));
+  box?.classList.add('hidden');toggle?.setAttribute('aria-expanded','false');drawDailyPnl();
+ });
 }
 function chart(id,type,labels,data,label='Net P&L',horizontal=false){if(!window.Chart)return;const el=$(id);if(!el)return;if(chartRefs[id])chartRefs[id].destroy();const isLine=type==='line',isPercent=String(label).includes('%');chartRefs[id]=new Chart(el,{plugins:[journalNeonCharts],type,data:{labels,datasets:[{label,data,backgroundColor:isLine?'rgba(33,197,139,.18)':data.map((v,i)=>v<0?'rgba(255,98,109,.9)':['rgba(33,197,139,.9)','rgba(98,168,255,.9)','rgba(167,139,250,.9)','rgba(245,158,11,.9)','rgba(45,212,191,.9)','rgba(244,114,182,.9)'][i%6]),borderColor:isLine?'#21c58b':data.map(v=>v>=0?'#21c58b':'#ff626d'),borderWidth:2,borderRadius:7,fill:isLine,tension:.35,pointRadius:isLine?3:0}]},options:{indexAxis:horizontal?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+(isPercent?Number(c.raw).toFixed(1)+'%':money(c.raw))}}},scales:{x:{type:'category',ticks:{color:'#d5e4f5',autoSkip:true,maxRotation:0,callback:function(value){return horizontal?'₹'+Number(this.getLabelForValue(value)).toLocaleString('en-IN'):this.getLabelForValue(value)}},grid:{color:'rgba(160,180,205,.12)'}},y:{beginAtZero:true,ticks:{color:'#f0d9ff',font:{weight:'700',size:11},callback:function(value){return horizontal?labels[value]??value:(isPercent?Number(value).toFixed(0)+'%':'₹'+Number(value).toLocaleString('en-IN'))}},grid:{color:'rgba(160,180,205,.08)'}}}}})}
 let calendarDate=new Date();calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);let calendarMode='month',calendarSelectedDate=localISODate();
@@ -1481,7 +1535,7 @@ $('calJumpGo').addEventListener('click',()=>{const y=Number($('calJumpYear').val
 function renderDashboard(){populateDashboardMonths();const a=currentTrades(),wins=a.filter(t=>pnl(t)>0).length,losses=a.filter(t=>pnl(t)<0).length,net=a.reduce((s,t)=>s+pnl(t),0);$('total').textContent=a.length;$('wins').textContent=wins;$('losses').textContent=losses;$('rate').textContent=(a.length?wins/a.length*100:0).toFixed(1)+'%';$('netPnl').textContent=money(net);$('netPnl').className=net>=0?'green':'red';const disciplineTrades=a.filter(t=>{const r=getReview(t.id);return r&&Object.keys(r).length>0&&(r.discipline!==undefined||GOOD_RULES().length||WRONG_RULES().length||MISTAKE_RULES().length)});const avgDiscipline=disciplineTrades.length?disciplineTrades.reduce((sum,t)=>sum+disciplineFromData(getReview(t.id)),0)/disciplineTrades.length:null;if($('dashboardDiscipline'))$('dashboardDiscipline').textContent=avgDiscipline===null?'—':avgDiscipline.toFixed(1)+'%';
 const setups={};a.forEach(t=>{const k=t.setup||'Unknown';setups[k]=(setups[k]||0)+pnl(t)});const se=Object.entries(setups).sort((x,y)=>y[1]-x[1]);chart('setupChart','bar',se.map(x=>x[0]),se.map(x=>x[1]),'Net P&L',false);
 const order=['Monday','Tuesday','Wednesday','Thursday','Friday'],days={};a.forEach(t=>{const d=dayName(t);days[d]=(days[d]||0)+pnl(t)});chart('dayChart','bar',order,order.map(d=>days[d]||0));
-const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateMap[d]||0)+pnl(t)});const dates=Object.keys(dateMap).sort();dailyPnlCandles(a,dates);
+const dateMap={};a.forEach(t=>{const d=t.trade_date||'Unknown';dateMap[d]=(dateMap[d]||0)+pnl(t)});const dates=Object.keys(dateMap).sort();trendSourceList=a.slice();trendSourceDates=dates.slice();drawDailyPnl();
 const ms=['INDIAN','BITCOIN','GOLD'],mv=ms.map(m=>a.filter(t=>market(t)===m).reduce((s,t)=>s+pnl(t),0));chart('marketChart','bar',['Indian Market','Bitcoin','Gold'],mv);
 const monthly={};a.forEach(t=>{const k=String(t.trade_date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(k))monthly[k]=(monthly[k]||0)+pnl(t)});const mkeys=Object.keys(monthly).sort();chart('monthlyPnlChart','bar',mkeys.map(k=>new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})),mkeys.map(k=>monthly[k]),'Monthly Net P&L');const selected=$('dashMonth').value,selectedTrades=a,selectedNet=selectedTrades.reduce((sum,t)=>sum+pnl(t),0),monthLabel=selected==='ALL'?'All available data':`Last ${selected} month${selected==='1'?'':'s'}`;$('selectedMonthSummary').innerHTML=`<div><strong>${esc(monthLabel)}</strong> · ${selectedTrades.length} trades · <b class=\"${selectedNet>=0?'green':'red'}\">${money(selectedNet)}</b></div><div style=\"margin-top:4px\">Winning: ${selectedTrades.filter(t=>pnl(t)>0).length} · Losing: ${selectedTrades.filter(t=>pnl(t)<0).length}</div>`;
 $('marketSummary').innerHTML=ms.map(m=>{const list=a.filter(t=>market(t)===m),v=list.reduce((s,t)=>s+pnl(t),0);return `<div class="statline"><span>${marketBadge({market_category:m})}</span><b class="${v>=0?'green':'red'}">${money(v)} · ${list.length} trades</b></div>`}).join('');const recent=[...a].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||'')).slice(0,5);const recentEl=$('recentSummary');if(recentEl)recentEl.innerHTML=recent.length?recent.map(t=>`<div class="statline"><span>${esc(t.trade_date)} · ${setupBadge(t.setup)}</span><b class="${pnl(t)>=0?'green':'red'}">${money(pnl(t))}</b></div>`).join(''):'<p class="muted">No trades yet.</p>';renderTradeCalendar(a)}
@@ -2632,6 +2686,40 @@ body.login-screen #authBox #authMessage.notice *{color:#ffffff!important;-webkit
 #app #page-dashboard .chart-panel:has(#setupChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#dayChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#trendChart) .chart-wrap,#app #page-dashboard .chart-panel:has(#marketChart) .chart-wrap{min-width:0;position:relative}
 </style>
 
+
+<style id="daily-pnl-professional-reference-style">
+#app #page-dashboard .daily-pnl-panel{padding:16px 16px 13px!important;background:linear-gradient(145deg,#071b31 0%,#06162a 100%)!important;border:1px solid rgba(30,222,220,.55)!important;border-radius:20px!important;box-shadow:inset 0 0 18px rgba(0,202,220,.08),0 0 15px rgba(29,222,220,.12)!important;overflow:visible!important}
+#app #page-dashboard .daily-pnl-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#app #page-dashboard .daily-pnl-title{display:inline-flex;align-items:center;gap:10px;margin:0!important;padding:8px 14px!important;border:2px solid #20d8d0!important;border-right-color:#c13df1!important;border-radius:13px!important;background:linear-gradient(100deg,rgba(0,221,192,.18),rgba(146,52,236,.16))!important;box-shadow:0 0 8px rgba(0,225,207,.55),inset 0 0 9px rgba(0,225,207,.12),3px 0 10px rgba(205,49,255,.4)!important;color:#fff!important;font-size:clamp(15px,1.7vw,21px)!important;font-weight:850!important;letter-spacing:.2px!important;white-space:nowrap}
+#app #page-dashboard .daily-pnl-icon{font-size:24px;line-height:1;color:#00efaa;text-shadow:0 0 8px rgba(0,239,170,.4)}
+#app #page-dashboard .daily-pnl-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;position:relative}
+#app #page-dashboard .daily-pnl-ranges{display:flex;align-items:center;gap:0;padding:3px;border:1px solid rgba(42,128,184,.6);border-radius:999px;background:#06152a;box-shadow:inset 0 0 8px rgba(0,0,0,.3)}
+#app #page-dashboard .daily-pnl-range{min-width:42px;padding:6px 10px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#d8e6f5!important;font-size:12px!important;font-weight:750!important;box-shadow:none!important}
+#app #page-dashboard .daily-pnl-range.active{background:linear-gradient(135deg,#00e9a5,#00c987)!important;color:#04251f!important;box-shadow:0 0 12px rgba(0,235,165,.35)!important}
+#app #page-dashboard .daily-pnl-date{display:flex;align-items:center;gap:8px;padding:7px 12px!important;border:1px solid #a83ee8!important;border-radius:999px!important;background:#07162d!important;color:#f1f6ff!important;font-size:11px!important;font-weight:650!important;box-shadow:0 0 8px rgba(182,61,235,.28)!important}
+#app #page-dashboard .daily-pnl-subtitle{margin:8px 0 12px 8px!important;color:#b7c9dc!important;font-size:12px!important}
+#app #page-dashboard #trendScrollWrap{height:305px!important;overflow-x:auto!important;overflow-y:hidden!important;border:1px solid rgba(48,147,192,.28)!important;border-radius:9px!important;background:linear-gradient(180deg,#071a30,#06162a)!important;scrollbar-width:thin!important;scrollbar-color:#13c9b7 #10233a!important}
+#app #page-dashboard #trendScrollWrap::-webkit-scrollbar{height:9px!important}
+#app #page-dashboard #trendScrollWrap::-webkit-scrollbar-track{background:#10233a!important;border-radius:9px!important}
+#app #page-dashboard #trendScrollWrap::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#00d9b5,#0ab7aa)!important;border-radius:9px!important}
+#app #page-dashboard #trendChart{filter:none!important;box-shadow:none!important}
+#app #page-dashboard .daily-pnl-custom-dates{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:flex;align-items:end;gap:8px;padding:10px;background:#081b30;border:1px solid #a83ee8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#app #page-dashboard .daily-pnl-custom-dates.hidden{display:none!important}
+#app #page-dashboard .daily-pnl-custom-dates label{display:grid;gap:4px;color:#d9e7f5;font-size:10px}
+#app #page-dashboard .daily-pnl-custom-dates input{width:132px;padding:6px;background:#0c2741;color:#fff;border:1px solid #31536d;border-radius:6px}
+#app #page-dashboard .daily-pnl-custom-dates button{padding:7px 12px!important;font-size:11px!important}
+@media(max-width:700px){
+ #app #page-dashboard .daily-pnl-panel{padding:12px 10px!important}
+ #app #page-dashboard .daily-pnl-heading{align-items:flex-start}
+ #app #page-dashboard .daily-pnl-controls{width:100%;justify-content:space-between;gap:6px}
+ #app #page-dashboard .daily-pnl-range{min-width:36px;padding:6px 8px!important}
+ #app #page-dashboard .daily-pnl-date{font-size:10px!important;padding:6px 8px!important}
+ #app #page-dashboard #trendScrollWrap{height:285px!important}
+}
+</style>
+<script id="daily-pnl-controls-init">
+document.addEventListener('DOMContentLoaded',function(){if(typeof initDailyPnlControls==='function')initDailyPnlControls();});
+</script>
 <style id="persistent-navigation-v2">
 /* Fixed navigation: independent of document scroll. */
 #app:not(.subscription-only) .app-shell > .nav {
