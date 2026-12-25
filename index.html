@@ -1488,6 +1488,9 @@ header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
 
 <section id="app" class="hidden">
 <div class="app-shell"><aside class="nav" id="jtMainNav" aria-label="Main menu"><button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></span><span class="nav-label">Dashboard</span></button><button data-page="entry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="nav-label">New Trade Entry</span></button><button data-page="journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Trading Journal</span></button><button data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg></span><span class="nav-label">Trading Calendar</span></button><button data-page="notebook"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span><span class="nav-label">Auto Trade Plan</span></button><button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="nav-label">Setup & Day Reports</span></button><button data-page="rules"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM8 12l2.5 2.5L16 9"/></svg></span><span class="nav-label">Trading Rules</span></button><button data-page="mistakes"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3zM12 9v5M12 17.5v.2"/></svg></span><span class="nav-label">Mistake Tracker</span></button><button data-page="setups"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19 13.5l2-1.5-2-1.5-.7-2.1.8-2.4-2.4-1.2-2.1.8L12 3l-2.6 2.6-2.1-.8-2.4 1.2.8 2.4L5 10.5 3 12l2 1.5.7 2.1-.8 2.4 2.4 1.2 2.1-.8L12 21l2.6-2.6 2.1.8 2.4-1.2-.8-2.4z"/></svg></span><span class="nav-label">My Setups</span></button><button data-page="social"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg></span><span class="nav-label">Social Links</span></button><button data-page="subscription"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="nav-label">Subscription</span></button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12h6M12 9v6"/></svg></span><span class="nav-label">Admin Panel</span><span id="adminNavBadge" class="admin-nav-badge hidden">0</span></button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>♉</span><span>♟</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">⌁　⌁　◎</div></div></aside><div class="app-content">
+<div id="ownerAdminShortcut" hidden style="display:none;padding:10px 0">
+<button type="button" id="openOwnerAdmin" style="background:#173e68;color:white;border:1px solid #35c7e8;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:700">🛡 Admin Panel</button>
+</div>
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
 <div class="cards"><div class="metric"><p><span class="metric-emoji">▥</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">♛</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">×</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">◎</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">₹</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">⬡</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
 <div class="chart-grid"><div class="chart-panel"><h3>Setup Win Rate</h3><p>Net profit / loss by setup · Tap a bar for profit, loss and win rate</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Daily Win Rate</h3><p>Weekday net profit / loss · Tap a bar for profit, loss and win rate</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide daily-pnl-panel">
@@ -2038,7 +2041,7 @@ $('exportBtn').onclick=()=>{if(!window.XLSX){alert('Excel library load nahi hui.
 const ADMIN_EMAIL='ak56816056@gmail.com',PAYMENT_UPI_ID='achchelal.kumar79@kotak';
 const SUBSCRIPTION_PLANS={monthly:{name:'Monthly',amount:199,days:30},quarterly:{name:'Quarterly',amount:597,days:90},yearly:{name:'Yearly',amount:2388,days:365}};
 let selectedPaymentPlan=null,isSiteAdmin=false,subscriptionActive=false,appliedCoupon=null;
-function isAdminUser(){return String(currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;}
+function isAdminUser(){return String(currentUser?.email||'').trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase();}
 function discountedAmount(){if(!selectedPaymentPlan)return 0;return Math.max(0,Math.round(selectedPaymentPlan.amount*(1-(appliedCoupon?.discount_percent||0)/100)));}
 function refreshPaymentQr(){if(!selectedPaymentPlan)return;const p=selectedPaymentPlan,amount=discountedAmount();$('payPlanTitle').textContent=`${p.name} Plan — ₹${amount}`;$('payPlanInfo').textContent=`${p.days} days access · Original ₹${p.amount}${appliedCoupon?` · ${appliedCoupon.discount_percent}% OFF · Pay ₹${amount}`:` · Pay ₹${amount}`}`;$('paymentQr').innerHTML='';const intent=`upi://pay?pa=${encodeURIComponent(PAYMENT_UPI_ID)}&pn=${encodeURIComponent('THE JOURNAL TRADE')}&am=${amount}&cu=INR&tn=${encodeURIComponent('THE JOURNAL TRADE '+p.name)}`;if(window.QRCode)new QRCode($('paymentQr'),{text:intent,width:210,height:210});$('couponPriceInfo').textContent=appliedCoupon?`Original: ₹${p.amount} | Discount: ${appliedCoupon.discount_percent}% | Payable: ₹${amount}`:`Plan amount: ₹${p.amount}`;}
 function choosePaymentPlan(code){const p=SUBSCRIPTION_PLANS[code];if(!p)return;selectedPaymentPlan={code,...p};appliedCoupon=null;$('couponCodeInput').value='';$('couponMessage').textContent='';refreshPaymentQr();$('paymentSubmitForm').dataset.plan=code;}
@@ -3098,4 +3101,30 @@ header{position:relative!important;padding-right:76px!important}
 })();
 </script>
 
+
+<script id="owner-admin-shortcut-fix">
+(function(){
+ function sync(){
+  const box=document.getElementById('ownerAdminShortcut');
+  const app=document.getElementById('app');
+  if(!box||!app)return;
+  const owner=typeof isAdminUser==='function' && isAdminUser() && !app.classList.contains('hidden');
+  box.hidden=!owner;box.style.display=owner?'block':'none';
+ }
+ function init(){
+  const app=document.getElementById('app');
+  const button=document.getElementById('openOwnerAdmin');
+  if(!app||!button)return;
+  button.addEventListener('click',function(){
+   if(typeof isAdminUser==='function'&&isAdminUser()){
+    page('admin');
+    document.getElementById('page-admin')?.scrollIntoView({block:'start'});
+   }
+  });
+  new MutationObserver(sync).observe(app,{attributes:true,attributeFilter:['class']});
+  sync();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body></html>
