@@ -3077,13 +3077,21 @@ header{position:relative!important;padding-right:76px!important}
 <script id="social-links-feature">
 (()=>{
  const $id=id=>document.getElementById(id);
- const icons={YouTube:'▶️',Instagram:'📸',Telegram:'✈️',Facebook:'f',WhatsApp:'💬',Website:'🌐'};
+ const icons={YouTube:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 34" width="30" height="22" role="img" aria-label="YouTube"><path fill="#FF0000" d="M46.9 5.3a6 6 0 0 0-4.2-4.2C39 0 24 0 24 0S9 0 5.3 1.1a6 6 0 0 0-4.2 4.2C0 9 0 17 0 17s0 8 1.1 11.7a6 6 0 0 0 4.2 4.2C9 34 24 34 24 34s15 0 18.7-1.1a6 6 0 0 0 4.2-4.2C48 25 48 17 48 17s0-8-1.1-11.7Z"/><path fill="white" d="M19 9v16l14-8z"/></svg>',Instagram:'📸',Telegram:'✈️',Facebook:'f',WhatsApp:'💬',Website:'🌐'};
  let cached=[];
  function safeUrl(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:null}catch(e){return null}}
+ // Brand icons for known platforms; other links use the website favicon.
+ function socialLogo(platform,url){
+  if(platform==='YouTube') return icons.YouTube;
+  const brands={Instagram:'instagram.com',Telegram:'telegram.org',Facebook:'facebook.com',WhatsApp:'whatsapp.com'};
+  let host='';try{host=brands[platform]||new URL(url).hostname}catch(e){return '🔗'}
+  const src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=64';
+  return `<img src="${src}" alt="" width="30" height="30" style="object-fit:contain;border-radius:5px" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"/><span style="display:none">🔗</span>`;
+ }
  function renderPublic(rows){
   const box=$id('publicSocialLinks');if(!box)return;
   if(!rows.length){box.innerHTML='<p class="muted">Abhi koi social link add nahi kiya gaya hai.</p>';return}
-  box.innerHTML=rows.map(r=>{const url=safeUrl(r.url);if(!url)return '';return `<a class="social-link-card" href="${url}" target="_blank" rel="noopener noreferrer"><span class="social-link-logo">${icons[r.platform]||'🔗'}</span><span><span class="social-link-title">${esc(r.name||r.platform||'Open Link')}</span><div class="social-link-platform">${esc(r.platform||'Website')}</div></span><span style="margin-left:auto">↗</span></a>`}).join('');
+  box.innerHTML=rows.map(r=>{const url=safeUrl(r.url);if(!url)return '';return `<a class="social-link-card" href="${url}" target="_blank" rel="noopener noreferrer"><span class="social-link-logo">${socialLogo(r.platform,url)}</span><span><span class="social-link-title">${esc(r.name||r.platform||'Open Link')}</span><div class="social-link-platform">${esc(r.platform||'Website')}</div></span><span style="margin-left:auto">↗</span></a>`}).join('');
  }
  function renderAdmin(){
   const box=$id('adminSocialLinksList');if(!box)return;
