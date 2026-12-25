@@ -1425,37 +1425,38 @@ header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
 </style>
 
 
-<style id="hamburger-drawer-menu">
-.menu-toggle{width:48px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #258b9a;border-radius:12px;background:linear-gradient(145deg,#102d45,#071727);cursor:pointer;box-shadow:0 0 14px #00d9ff22}
-.menu-toggle span{display:block;width:22px;height:2.5px;border-radius:3px;background:#eafaff}
-.menu-toggle:hover{border-color:#19d9e8;box-shadow:0 0 16px #00d9ff55}
-.menu-backdrop{position:fixed;inset:0;background:#020914b8;z-index:9998;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
-.menu-backdrop.open{opacity:1;visibility:visible}
-#app .app-shell{grid-template-columns:minmax(0,1fr)!important;gap:0!important}\n#mainMenuDrawer{z-index:9999;position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(330px,88vw)!important;max-width:88vw!important;height:100dvh!important;min-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box;margin:0!important;padding:16px 13px 24px!important;border-radius:0 18px 18px 0!important;border:1px solid #24516c!important;border-left:0!important;background:linear-gradient(180deg,#10263d,#061321 80%)!important;box-shadow:12px 0 36px #0009!important;transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility .24s ease;display:flex!important;flex-direction:column!important;gap:9px!important}
-#mainMenuDrawer.open{transform:translateX(0);visibility:visible}
-#mainMenuDrawer .drawer-account{padding:14px 12px;margin:0 0 7px;border:1px solid #2a6475;border-radius:14px;background:linear-gradient(135deg,#12344a,#0b1b2d);box-shadow:0 5px 18px #0004}
-.drawer-account-top{display:flex;align-items:center;gap:11px;min-width:0}
-.drawer-account-top .profile-info{min-width:0;max-width:100%}
-.drawer-account-top .profile-info strong{font-size:14px;color:#fff}
-.drawer-account-top .profile-info span{font-size:11px}
-.drawer-account-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-#mainMenuDrawer #journalWhatsAppSupport{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:9px;background:#12b86e;color:#fff;text-decoration:none;font-size:11px;font-weight:800}
-#mainMenuDrawer #logout{padding:8px 12px;font-size:11px}
-#mainMenuDrawer #jtLanguagePicker{position:static!important;inset:auto!important;width:100%;box-sizing:border-box;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border:1px solid #31516c;border-radius:11px;background:#0b1b2c}
-#mainMenuDrawer #jtLanguagePicker select{flex:1;min-width:0}
-#mainMenuDrawer>button{flex:0 0 auto}
-#mainMenuDrawer .sidebar-trading-art{margin-top:10px}
-@media(min-width:761px){#mainMenuDrawer{width:330px!important}}
-@media(max-width:760px){#mainMenuDrawer{width:min(330px,88vw)!important}.menu-toggle{width:44px;height:42px}header{gap:10px}}
-body.menu-open{overflow:hidden}
+<style id="jt-hamburger-menu-fix">
+/* One responsive off-canvas menu: closed until the three-line button is pressed. */
+#jtMenuToggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:46px;height:46px;padding:9px;border:1px solid #28718a;border-radius:12px;background:#0c2033;color:#fff;cursor:pointer;box-shadow:0 0 12px #18cde533;z-index:10002}
+#jtMenuToggle span{display:block;width:21px;height:2px;border-radius:2px;background:#eaf7ff;transition:transform .2s,opacity .2s}
+body.jt-app-active #jtMenuToggle{display:flex}
+.app-shell{display:block!important;width:100%;position:relative}
+.app-shell>.nav#jtMainNav{position:fixed!important;left:0;top:0;bottom:0;width:min(350px,88vw)!important;height:100dvh;min-height:0!important;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;z-index:10001;margin:0!important;padding:18px 14px 24px!important;border-radius:0 18px 18px 0!important;border:1px solid #28506d;border-left:0;box-shadow:12px 0 38px #0009;transform:translateX(-105%);transition:transform .25s ease;visibility:hidden;pointer-events:none}
+body.jt-menu-open .app-shell>.nav#jtMainNav{transform:translateX(0);visibility:visible;pointer-events:auto}
+.app-content{width:100%!important;min-width:0}
+.jt-menu-overlay{display:block;position:fixed;inset:0;background:#020914b8;border:0;border-radius:0;padding:0;z-index:10000;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s}
+body.jt-menu-open .jt-menu-overlay{opacity:1;visibility:visible;pointer-events:auto}
+#jtMainNav #userBar{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;width:100%;max-width:none;margin:0 0 14px;padding:14px 12px;border:1px solid #315674;border-radius:14px;background:linear-gradient(145deg,#142d47,#0a1b2c)}
+#jtMainNav #userBar .profile-info{min-width:0;flex:1}
+#jtMainNav #userBar .profile-info span{max-width:190px;order:-1;font-size:12px;color:#e7f2ff}#jtMainNav #userBar .profile-info strong{order:0;font-size:11px;color:#9fb5ca}
+#jtMainNav #userBar #journalWhatsAppSupport{display:inline-flex;align-items:center;gap:6px;margin-top:7px}
+#jtMainNav #userBar #logout{flex:1;min-width:85px}
+#jtMainNav>button[data-page]{flex:0 0 auto}
+#jtMainNav #jtLanguagePicker{position:static!important;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:4px 0 12px;padding:10px;border:1px solid #315674;border-radius:12px;background:#0b1b2d;box-shadow:none}
+#jtMainNav #jtLanguagePicker select{flex:1;min-width:0}
+@media(max-width:650px){
+ body.jt-menu-open{overflow:hidden}
+ .app-shell>.nav#jtMainNav{width:min(330px,88vw)!important}
+ header{padding-right:14px!important}
+}
 </style>
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" poster="/login-bull-bear-bg.webp" aria-hidden="true">
   <source src="/gemini_generated_video_d73be539.mp4" type="video/mp4">
 </video>
-<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div class="learn-daily-banner" aria-label="Learn Daily"><span>Learn Daily</span><span class="learn-daily-icon" aria-hidden="true">📈</span></div><div id="userBar" class="hidden profile-bar"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainMenuDrawer"><span></span><span></span><span></span></button></div></header>
-<div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div><main>
+<header><div class="brand-header"><img src="/app-logo.webp" alt="THE JOURNAL TRADE logo" width="48" height="48"><div><h1>THE JOURNAL TRADE</h1><p>Trading Journal • Performance • Analytics</p></div></div><div class="learn-daily-banner" aria-label="Learn Daily"><span>Learn Daily</span><span class="learn-daily-icon" aria-hidden="true">📈</span></div><button id="jtMenuToggle" class="jt-menu-toggle hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="jtMainNav"><span></span><span></span><span></span></button><div id="userBar" class="hidden profile-bar"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a></div><button id="logout" class="secondary">Logout</button></div></header>
+<main>
 <div id="setupNotice" class="notice hidden">Supabase connection settings are missing. Please contact the website administrator.</div>
 <section id="authBox" class="auth"><div class="auth-visual"><div class="brand">◆ &nbsp; THE JOURNAL TRADE</div><div><div class="kicker">TRADING JOURNAL & ANALYTICS</div><h2>Your trading.<br>One clear picture.</h2><p>Track every setup, understand your performance and build a disciplined trading routine — all in one professional workspace.</p><div class="points"><div>✓ &nbsp; Market performance</div><div>✓ &nbsp; Setup and weekday analytics</div><div>✓ &nbsp; Private trading journal</div><div>✓ &nbsp; Excel trade exports</div></div></div><small class="muted">A focused workspace for better trading decisions.</small></div><div class="auth-form"><div class="kicker">WELCOME BACK</div><h2 id="authTitle">Login to your account</h2><p>Enter your account details to continue to your trading workspace.</p><div class="field"><label id="identifierLabel">EMAIL ADDRESS</label><input id="authIdentifier" type="email" autocomplete="username" placeholder="Enter your email address" required></div><div class="field" id="passwordField"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="field hidden" id="otpField"><label id="otpLabel">6-DIGIT OTP</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field hidden" id="newPasswordField"><label>NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="field hidden" id="confirmPasswordField"><label>CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password"></div><div class="auth-actions"><a class="apk-download" style="width:100%" href="THE%20JOURNAL%20TRADE.apk" download="THE JOURNAL TRADE.apk"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M5 17v3h14v-3"/></svg></span>Download Mobile App (APK)</a><button id="authButton" type="button"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3m10-7h5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5"/></svg></span>Login</button><button id="resendOtp" class="secondary hidden" type="button">Resend OTP</button><button id="switchAuth" class="secondary" type="button"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m9-1v6m-3-3h6"/></svg></span>Create new account</button><button id="forgotPassword" class="secondary" type="button" style="background:transparent;color:#159b70;border:0;text-decoration:underline;padding:8px 0"><span class="auth-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg></span>Forgot Password?</button></div><div class="muted" style="font-size:12px;margin-top:16px">● Secure sign-in. Your trading data stays private to your account.</div><a id="loginWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Contact THE JOURNAL TRADE support on WhatsApp"><span aria-hidden="true">✆</span> WhatsApp Support</a><div id="authMessage" class="notice hidden"></div></div><section class="explore-demo" id="exploreDemo">
   <div class="demo-heading"><h2>↗ Explore Demo</h2><p>See what <strong style="color:#16dfaa">THE JOURNAL TRADE</strong> can do for you — sample preview only</p></div>
@@ -1512,7 +1513,7 @@ body.menu-open{overflow:hidden}
 </section>
 
 <section id="app" class="hidden">
-<div class="app-shell"><aside class="nav" id="mainMenuDrawer"><div class="drawer-account" id="drawerAccount"><div class="drawer-account-top"><div class="profile-avatar" id="profileAvatar">U</div><div class="profile-info"><strong id="profileName">My Profile</strong><span id="userEmail" class="muted"></span></div></div><div class="drawer-account-actions"><a id="journalWhatsAppSupport" href="https://wa.me/917858017518?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE." target="_blank" rel="noopener noreferrer" aria-label="Chat with THE JOURNAL TRADE support on WhatsApp"><span class="wa-mark" aria-hidden="true">✆</span><span>WhatsApp Support</span></a><button id="logout" class="secondary">Logout</button></div></div><button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></span><span class="nav-label">Dashboard</span></button><button data-page="entry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="nav-label">New Trade Entry</span></button><button data-page="journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Trading Journal</span></button><button data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg></span><span class="nav-label">Trading Calendar</span></button><button data-page="notebook"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span><span class="nav-label">Auto Trade Plan</span></button><button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="nav-label">Setup & Day Reports</span></button><button data-page="rules"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM8 12l2.5 2.5L16 9"/></svg></span><span class="nav-label">Trading Rules</span></button><button data-page="mistakes"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3zM12 9v5M12 17.5v.2"/></svg></span><span class="nav-label">Mistake Tracker</span></button><button data-page="setups"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19 13.5l2-1.5-2-1.5-.7-2.1.8-2.4-2.4-1.2-2.1.8L12 3l-2.6 2.6-2.1-.8-2.4 1.2.8 2.4L5 10.5 3 12l2 1.5.7 2.1-.8 2.4 2.4 1.2 2.1-.8L12 21l2.6-2.6 2.1.8 2.4-1.2-.8-2.4z"/></svg></span><span class="nav-label">My Setups</span></button><button data-page="subscription"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="nav-label">Subscription</span></button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12h6M12 9v6"/></svg></span><span class="nav-label">Admin Panel</span><span id="adminNavBadge" class="admin-nav-badge hidden">0</span></button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>♉</span><span>♟</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">⌁　⌁　◎</div></div></aside><div class="app-content">
+<div class="app-shell"><button type="button" id="jtMenuOverlay" class="jt-menu-overlay" aria-label="Close menu" tabindex="-1"></button><aside class="nav" id="jtMainNav"><button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></span><span class="nav-label">Dashboard</span></button><button data-page="entry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="nav-label">New Trade Entry</span></button><button data-page="journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Trading Journal</span></button><button data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg></span><span class="nav-label">Trading Calendar</span></button><button data-page="notebook"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span><span class="nav-label">Auto Trade Plan</span></button><button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="nav-label">Setup & Day Reports</span></button><button data-page="rules"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM8 12l2.5 2.5L16 9"/></svg></span><span class="nav-label">Trading Rules</span></button><button data-page="mistakes"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3zM12 9v5M12 17.5v.2"/></svg></span><span class="nav-label">Mistake Tracker</span></button><button data-page="setups"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19 13.5l2-1.5-2-1.5-.7-2.1.8-2.4-2.4-1.2-2.1.8L12 3l-2.6 2.6-2.1-.8-2.4 1.2.8 2.4L5 10.5 3 12l2 1.5.7 2.1-.8 2.4 2.4 1.2 2.1-.8L12 21l2.6-2.6 2.1.8 2.4-1.2-.8-2.4z"/></svg></span><span class="nav-label">My Setups</span></button><button data-page="subscription"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="nav-label">Subscription</span></button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12h6M12 9v6"/></svg></span><span class="nav-label">Admin Panel</span><span id="adminNavBadge" class="admin-nav-badge hidden">0</span></button><div class="sidebar-trading-art" aria-label="Trading bull and bear illustration"><div class="sidebar-bull-bear"><span>♉</span><span>♟</span></div><strong>TRADE SMART</strong><small>GROW STRONGER</small><div class="sidebar-market-icons">⌁　⌁　◎</div></div></aside><div class="app-content">
 <section id="page-dashboard" class="page active"><div class="topline dashboard-heading"><div class="dashboard-title"><div class="kicker">PERFORMANCE OVERVIEW</div><h2>Welcome to Your Trading Dashboard</h2><p class="dashboard-subtitle">Track your trades, review your performance and improve your strategy.</p></div><div class="dashboard-filters"><div class="field" style="min-width:180px"><label>Market filter</label><select id="dashMarket"><option value="ALL">All Markets</option><option value="SENSEX">SENSEX</option><option value="BANKNIFTY">BANK NIFTY</option><option value="NIFTY">NIFTY</option><option value="BITCOIN">Bitcoin</option><option value="GOLD">Gold</option></select></div><div class="field" style="min-width:180px"><label>Monthly P&amp;L / Report Filter</label><select id="dashMonth"><option value="1">Last 1 Month</option><option value="2">Last 2 Months</option><option value="3">Last 3 Months</option><option value="6">Last 6 Months</option><option value="12">Last 12 Months</option><option value="ALL" selected>All Time</option></select></div></div></div>
 <div class="cards"><div class="metric"><p><span class="metric-emoji">▥</span> Total Trades</p><h2 id="total">0</h2></div><div class="metric"><p><span class="metric-emoji">♛</span> Winning Trades</p><h2 id="wins" class="green">0</h2></div><div class="metric"><p><span class="metric-emoji">×</span> Losing Trades</p><h2 id="losses" class="red">0</h2></div><div class="metric"><p><span class="metric-emoji">◎</span> Win Rate</p><h2 id="rate">0.0%</h2></div><div class="metric"><p><span class="metric-emoji">₹</span> Net Profit / Loss</p><h2 id="netPnl" class="green">₹0.00</h2></div><div class="metric discipline-metric"><p><span class="metric-emoji">⬡</span> Average Discipline</p><h2 id="dashboardDiscipline">—</h2><small>Saved trade-review scores</small></div></div>
 <div class="chart-grid"><div class="chart-panel"><h3>Setup Win Rate</h3><p>Net profit / loss by setup · Tap a bar for profit, loss and win rate</p><div class="chart-wrap"><canvas id="setupChart"></canvas></div></div><div class="chart-panel"><h3>Daily Win Rate</h3><p>Weekday net profit / loss · Tap a bar for profit, loss and win rate</p><div class="chart-wrap"><canvas id="dayChart"></canvas></div></div><div class="chart-panel wide daily-pnl-panel">
@@ -2963,23 +2964,44 @@ body.login-screen #authBox #authMessage.notice *{color:#ffffff!important;-webkit
 })();
 </script>
 
-<script id="hamburger-drawer-menu-init">
+<script id="jt-hamburger-menu-controller">
 (()=>{
  const init=()=>{
-  const drawer=document.getElementById('mainMenuDrawer');
-  const toggle=document.getElementById('menuToggle');
-  const backdrop=document.getElementById('menuBackdrop');
-  const picker=document.getElementById('jtLanguagePicker');
-  const account=document.getElementById('drawerAccount');
-  if(!drawer||!toggle||!backdrop||!account)return;
-  if(picker&&!drawer.contains(picker)) account.after(picker);
-  const open=()=>{drawer.classList.add('open');backdrop.classList.add('open');document.body.classList.add('menu-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close menu');};
-  const close=()=>{drawer.classList.remove('open');backdrop.classList.remove('open');document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');};
-  toggle.addEventListener('click',()=>drawer.classList.contains('open')?close():open());
-  backdrop.addEventListener('click',close);
-  drawer.addEventListener('click',e=>{if(e.target.closest('button[data-page]'))close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-  window.jtCloseMainMenu=close;
+  const toggle=document.getElementById('jtMenuToggle');
+  const nav=document.getElementById('jtMainNav');
+  const overlay=document.getElementById('jtMenuOverlay');
+  const userBar=document.getElementById('userBar');
+  const language=document.getElementById('jtLanguagePicker');
+  const app=document.getElementById('app');
+  if(!toggle||!nav||!overlay||!app)return;
+  // Keep the existing account, language and navigation elements (and their original IDs/listeners).
+  if(userBar && userBar.parentElement!==nav) nav.insertBefore(userBar,nav.firstChild);
+  if(language && language.parentElement!==nav) nav.appendChild(language);
+  const open=()=>{
+   if(app.classList.contains('hidden'))return;
+   document.body.classList.add('jt-menu-open');
+   toggle.setAttribute('aria-expanded','true');
+   toggle.setAttribute('aria-label','Close menu');
+  };
+  const close=()=>{
+   document.body.classList.remove('jt-menu-open');
+   toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-label','Open menu');
+  };
+  toggle.addEventListener('click',()=>document.body.classList.contains('jt-menu-open')?close():open());
+  overlay.addEventListener('click',close);
+  nav.addEventListener('click',e=>{
+   if(e.target.closest('button[data-page]'))close();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  // Existing auth flow controls visibility; reflect that without replacing its handlers.
+  const sync=()=>{
+   const loggedIn=!app.classList.contains('hidden');
+   document.body.classList.toggle('jt-app-active',loggedIn);
+   if(!loggedIn)close();
+  };
+  new MutationObserver(sync).observe(app,{attributes:true,attributeFilter:['class']});
+  sync();
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
