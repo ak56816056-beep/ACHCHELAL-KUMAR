@@ -3195,4 +3195,12 @@ body:has(#authBox:not(.hidden)) #jtMainNav {display:none!important;}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<style id="jt-menu-caption">
+/* Keep the existing hamburger action and add a visible caption. */
+#jtMenuToggle{width:58px!important;height:58px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:3px!important;font-size:23px!important;line-height:1!important;}
+#jtMenuToggle::after{content:"MENU";display:block;font:700 10px/1.1 Arial,sans-serif;letter-spacing:1px;color:#b9f6ff;}
+#jtMenuToggle[aria-expanded="true"]::after{content:"CLOSE";}
+header{padding-right:86px!important;}
+body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) #jtMenuToggle{display:none!important;}
+</style>
 </body></html>
