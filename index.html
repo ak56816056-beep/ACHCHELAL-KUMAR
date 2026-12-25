@@ -1427,6 +1427,26 @@ header .learn-daily-icon{font-size:.75em;filter:drop-shadow(0 0 6px #00e8ad88)}
 <style id="jt-admin-menu-subscription">
 body.jt-is-admin #jtMainNav button[data-page="subscription"]{display:none!important;}
 </style>
+
+<style id="smart-journey-large-title">
+/* Fill the available header space without overlapping the brand or menu. */
+header .smart-journey-banner{
+ flex:1 1 0!important; min-width:0!important; max-width:none!important;
+ display:flex!important; align-items:center!important; justify-content:center!important;
+ padding:0 8px!important; margin:0!important; gap:.12em!important;
+ font-size:clamp(22px,4.1vw,78px)!important; line-height:1.08!important;
+ white-space:nowrap!important; letter-spacing:.025em!important;
+}
+header .smart-journey-banner>span:first-child{font-size:inherit!important;font-weight:900!important;}
+header .smart-journey-banner .learn-daily-icon{font-size:.65em!important;}
+@media(max-width:850px){
+ header .smart-journey-banner{flex:1 0 100%!important;font-size:clamp(20px,5.4vw,46px)!important;white-space:normal!important;text-align:center!important;}
+}
+@media(max-width:480px){
+ header .smart-journey-banner{font-size:clamp(16px,5.2vw,25px)!important;}
+}
+</style>
+
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" poster="/login-bull-bear-bg.webp" aria-hidden="true">
