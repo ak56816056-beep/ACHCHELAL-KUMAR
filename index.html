@@ -3333,4 +3333,73 @@ body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) 
 #page-reports .report-grid>.panel #weekdayBestSetupReport{flex:1;min-height:300px}
 @media(max-width:900px){#page-reports .report-grid>.panel{min-height:340px}}
 </style>
+
+<!-- Owner registration alerts: uses the existing admin-manage-users function. -->
+<style>
+#jtRegistrationAlerts .admin-notify-item{margin:8px 0}
+#jtRegistrationAlerts .jt-reg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#jtRegBadge{background:#ef4444;color:white;border-radius:20px;padding:2px 7px;font-size:11px;margin-left:5px}
+</style>
+<script>
+(function(){
+ const key='jt_seen_registrations_v1';
+ let timer=null,busy=false,latest=[];
+ function seen(){try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch(e){return new Set();}}
+ function save(set){try{localStorage.setItem(key,JSON.stringify([...set].slice(-5000)));}catch(e){}}
+ function mount(){
+  if($('jtRegistrationAlerts'))return;
+  const anchor=$('adminRecentNotifications');
+  if(!anchor)return;
+  const panel=document.createElement('div');panel.id='jtRegistrationAlerts';panel.className='panel';
+  panel.innerHTML='<h3>👤 New Registration Notifications <span id="jtRegCount">0</span></h3><p class="muted">Naye registered users. Status dekhkar contact karein. Read status is browser mein save hota hai.</p><div class="actions"><button type="button" id="jtRegRefresh">Refresh Registrations</button><button type="button" id="jtRegRead">Mark All Read</button></div><div id="jtRegList" class="admin-notify-list">Loading registrations…</div>';
+  anchor.parentElement.insertAdjacentElement('afterend',panel);
+  $('jtRegRefresh').onclick=refresh;
+  $('jtRegRead').onclick=()=>{const x=seen();latest.forEach(u=>x.add(u.id));save(x);render();};
+ }
+ function render(){
+  if(!$('jtRegList'))return;
+  const read=seen(), unread=latest.filter(u=>!read.has(u.id)).length;
+  $('jtRegCount').textContent=unread+' unread';
+  const nav=$('adminNav');
+  if(nav){let b=$('jtRegBadge');if(!b){b=document.createElement('span');b.id='jtRegBadge';nav.appendChild(b);}b.textContent=unread>99?'99+':String(unread);b.style.display=unread?'':'none';}
+  $('jtRegList').innerHTML=latest.map(u=>{
+   const status=userStatus(u), phone=String(u.phone||u.phone_number||'').replace(/\D/g,'');
+   const joined=u.created_at?new Date(u.created_at).toLocaleString('en-IN'):'—';
+   return `<div class="admin-notify-item"><div><strong>${read.has(u.id)?'👤':'🔔 NEW'} — ${esc(u.name||'User')}</strong><small>${esc(u.email||'')} · ${esc(joined)}</small><small>${esc(userStatusLabels[status]||status)}${u._pending&&status!=='pending'?' · Payment pending':''} · Phone: ${esc(u.phone||u.phone_number||'Not available')}</small></div><div class="jt-reg-actions"><button type="button" class="small" data-reg-read="${esc(u.id)}">Mark Read</button><button type="button" class="small" data-reg-manage="${esc(u.id)}">Manage User</button>${phone?`<button type="button" class="small" data-reg-contact="${esc(u.id)}">WhatsApp Contact</button>`:''}</div></div>`;
+  }).join('')||'<div class="muted">Koi registered user nahi mila.</div>';
+ }
+ async function refresh(){
+  if(!isAdminUser()||!currentUser||busy)return;
+  mount();if(!$('jtRegList'))return;
+  const uid=currentUser.id;busy=true;
+  try{
+   const [users,subs,pays]=await Promise.all([callManageUsers('list'),client.from('user_subscriptions').select('user_id,plan_code,expires_at'),client.from('subscription_payments').select('user_id,status').eq('status','pending')]);
+   if(!isAdminUser()||currentUser?.id!==uid)return;
+   if(subs.error||pays.error)throw new Error((subs.error||pays.error).message);
+   const sm=new Map((subs.data||[]).map(x=>[x.user_id,x])),pm=new Set((pays.data||[]).map(x=>x.user_id));
+   latest=(users.users||[]).map(u=>({...u,_sub:sm.get(u.id),_pending:pm.has(u.id)})).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+   render();
+  }catch(e){if($('jtRegList'))$('jtRegList').textContent='Registration notifications load nahi hui: '+(e.message||e);}
+  finally{busy=false;}
+ }
+ document.addEventListener('click',e=>{
+  if(!isAdminUser())return;
+  const b=e.target.closest('[data-reg-read],[data-reg-manage],[data-reg-contact]');if(!b)return;
+  const id=b.dataset.regRead||b.dataset.regManage||b.dataset.regContact,u=latest.find(x=>x.id===id);if(!u)return;
+  if(b.dataset.regRead){const x=seen();x.add(id);save(x);render();}
+  if(b.dataset.regManage){loadManageUsers().then(()=>{if($('manageUsersSearch')){$('manageUsersSearch').value=u.email||u.name||'';if($('manageUsersStatus'))$('manageUsersStatus').value='all';renderManageUsers();$('manageUsersList')?.scrollIntoView({behavior:'smooth'});}});}
+  if(b.dataset.regContact){
+   const phone=String(u.phone||u.phone_number||'').replace(/\D/g,'');if(!phone)return;
+   const status=userStatus(u),msg=status==='pending'?'Namaste! Aapka subscription payment verification pending hai. Koi problem ho to batayein.':status==='none'?'Namaste! Aapne THE JOURNAL TRADE par registration kiya hai. Subscription mein koi madad chahiye?':status==='soon'?'Namaste! Aapka THE JOURNAL TRADE plan jaldi expire hone wala hai. Renewal mein madad chahiye?':status==='expired'?'Namaste! Aapka THE JOURNAL TRADE plan expire ho gaya hai. Renewal mein madad chahiye?':'Namaste! THE JOURNAL TRADE se sampark kar rahe hain. Koi madad chahiye?';
+   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+  }
+ });
+ // Poll only while the owner is signed in; no background delivery when the site is closed.
+ setInterval(()=>{if(typeof currentUser!=='undefined'&&currentUser&&isAdminUser()){if(!timer){timer=true;refresh();}else refresh();}else{timer=null;latest=[];const b=$('jtRegBadge');if(b)b.style.display='none';}},30000);
+ // Existing admin payment refresh runs at login; load registration alerts alongside it.
+ const original=window.startAdminPaymentNotifications;
+ if(typeof original==='function')window.startAdminPaymentNotifications=function(){const r=original.apply(this,arguments);refresh();return r;};
+})();
+</script>
+
 </body></html>
