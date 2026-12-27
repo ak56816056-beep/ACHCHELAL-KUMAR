@@ -2128,6 +2128,7 @@ async function loadManageUsers(){
   const sm=new Map((subs.data||[]).map(x=>[x.user_id,x]));
   const pm=new Set((pays.data||[]).map(x=>x.user_id));
   manageUsersCache=(data.users||[]).map(u=>({...u,_sub:sm.get(u.id),_pending:pm.has(u.id)}));
+  updateRegistrationAlerts(manageUsersCache);
   renderManageUsers();
  }catch(e){box.textContent='Users / status load nahi hua: '+(e.message||e);manageUsersCache=[];}
 }
@@ -3334,72 +3335,71 @@ body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) 
 @media(max-width:900px){#page-reports .report-grid>.panel{min-height:340px}}
 </style>
 
-<!-- Owner registration alerts: uses the existing admin-manage-users function. -->
-<style>
-#jtRegistrationAlerts .admin-notify-item{margin:8px 0}
-#jtRegistrationAlerts .jt-reg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#jtRegBadge{background:#ef4444;color:white;border-radius:20px;padding:2px 7px;font-size:11px;margin-left:5px}
-</style>
+<!-- Admin registration alerts: existing users are baselined on first use. -->
 <script>
 (function(){
- const key='jt_seen_registrations_v1';
- let timer=null,busy=false,latest=[];
- function seen(){try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch(e){return new Set();}}
- function save(set){try{localStorage.setItem(key,JSON.stringify([...set].slice(-5000)));}catch(e){}}
- function mount(){
-  if($('jtRegistrationAlerts'))return;
-  const anchor=$('adminRecentNotifications');
-  if(!anchor)return;
-  const panel=document.createElement('div');panel.id='jtRegistrationAlerts';panel.className='panel';
-  panel.innerHTML='<h3>👤 New Registration Notifications <span id="jtRegCount">0</span></h3><p class="muted">Naye registered users. Status dekhkar contact karein. Read status is browser mein save hota hai.</p><div class="actions"><button type="button" id="jtRegRefresh">Refresh Registrations</button><button type="button" id="jtRegRead">Mark All Read</button></div><div id="jtRegList" class="admin-notify-list">Loading registrations…</div>';
-  anchor.parentElement.insertAdjacentElement('afterend',panel);
-  $('jtRegRefresh').onclick=refresh;
-  $('jtRegRead').onclick=()=>{const x=seen();latest.forEach(u=>x.add(u.id));save(x);render();};
- }
- function render(){
-  if(!$('jtRegList'))return;
-  const read=seen(), unread=latest.filter(u=>!read.has(u.id)).length;
-  $('jtRegCount').textContent=unread+' unread';
-  const nav=$('adminNav');
-  if(nav){let b=$('jtRegBadge');if(!b){b=document.createElement('span');b.id='jtRegBadge';nav.appendChild(b);}b.textContent=unread>99?'99+':String(unread);b.style.display=unread?'':'none';}
-  $('jtRegList').innerHTML=latest.map(u=>{
-   const status=userStatus(u), phone=String(u.phone||u.phone_number||'').replace(/\D/g,'');
-   const joined=u.created_at?new Date(u.created_at).toLocaleString('en-IN'):'—';
-   return `<div class="admin-notify-item"><div><strong>${read.has(u.id)?'👤':'🔔 NEW'} — ${esc(u.name||'User')}</strong><small>${esc(u.email||'')} · ${esc(joined)}</small><small>${esc(userStatusLabels[status]||status)}${u._pending&&status!=='pending'?' · Payment pending':''} · Phone: ${esc(u.phone||u.phone_number||'Not available')}</small></div><div class="jt-reg-actions"><button type="button" class="small" data-reg-read="${esc(u.id)}">Mark Read</button><button type="button" class="small" data-reg-manage="${esc(u.id)}">Manage User</button>${phone?`<button type="button" class="small" data-reg-contact="${esc(u.id)}">WhatsApp Contact</button>`:''}</div></div>`;
-  }).join('')||'<div class="muted">Koi registered user nahi mila.</div>';
- }
- async function refresh(){
-  if(!isAdminUser()||!currentUser||busy)return;
-  mount();if(!$('jtRegList'))return;
-  const uid=currentUser.id;busy=true;
-  try{
-   const [users,subs,pays]=await Promise.all([callManageUsers('list'),client.from('user_subscriptions').select('user_id,plan_code,expires_at'),client.from('subscription_payments').select('user_id,status').eq('status','pending')]);
-   if(!isAdminUser()||currentUser?.id!==uid)return;
-   if(subs.error||pays.error)throw new Error((subs.error||pays.error).message);
-   const sm=new Map((subs.data||[]).map(x=>[x.user_id,x])),pm=new Set((pays.data||[]).map(x=>x.user_id));
-   latest=(users.users||[]).map(u=>({...u,_sub:sm.get(u.id),_pending:pm.has(u.id)})).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-   render();
-  }catch(e){if($('jtRegList'))$('jtRegList').textContent='Registration notifications load nahi hui: '+(e.message||e);}
-  finally{busy=false;}
- }
- document.addEventListener('click',e=>{
-  if(!isAdminUser())return;
-  const b=e.target.closest('[data-reg-read],[data-reg-manage],[data-reg-contact]');if(!b)return;
-  const id=b.dataset.regRead||b.dataset.regManage||b.dataset.regContact,u=latest.find(x=>x.id===id);if(!u)return;
-  if(b.dataset.regRead){const x=seen();x.add(id);save(x);render();}
-  if(b.dataset.regManage){loadManageUsers().then(()=>{if($('manageUsersSearch')){$('manageUsersSearch').value=u.email||u.name||'';if($('manageUsersStatus'))$('manageUsersStatus').value='all';renderManageUsers();$('manageUsersList')?.scrollIntoView({behavior:'smooth'});}});}
-  if(b.dataset.regContact){
-   const phone=String(u.phone||u.phone_number||'').replace(/\D/g,'');if(!phone)return;
-   const status=userStatus(u),msg=status==='pending'?'Namaste! Aapka subscription payment verification pending hai. Koi problem ho to batayein.':status==='none'?'Namaste! Aapne THE JOURNAL TRADE par registration kiya hai. Subscription mein koi madad chahiye?':status==='soon'?'Namaste! Aapka THE JOURNAL TRADE plan jaldi expire hone wala hai. Renewal mein madad chahiye?':status==='expired'?'Namaste! Aapka THE JOURNAL TRADE plan expire ho gaya hai. Renewal mein madad chahiye?':'Namaste! THE JOURNAL TRADE se sampark kar rahe hain. Koi madad chahiye?';
-   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+ let alertState=null, ownerKey='', busy=false, polling=false;
+ const el=id=>document.getElementById(id);
+ function key(){return 'jt-registration-alerts-v1:'+String(currentUser?.id||'');}
+ function save(){localStorage.setItem(ownerKey,JSON.stringify(alertState));}
+ function updateRegistrationAlerts(users){
+  if(!isAdminUser()||!currentUser)return;
+  const k=key();
+  if(ownerKey!==k||!alertState){
+   ownerKey=k;
+   let stored=null;try{stored=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+   alertState=stored&&Array.isArray(stored.known)&&Array.isArray(stored.unread)?stored:{known:users.map(u=>String(u.id)),unread:[]};
   }
- });
- // Poll only while the owner is signed in; no background delivery when the site is closed.
- setInterval(()=>{if(typeof currentUser!=='undefined'&&currentUser&&isAdminUser()){if(!timer){timer=true;refresh();}else refresh();}else{timer=null;latest=[];const b=$('jtRegBadge');if(b)b.style.display='none';}},30000);
- // Existing admin payment refresh runs at login; load registration alerts alongside it.
- const original=window.startAdminPaymentNotifications;
- if(typeof original==='function')window.startAdminPaymentNotifications=function(){const r=original.apply(this,arguments);refresh();return r;};
+  const known=new Set(alertState.known);
+  const unread=new Set(alertState.unread);
+  for(const u of users){const id=String(u.id);if(!known.has(id)){known.add(id);unread.add(id);}}
+  alertState={known:[...known],unread:[...unread]};
+  try{save();}catch(e){console.warn('Registration alert storage unavailable',e);}
+  render(users);
+ }
+ // Expose only to the existing admin users loader.
+ window.updateRegistrationAlerts=updateRegistrationAlerts;
+ function render(users){
+  const list=el('jtRegList'),count=el('jtRegCount');if(!list||!count||!alertState)return;
+  const unread=new Set(alertState.unread);
+  const rows=users.filter(u=>unread.has(String(u.id)));
+  count.textContent=String(rows.length);
+  el('jtRegAll').disabled=busy||!rows.length;
+  list.replaceChildren();
+  if(!rows.length){list.textContent='Koi naya registration notification nahi hai.';return;}
+  for(const u of rows){
+   const row=document.createElement('div');row.className='admin-notify-item';
+   const info=document.createElement('div'),name=document.createElement('strong'),detail=document.createElement('small');
+   name.textContent='🔔 New Registration — '+(u.name||u.full_name||'User');
+   detail.textContent=(u.email||'')+' · '+(u.created_at?new Date(u.created_at).toLocaleString('en-IN'):'');
+   info.append(name,detail);
+   const b=document.createElement('button');b.type='button';b.className='small';b.textContent='Mark Read';b.disabled=busy;
+   b.addEventListener('click',()=>mark([String(u.id)],b));row.append(info,b);list.append(row);
+  }
+ }
+ async function mark(ids,button){
+  if(busy||!alertState||!isAdminUser())return;
+  busy=true;const original=button.textContent;button.disabled=true;button.textContent='Please Wait...';
+  try{
+   // Yield to paint the loading state before updating local storage.
+   await new Promise(resolve=>setTimeout(resolve,250));
+   const previous=alertState.unread;
+   alertState.unread=previous.filter(id=>!ids.includes(id));
+   try{save();}catch(e){alertState.unread=previous;throw e;}
+  }catch(e){alert('Mark Read nahi hua. Browser storage check karke dobara try karein.');}
+  finally{busy=false;button.textContent=original;button.disabled=false;render(manageUsersCache);}
+ }
+ function init(){
+  const panel=document.createElement('div');panel.className='panel';panel.style.marginTop='18px';
+  panel.innerHTML='<h3>🔔 New Registration Notifications <span id="jtRegCount" class="admin-notify-count">0</span></h3><p class="muted">Sirf pehli checking ke baad naye registrations yahan dikhenge. Purane users Manage Users mein rahenge.</p><button type="button" id="jtRegAll" disabled>Mark All Read</button><div id="jtRegList" class="admin-notify-list" style="margin-top:12px">Loading…</div>';
+  const target=el('manageUsersPanel');if(!target)return;target.before(panel);
+  el('jtRegAll').addEventListener('click',e=>mark([...(alertState?.unread||[])],e.currentTarget));
+  setInterval(async()=>{
+   if(polling||busy||!isAdminUser()||!currentUser||!el('page-admin')?.classList.contains('active'))return;
+   polling=true;try{await loadManageUsers();}finally{polling=false;}
+  },30000);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-
 </body></html>
