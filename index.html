@@ -2086,9 +2086,20 @@ $('tradeForm').onsubmit=async e=>{
   if(result.error)throw result.error;
   const saved=result.data,savedTradeId=id||saved?.id;if(savedTradeId){let merged={...getReview(savedTradeId),...review};const imageFile=$('tradeScreenshot').files[0];if(imageFile){const ext=imageFile.type==='image/png'?'png':imageFile.type==='image/webp'?'webp':'jpg',path=`${currentUser.id}/${savedTradeId}/${Date.now()}.${ext}`;const uploaded=await client.storage.from('trade-screenshots').upload(path,imageFile,{contentType:imageFile.type,upsert:true});if(uploaded.error)throw uploaded.error;merged.screenshot_path=path;}const updated=await client.from('trades').update({rule_review:merged}).eq('id',savedTradeId).eq('user_id',currentUser.id).select().single();if(updated.error)throw updated.error;Object.assign(saved||{},updated.data||{});setReview(savedTradeId,merged);if(saved)saved.rule_review=merged;}
   if(saved){if(id){const ix=trades.findIndex(t=>String(t.id)===String(id));if(ix>=0)trades[ix]=saved;}else trades.unshift(saved);}
-  message('tradeMessage',id?'Trade, Trade Logic aur rules update ho gaye!':'Trade, Trade Logic aur rules save ho gaye!','good');resetForm();renderDashboard();renderJournal();renderReports();renderRulesDashboard();renderMistakeDashboard();page('journal');
+  // Database save is complete. UI refresh errors must not be reported as a failed save.
+  resetForm();
+  message('tradeMessage',id?'Trade successfully update ho gaya!':'Trade save ho gaya!','good');
+  try{renderDashboard();}catch(uiError){console.warn('Dashboard refresh:',uiError);}
+  try{renderJournal();}catch(uiError){console.warn('Journal refresh:',uiError);}
+  try{renderReports();}catch(uiError){console.warn('Reports refresh:',uiError);}
+  try{renderRulesDashboard();}catch(uiError){console.warn('Rules refresh:',uiError);}
+  try{renderMistakeDashboard();}catch(uiError){console.warn('Mistake refresh:',uiError);}
+  try{page('journal');}catch(uiError){console.warn('Page navigation after save:',uiError);}
   loadTrades().catch(err=>console.warn('Background trade refresh:',err));
- }catch(error){message('tradeMessage','Save nahi hua: '+error.message,'error');}
+ }catch(error){
+  console.error('Trade save error:',error);
+  message('tradeMessage','Save nahi hua: '+(error?.message||error),'error');
+ }
  finally{saveBtn.disabled=false;saveBtn.textContent=oldText;}
 };
 $('tradeRows').onclick=async e=>{if(e.target.dataset.review){openReview(e.target.dataset.review);return}const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;if(e.target.dataset.delete){if(!confirm('Kya aap ye trade permanently delete karna chahte hain?'))return;const {error}=await client.from('trades').delete().eq('id',id).eq('user_id',currentUser.id);if(error){message('tradeMessage','Delete nahi hua: '+error.message,'error');return}await loadTrades();return}const t=trades.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('marketType').value=market(t);if(![...$('instrument').options].some(o=>cleanAssetName(o.value)===cleanAssetName(asset(t))))$('instrument').insertAdjacentHTML('beforeend',`<option value="${esc(asset(t))}">${esc(asset(t))} (historical trade)</option>`);$('instrument').value=asset(t);configureTradeType(market(t),t.trade_type||'');if(t.setup&&!mySetups.some(x=>x.name===t.setup))$('setup').insertAdjacentHTML('beforeend',`<option value="${esc(t.setup)}">${esc(t.setup)} (purane trade ka saved setup)</option>`);$('setup').value=t.setup||'';setDateParts(t.trade_date||'');$('entryTime').value=t.entry_time||'';$('exitTime').value=t.exit_time||'';$('entryPrice').value=t.entry_price;$('exitPrice').value=t.exit_price;$('quantity').value=t.quantity;$('marketOp').value=t.market_op??'';const savedReview=t.rule_review&&typeof t.rule_review==='object'?t.rule_review:getReview(t.id);$('stopLossPrice').value=savedReview.stopLossPrice??'';$('tradeLogic').value=savedReview.trade_logic||'';$('tradeScreenshot').value='';$('tradeScreenshotPreview').textContent=savedReview.screenshot_path?'Existing screenshot saved. Naya screenshot select karne par replace ho jayega.':'';updateEntryRiskReward();renderEntryRules(savedReview);renderEntryMistakes(savedReview.selectedMistakes||[]);$('formTitle').textContent='Edit Trade';$('saveButton').textContent='Update Trade';show('cancelEdit');page('entry')};
@@ -3390,9 +3401,9 @@ body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) 
   finally{busy=false;button.textContent=original;button.disabled=false;render(manageUsersCache);}
  }
  function init(){
-  const panel=document.createElement('div');panel.className='panel';panel.style.marginTop='18px';
-  panel.innerHTML='<h3>🔔 New Registration Notifications <span id="jtRegCount" class="admin-notify-count">0</span></h3><p class="muted">Sirf pehli checking ke baad naye registrations yahan dikhenge. Purane users Manage Users mein rahenge.</p><button type="button" id="jtRegAll" disabled>Mark All Read</button><div id="jtRegList" class="admin-notify-list" style="margin-top:12px">Loading…</div>';
-  const target=el('manageUsersPanel');if(!target)return;target.before(panel);
+  const panel=document.createElement('div');panel.className='admin-notify-banner';panel.style.marginTop='14px';
+  panel.innerHTML='<div class="admin-notify-main"><div class="admin-notify-bell">🔔</div><div><h3>New Registration Notifications <span id="jtRegCount" class="admin-notify-count">0</span></h3><p>New user registrations will appear here.</p></div></div><button type="button" id="jtRegAll" disabled>Mark All Read</button><div id="jtRegList" class="admin-notify-list" style="flex-basis:100%;width:100%;margin:0">Loading…</div>';
+  const target=el('adminRecentNotifications');if(!target)return;target.after(panel);
   el('jtRegAll').addEventListener('click',e=>mark([...(alertState?.unread||[])],e.currentTarget));
   setInterval(async()=>{
    if(polling||busy||!isAdminUser()||!currentUser||!el('page-admin')?.classList.contains('active'))return;
