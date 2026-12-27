@@ -3402,46 +3402,4 @@ body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) 
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-
-<style id="jt-champagne-theme-system">
-/* Optional Champagne theme. The original dark theme remains the default. */
-body.jt-theme-champagne{--bg:#eee2cc;--panel:#fff8eb;--panel2:#f3e5cd;--line:#c9ad7d;--muted:#705f49;--green:#16845b;--red:#c73535;--blue:#8b622b;--text:#302317;--input:#fffdf7;--header:#ead8b8;color:#302317!important;background:#eee2cc!important;color-scheme:light}
-body.jt-theme-champagne main{background:transparent!important;color:#302317!important}
-body.jt-theme-champagne header{background:linear-gradient(110deg,#3b281b,#68482c 55%,#987447)!important;border-bottom:1px solid #c9ad7d!important}
-body.jt-theme-champagne header h1,body.jt-theme-champagne header p{color:#fff4df!important}
-body.jt-theme-champagne .panel,body.jt-theme-champagne .metric,body.jt-theme-champagne .chart-panel,body.jt-theme-champagne .auth,body.jt-theme-champagne .card,body.jt-theme-champagne .report-card{background:#fff8eb!important;color:#302317!important;border-color:#c9ad7d!important;box-shadow:0 8px 22px #65451b18!important}
-body.jt-theme-champagne h1,body.jt-theme-champagne h2,body.jt-theme-champagne h3,body.jt-theme-champagne h4,body.jt-theme-champagne label,body.jt-theme-champagne p,body.jt-theme-champagne li,body.jt-theme-champagne td,body.jt-theme-champagne th,body.jt-theme-champagne strong,body.jt-theme-champagne .muted,body.jt-theme-champagne small,body.jt-theme-champagne span{ text-shadow:none!important }
-body.jt-theme-champagne .panel h1,body.jt-theme-champagne .panel h2,body.jt-theme-champagne .panel h3,body.jt-theme-champagne .metric h2,body.jt-theme-champagne .chart-panel h2,body.jt-theme-champagne .chart-panel h3,body.jt-theme-champagne .panel p,body.jt-theme-champagne .panel label,body.jt-theme-champagne .panel span,body.jt-theme-champagne .metric p,body.jt-theme-champagne .metric h2,body.jt-theme-champagne .chart-panel p,body.jt-theme-champagne .chart-panel span,body.jt-theme-champagne .chart-panel label{color:#302317!important}
-body.jt-theme-champagne input,body.jt-theme-champagne select,body.jt-theme-champagne textarea{background:#fffdf7!important;color:#302317!important;border:1px solid #b99a68!important}
-body.jt-theme-champagne input::placeholder,body.jt-theme-champagne textarea::placeholder{color:#89765e!important;opacity:1}
-body.jt-theme-champagne table th{background:#ead8b8!important;color:#302317!important}body.jt-theme-champagne table td{background:#fff8eb!important;color:#302317!important}
-body.jt-theme-champagne .nav button{background:#ead8b8!important;color:#392719!important;border:1px solid #c9ad7d!important}body.jt-theme-champagne .nav button.active{background:#9b713c!important;color:#fff!important}
-body.jt-theme-champagne button:not(#jtThemeToggle):not(.jt-theme-choice){filter:none}
-body.jt-theme-champagne .auth-visual{background:linear-gradient(145deg,#50351f,#7b5833 70%)!important;color:#fff8eb!important}
-body.jt-theme-champagne .auth-visual h2,body.jt-theme-champagne .auth-visual p,body.jt-theme-champagne .auth-visual .points,body.jt-theme-champagne .auth-visual .brand{color:#fff8eb!important}
-#jtThemeToggle{display:none;position:absolute!important;right:72px!important;top:50%!important;transform:translateY(-50%)!important;width:42px!important;height:42px!important;padding:0!important;border:1px solid #d7b77d!important;border-radius:11px!important;background:#172638!important;color:#fff!important;font-size:20px!important;z-index:10021!important;cursor:pointer!important;box-shadow:0 2px 10px #0003!important}
-#jtThemeMenu{display:none;position:absolute;right:72px;top:calc(100% - 5px);z-index:10030;min-width:205px;padding:10px;background:#fff8eb;border:1px solid #c9ad7d;border-radius:13px;box-shadow:0 12px 30px #0004;color:#302317}
-#jtThemeMenu.open{display:grid;gap:8px}#jtThemeMenu .jt-theme-choice{width:100%;text-align:left;padding:10px 12px;border-radius:9px;background:#f1e3ca;color:#302317;border:1px solid #c9ad7d;font-weight:800}#jtThemeMenu .jt-theme-choice[aria-pressed="true"]{background:#9b713c;color:#fff;border-color:#9b713c}
-@media(max-width:650px){#jtThemeToggle{right:66px!important;width:38px!important;height:38px!important}#jtThemeMenu{right:65px;min-width:185px}}
-</style>
-<script id="jt-champagne-theme-controller">
-(function(){
- function init(){
-  const header=document.querySelector('body>header'); if(!header||document.getElementById('jtThemeToggle'))return;
-  const toggle=document.createElement('button');toggle.id='jtThemeToggle';toggle.type='button';toggle.textContent='🎨';toggle.title='Change theme';toggle.setAttribute('aria-label','Change website theme');toggle.setAttribute('aria-expanded','false');
-  const menu=document.createElement('div');menu.id='jtThemeMenu';menu.setAttribute('role','group');menu.setAttribute('aria-label','Choose theme');
-  menu.innerHTML='<button type="button" class="jt-theme-choice" data-theme="default">🌙 Original Dark Theme</button><button type="button" class="jt-theme-choice" data-theme="champagne">🥂 Champagne Theme</button>';
-  header.appendChild(toggle);header.appendChild(menu);
-  function apply(theme,save){document.body.classList.toggle('jt-theme-champagne',theme==='champagne');menu.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));if(save){try{localStorage.setItem('jt_user_theme',theme)}catch(e){}}}
-  let saved='default';try{saved=localStorage.getItem('jt_user_theme')||'default'}catch(e){}apply(saved,false);
-  toggle.addEventListener('click',function(e){e.stopPropagation();menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(menu.classList.contains('open')))});
-  menu.addEventListener('click',function(e){const b=e.target.closest('[data-theme]');if(!b)return;apply(b.dataset.theme,true);menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')});
-  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==toggle){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
-  function visibility(){const app=document.getElementById('app'),auth=document.getElementById('authBox');const logged=!!(app&&!app.classList.contains('hidden')&&(!auth||auth.classList.contains('hidden')));toggle.style.display=logged?'block':'none';if(!logged)menu.classList.remove('open')}
-  visibility();new MutationObserver(visibility).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-
 </body></html>
