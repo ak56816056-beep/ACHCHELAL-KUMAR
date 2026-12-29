@@ -1653,14 +1653,14 @@ Apna poora trade logic yahan detail mein likhein..."></textarea><small class="mu
 <p class="muted" style="margin-top:14px;font-size:12px">Yeh salah sirf aapke historical trading records par aadharit hai. Kam trades hone par recommendation ki reliability kam ho sakti hai. Yeh profit guarantee ya live market prediction nahi hai.</p>
 </section>
 <section id="page-subscription" class="page">
- <div class="jt-membership-hero" role="img" aria-label="THE JANARAL TRADE — golden bull and silver bear trading artwork"></div>
+ 
  <div class="kicker">MEMBERSHIP</div><h2>Choose Your Subscription</h2><p class="muted">UPI se payment karein. UTR submit karne ke baad admin verify karega.</p>
  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
  <div class="panel"><h3>Monthly</h3><h2>₹199</h2><p class="muted">30 days</p><button type="button" data-plan="monthly">Choose Monthly</button></div>
  <div class="panel"><h3>Quarterly</h3><h2>₹597</h2><p class="muted">90 days</p><button type="button" data-plan="quarterly">Choose Quarterly</button></div>
  <div class="panel"><h3>Yearly</h3><h2>₹2,388</h2><p class="muted">365 days</p><button type="button" data-plan="yearly">Choose Yearly</button></div></div>
- <div class="panel" style="max-width:760px;margin-top:16px"><h3 id="payPlanTitle">UPI Payment</h3><p id="payPlanInfo" class="muted">Pehle plan select karein.</p><div id="paymentQr" style="background:#fff;padding:14px;display:inline-block;border-radius:12px"></div>
- <div class="upi-copy-row"><p><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span></p><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button><span id="upiCopyMessage" class="muted" aria-live="polite"></span></div><div class="field" style="max-width:420px;margin-top:12px"><label for="couponCodeInput">COUPON CODE (OPTIONAL)</label><div class="actions" style="margin-top:0"><input id="couponCodeInput" placeholder="Enter coupon code" style="flex:1;min-width:160px"><button type="button" id="applyCouponBtn">Apply Coupon</button></div><div id="couponMessage" class="muted" aria-live="polite"></div><div id="couponPriceInfo" class="muted"></div></div><p class="muted">QR scan karke selected amount pay karein. Phir UTR number bharein.</p>
+ <div class="panel jt-payment-panel" style="margin-top:16px"><h3 id="payPlanTitle">UPI Payment</h3><p id="payPlanInfo" class="muted">Pehle plan select karein.</p><div class="jt-payment-grid"><div class="jt-qr-area"><div id="paymentQr" style="background:#fff;padding:14px;display:inline-block;border-radius:12px"></div><p class="muted">Scan to pay via UPI</p></div><div class="jt-payment-details">
+ <div class="upi-copy-row"><p><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span></p><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button><span id="upiCopyMessage" class="muted" aria-live="polite"></span></div><div class="field" style="max-width:420px;margin-top:12px"><label for="couponCodeInput">COUPON CODE (OPTIONAL)</label><div class="actions" style="margin-top:0"><input id="couponCodeInput" placeholder="Enter coupon code" style="flex:1;min-width:160px"><button type="button" id="applyCouponBtn">Apply Coupon</button></div><div id="couponMessage" class="muted" aria-live="polite"></div><div id="couponPriceInfo" class="muted"></div></div><p class="muted">QR scan karke selected amount pay karein. Phir UTR number bharein.</p></div></div>
  <form id="paymentSubmitForm"><div class="field"><label>UTR / UPI Transaction ID</label><input id="paymentUtr" required minlength="6" maxlength="40" placeholder="Enter transaction ID"></div><div class="field"><label>Payment Screenshot (optional)</label><input id="paymentProof" type="file" accept="image/png,image/jpeg,image/webp"><small class="muted">JPG / PNG / WEBP · Max 5 MB</small></div><button type="submit" id="paymentSubmitBtn">Submit for Verification</button></form><div id="paymentMessage" class="notice hidden"></div></div>
  <div class="panel" style="margin-top:16px"><h3>Your Subscription</h3><div id="mySubscriptionStatus" class="muted">Loading…</div><h3>Payment History</h3><div id="myPaymentHistory" class="muted">No payment requests.</div></div>
 </section>
@@ -3525,6 +3525,38 @@ body.login-screen #authBox{background:rgba(4,15,30,.68)!important;backdrop-filte
  function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);schedule();
 })();
+</script>
+
+<style id="janaral-payment-layout-v3">
+/* Membership only: no duplicated artwork or oversized banner. */
+#app.subscription-only::before{background:radial-gradient(ellipse at 10% 30%,#103c51 0%,transparent 38%),radial-gradient(ellipse at 90% 35%,#32184f 0%,transparent 40%),linear-gradient(160deg,#06121f,#090c1b 70%,#081c29)!important;transform:none!important;will-change:auto!important}
+#page-subscription{max-width:1120px!important;margin:0 auto!important;position:relative}
+#page-subscription>.kicker,#page-subscription>h2,#page-subscription>p{text-align:center}
+#page-subscription>.kicker{margin:8px auto 10px!important}
+#page-subscription>h2{color:#fff!important;text-shadow:0 0 18px #6a67ff88!important}
+#page-subscription .cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin:22px 0!important}
+#page-subscription .cards>.panel{--accent:#38d9ff;position:relative;overflow:hidden;text-align:center;padding:20px 12px!important;background:linear-gradient(155deg,#10283c,#071322)!important;border:1px solid var(--accent)!important;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 38%,transparent),inset 0 0 18px #ffffff08!important;border-radius:18px!important}
+#page-subscription .cards>.panel:nth-child(2){--accent:#35e6a0}
+#page-subscription .cards>.panel:nth-child(3){--accent:#e976fa}
+#page-subscription .cards>.panel h3{color:var(--accent)!important;text-shadow:0 0 12px var(--accent)!important}
+#page-subscription .cards>.panel h2{color:#ffd46b!important;-webkit-text-fill-color:#ffd46b!important;background:none!important;text-shadow:0 0 14px #ffbb4488!important;font-size:clamp(28px,4vw,44px)!important;font-weight:900!important}
+#page-subscription .cards>.panel button{background:linear-gradient(110deg,#075ac7,#00a7d6)!important;color:white!important;border:1px solid var(--accent)!important;border-radius:10px!important;width:100%;max-width:250px}
+#page-subscription .cards>.panel:nth-child(2) button{background:linear-gradient(110deg,#087e64,#0dbd85)!important}
+#page-subscription .cards>.panel:nth-child(3) button{background:linear-gradient(110deg,#7a28c9,#c33cce)!important}
+#page-subscription .cards>.panel.jt-selected{outline:2px solid #ffd46b;outline-offset:2px}
+#page-subscription .jt-payment-panel{width:100%!important;max-width:none!important;box-sizing:border-box;background:linear-gradient(135deg,#0b2537,#11162d)!important;border:1px solid #42d9ef!important;box-shadow:0 0 18px #27d3f533!important;border-radius:18px!important;padding:20px!important}
+#page-subscription .jt-payment-panel>h3,#page-subscription .jt-payment-panel>p{text-align:left!important}
+#page-subscription .jt-payment-grid{display:grid;grid-template-columns:minmax(190px, .7fr) minmax(0,1.3fr);gap:24px;align-items:start}
+#page-subscription .jt-qr-area{text-align:center;border-right:1px solid #3a6681;padding:10px 12px}
+#page-subscription #paymentQr{margin:8px auto!important;max-width:100%;box-sizing:border-box}
+#page-subscription .upi-copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#page-subscription .jt-payment-details .field{max-width:100%!important}
+#page-subscription #paymentSubmitForm{margin-top:14px}
+#page-subscription #paymentSubmitBtn{background:linear-gradient(100deg,#087e64,#0b9dba)!important}
+@media(max-width:650px){#page-subscription .cards{grid-template-columns:1fr!important;gap:12px!important}#page-subscription .jt-payment-grid{grid-template-columns:1fr;gap:12px}#page-subscription .jt-qr-area{border-right:0;border-bottom:1px solid #3a6681}#page-subscription .jt-payment-panel{padding:14px!important}}
+</style>
+<script id="janaral-payment-layout-v3-js">
+(function(){document.querySelectorAll('#page-subscription [data-plan]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#page-subscription .cards>.panel').forEach(function(p){p.classList.toggle('jt-selected',p.contains(b));});});});})();
 </script>
 
 </body></html>
