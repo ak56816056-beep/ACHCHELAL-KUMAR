@@ -1780,7 +1780,7 @@ Apna poora trade logic yahan detail mein likhein..."></textarea><small class="mu
   <div class="tj-payment-heading">▣ UPI PAYMENT</div>
   <div class="tj-payment-grid">
    <div class="tj-qr-wrap"><p class="tj-qr-scan-note">Scan this QR code with any UPI app to make your payment.</p><div id="paymentQr"></div></div>
-   <div class="tj-payment-instructions"><h3>🛡️ Pay via any UPI App</h3><p>(Google Pay, PhonePe, Paytm, etc.)</p><div class="tj-upi-row"><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button></div><span id="upiCopyMessage" class="muted" aria-live="polite"></span><div class="tj-coupon"><label for="couponCodeInput">ⓘ COUPON CODE (OPTIONAL)</label><div class="actions"><input id="couponCodeInput" placeholder="Enter coupon code"><button type="button" id="applyCouponBtn">Apply Coupon</button></div><div id="couponMessage" class="muted" aria-live="polite"></div><div id="couponPriceInfo" class="muted"></div></div>
+   <div class="tj-payment-instructions"><h3>🛡️ Pay via any UPI App</h3><p>(Google Pay, PhonePe, Paytm, etc.) · Enter the payable amount shown above</p><div class="tj-upi-row"><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button></div><span id="upiCopyMessage" class="muted" aria-live="polite"></span><div class="tj-coupon"><label for="couponCodeInput">ⓘ COUPON CODE (OPTIONAL)</label><div class="actions"><input id="couponCodeInput" placeholder="Enter coupon code"><button type="button" id="applyCouponBtn">Apply Coupon</button></div><div id="couponMessage" class="muted" aria-live="polite"></div><div id="couponPriceInfo" class="muted"></div></div>
    </div>
 
   </div>
@@ -2356,24 +2356,16 @@ function refreshPaymentQr(){
  $('payPlanInfo').textContent=`${p.days} days access · Original ₹${p.amount}${appliedCoupon?` · ${appliedCoupon.discount_percent}% OFF · Pay ₹${amount}`:` · Pay ₹${amount}`}`;
  const qr=$('paymentQr');
  qr.innerHTML='';
- const upiParams=new URLSearchParams({
-   pa:PAYMENT_UPI_ID,
-   pn:'ACHCHELAL KUMAR',
-   am:amount.toFixed(2),
-   cu:'INR',
-   tn:`THE JOURNAL TRADE ${p.name} Plan`
- });
- const upiPayload=`upi://pay?${upiParams.toString()}`;
  const img=document.createElement('img');
- img.alt=`UPI payment QR for ₹${amount}`;
+ img.alt='UPI payment QR for THE JOURNAL TRADE';
  img.width=240;
  img.height=240;
- img.decoding='async';
- img.referrerPolicy='no-referrer';
+ img.decoding='sync';
  img.style.cssText='display:block;width:240px;height:240px;max-width:100%;object-fit:contain;background:#fff;border:0;padding:0;margin:0 auto;';
- img.src='https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=png&margin=12&data='+encodeURIComponent(upiPayload);
- img.onerror=()=>{qr.innerHTML='<div style="padding:12px;color:#b91c1c;text-align:center">QR load nahi hua. Internet connection check karke page refresh karein.</div>';};
+ img.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACh0lEQVR4nO2azW7DMAyDyaHv/8rcgZLtbKcCTicvyoZuqb8DIQiy/ii88Xy9AzfddNNNN30j/QIA+n8RokBAIBQnytOblTyDfgFA2lakQMVXzJO0fCXdp9K2t33ajx1cmKafp3V0n0q/1hcOB6co2KnXhLGO7v9B29SgHZq/cvOquo+jpbQtRciXpCB79zgtp/s42vEkUhCIIhxN/HM5raT7VPoFXEM0GEkgw7nX0zq6T6V9LfqGxEi2I4zPRDBe6ug+lZ75ICJ8jFw86x//0d1KHkbLgQQCaGe2rxPUiOAFdR9JU85KQPg3bC8KEpQWr6b7PDrLGmVxwwzeI8Asn3V0n00LICWM1MQ5uEiSGWk+ouQRtOsbQrKVlcmJZp3Z9+VOmhJE0Fcl4T4KgezOdn9wI+1OrKMIXL4v3Sr+oO9U8u/pvAzzesxhA7OszDqo48k+OhreDuGAO1V0+i1EXvgRJQ+hNbLtqDRHNr5Gk3q6z6Nz3pDVe4aSvCFzrMaeX26hsx8rMtol9vbw9KiBok9bSPfRtJRJn0hGc4o5LI6u1UeUPIMmBEgiGK2StDSyX9j9k4103IwcBSXA2RgHc65WTfeB9OxXXabDhDIpj286nmyhY57mcodrCIlJfSSJ7d976LF/YpPa3Qlx2QCKxaublTyIZowuXePMziDn1KfzwT30NWpHxM7xseYkQj1v2EKPtTVknZOWHqOesYdSSfep9Ej7lg2ICOZs/76NJqN6p69LAHZygeO9oO7j6Mt+rGJy6XG9gNG+6v3Be2jbOJNDYPh81ztb6diAJeO2XF17ji/r6T6OvuzHRkEZW+Br5zsKnjq6T6V/79T/lZKmm2666abfeb4B5tE44wCwkWYAAAAASUVORK5CYII=';
  qr.appendChild(img);
+ const qrNote=qr.parentElement?.querySelector('.tj-qr-scan-note');
+ if(qrNote) qrNote.textContent=`Scan QR, then enter ₹${amount} in your UPI app and complete payment.`;
  $('couponPriceInfo').textContent=appliedCoupon?`Original: ₹${p.amount} | Discount: ${appliedCoupon.discount_percent}% | Payable: ₹${amount}`:`Plan amount: ₹${amount}`;
 }
 function choosePaymentPlan(code){const p=SUBSCRIPTION_PLANS[code];if(!p)return;selectedPaymentPlan={code,...p};appliedCoupon=null;$('couponCodeInput').value='';$('couponMessage').textContent='';refreshPaymentQr();$('paymentSubmitForm').dataset.plan=code;}
@@ -3680,5 +3672,58 @@ html body > header #userBar button,
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix,{once:true});else fix();
+})();
+</script>
+
+
+<style id="jt-menu-account-clickability-fix">
+/* Keep account actions above drawer decorations and make them receive taps/clicks. */
+#jtMainNav #jtDrawerAccount,
+#jtMainNav #userBar,
+#jtMainNav #userBar .profile-info,
+#jtMainNav #userBar #journalWhatsAppSupport,
+#jtMainNav #userBar #logout {
+  position:relative!important;
+  z-index:10040!important;
+  pointer-events:auto!important;
+}
+#jtMainNav #userBar #journalWhatsAppSupport,
+#jtMainNav #userBar #logout {
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+#jtMainNav #userBar #journalWhatsAppSupport {display:inline-flex!important;}
+#jtMainNav #userBar #logout {display:block!important;}
+</style>
+<script id="jt-menu-account-actions-fix">
+(function(){
+  function install(){
+    const nav=document.getElementById('jtMainNav');
+    if(!nav || nav.dataset.accountActionsFixed==='1') return;
+    nav.dataset.accountActionsFixed='1';
+
+    /* Explicitly open the support chat from a real user click inside the drawer. */
+    nav.addEventListener('click', function(ev){
+      const support=ev.target && ev.target.closest ? ev.target.closest('#journalWhatsAppSupport') : null;
+      if(support){
+        ev.preventDefault();
+        ev.stopPropagation();
+        const url='https://wa.me/918405998601?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE.';
+        window.open(url,'_blank','noopener,noreferrer');
+        return;
+      }
+      const logout=ev.target && ev.target.closest ? ev.target.closest('#logout') : null;
+      if(logout){
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation();
+        if(typeof logout.onclick==='function') logout.onclick.call(logout,ev);
+      }
+    }, true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+  /* The navigation drawer may be created after this script on some load paths. */
+  window.addEventListener('load',install,{once:true});
 })();
 </script>
