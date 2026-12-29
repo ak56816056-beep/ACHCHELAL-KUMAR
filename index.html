@@ -3362,54 +3362,44 @@ header{position:relative!important;padding-right:76px!important}
 #app:not(.hidden):not(.subscription-only) .app-shell > #jtMainNav{right:0!important;left:auto!important;top:0!important;bottom:0!important;width:min(310px,86vw)!important;height:100dvh!important;max-height:100dvh!important;position:fixed!important}
 @media(prefers-reduced-motion:reduce){#app:not(.hidden) .app-shell>#jtMainNav{transition:none!important}}
 </style>
-<script id="jt-working-side-drawer-v2-script">
+<script id="jt-working-side-drawer-v1-script">
 (()=>{
  function init(){
-  const app=document.getElementById('app'),nav=document.getElementById('jtMainNav');
+  const app=document.getElementById('app');
+  const nav=document.getElementById('jtMainNav');
+  const header=document.querySelector('body>header');
   const toggle=document.getElementById('jtMenuToggle');
-  if(!app||!nav||!toggle||nav.dataset.jtDrawerInit==='2')return;
-  nav.dataset.jtDrawerInit='2';
+  if(!app||!nav||!header||!toggle||nav.dataset.jtDrawerInit==='1')return;
+  nav.dataset.jtDrawerInit='1';
   let backdrop=document.getElementById('jtMenuBackdrop');
   if(!backdrop){backdrop=document.createElement('div');backdrop.id='jtMenuBackdrop';backdrop.setAttribute('aria-hidden','true');document.body.appendChild(backdrop);}
   const account=document.createElement('div');account.className='jt-drawer-account';account.id='jtDrawerAccount';
-  const profile=document.createElement('div');profile.className='jt-drawer-profile';
-  const name=document.createElement('strong');name.id='jtDrawerProfileName';name.textContent='My Profile';
-  const email=document.createElement('span');email.id='jtDrawerProfileEmail';email.className='muted';
-  profile.append(name,email);
-  const actions=document.createElement('div');actions.className='jt-drawer-actions';
-  const wa=document.createElement('a');wa.id='jtDrawerWhatsApp';wa.href='https://wa.me/918405998601?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE.';wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='WhatsApp Support';
-  const logout=document.createElement('button');logout.type='button';logout.id='jtDrawerLogout';logout.textContent='Logout';
-  actions.append(wa,logout);account.append(profile,actions);
+  const userBar=document.getElementById('userBar');
+  const language=document.getElementById('jtLanguagePicker');
+  if(userBar)account.appendChild(userBar);
+  if(language)account.appendChild(language);
   nav.insertBefore(account,nav.firstChild);
-  function syncProfile(){
-   const n=document.getElementById('profileName'),e=document.getElementById('userEmail');
-   if(n&&n.textContent.trim())name.textContent=n.textContent.trim();
-   if(e)email.textContent=e.textContent.trim();
-  }
-  syncProfile();
-  const profileObserver=new MutationObserver(syncProfile);
-  const n0=document.getElementById('profileName'),e0=document.getElementById('userEmail');
-  if(n0)profileObserver.observe(n0,{childList:true,subtree:true,characterData:true});
-  if(e0)profileObserver.observe(e0,{childList:true,subtree:true,characterData:true});
-  logout.addEventListener('click',()=>{const real=document.getElementById('logout');if(real)real.click();});
   let isOpen=false;
   function open(){
    if(isOpen||app.classList.contains('hidden'))return;
-   isOpen=true;syncProfile();nav.classList.add('jt-drawer-open');backdrop.classList.add('jt-visible');
+   isOpen=true;nav.classList.add('jt-drawer-open');backdrop.classList.add('jt-visible');
    document.body.classList.add('jt-menu-open');toggle.textContent='×';
    toggle.setAttribute('aria-label','Close menu');toggle.setAttribute('aria-expanded','true');
   }
   function close(){
+   if(!isOpen&&!nav.classList.contains('jt-drawer-open'))return;
    isOpen=false;nav.classList.remove('jt-drawer-open');backdrop.classList.remove('jt-visible');
    document.body.classList.remove('jt-menu-open');toggle.textContent='☰';
    toggle.setAttribute('aria-label','Open menu');toggle.setAttribute('aria-expanded','false');
   }
-  toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();isOpen?close():open();});
-  backdrop.addEventListener('click',close);
-  nav.addEventListener('click',e=>{if(e.target.closest('button[data-page]'))close();});
+  toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();isOpen?close():open();},{passive:false});
+  backdrop.addEventListener('click',close,{passive:true});
+  /* Close on capture so the drawer starts closing immediately while the existing page navigation handler still runs. */
+  nav.addEventListener('click',e=>{const option=e.target&&e.target.closest?e.target.closest('button[data-page]'):null;if(option)close();},true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-  new MutationObserver(()=>{if(app.classList.contains('hidden'))close();}).observe(app,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',close);
+  const observer=new MutationObserver(()=>{if(app.classList.contains('hidden'))close();});
+  observer.observe(app,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',close,{passive:true});
   close();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -3636,31 +3626,55 @@ body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) 
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-</body></html>
 
-<style id="jt-header-title-and-menu-actions-fix">
-header .smart-journey-banner{
- flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;
- justify-content:center!important;gap:8px!important;padding:0 8px!important;margin:0!important;
- font-size:clamp(20px,3.8vw,58px)!important;font-weight:900!important;white-space:nowrap!important;
- line-height:1.1!important;letter-spacing:.02em!important;
+<style id="jt-sticky-journey-header-fix">
+/* Keep the full header visible while the user scrolls. */
+body>header{
+ position:sticky!important;
+ top:0!important;
+ z-index:9990!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ isolation:isolate!important;
 }
-header .smart-journey-banner>span:first-child{
- background:linear-gradient(100deg,#00f5d4,#55baff 38%,#b97bff 72%,#ff58c7);
- -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+/* Large centered SMART TRADING JOURNEY title, as in the original header. */
+body>header .smart-journey-banner{
+ display:flex!important;
+ flex:1 1 auto!important;
+ min-width:0!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:.12em!important;
+ margin:0!important;
+ padding:0 10px!important;
+ font-size:clamp(28px,4.2vw,76px)!important;
+ line-height:1.05!important;
+ font-weight:900!important;
+ white-space:nowrap!important;
+ letter-spacing:.025em!important;
+ text-align:center!important;
 }
-#jtMainNav .jt-drawer-account{display:flex!important;flex-direction:column!important;gap:10px!important;padding:10px 4px 14px!important;border-bottom:1px solid #29445d!important}
-#jtMainNav .jt-drawer-profile{display:flex!important;flex-direction:column!important;gap:4px!important;color:#fff!important;overflow-wrap:anywhere!important}
-#jtMainNav .jt-drawer-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
-#jtMainNav #jtDrawerWhatsApp,#jtMainNav #jtDrawerLogout{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-height:42px!important;padding:9px 13px!important;border-radius:10px!important;
- font-weight:800!important;text-decoration:none!important;cursor:pointer!important;
- pointer-events:auto!important;position:relative!important;z-index:2!important;
+body>header .smart-journey-banner>span:first-child{
+ color:#35d9ed!important;
+ background:linear-gradient(100deg,#00f5d4 0%,#42b8ff 42%,#a878ff 72%,#ff58c7 100%)!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
 }
-#jtMainNav #jtDrawerWhatsApp{background:#25D366!important;color:#063b20!important;border:1px solid #25D366!important;flex:1 1 145px!important}
-#jtMainNav #jtDrawerLogout{background:#dc3545!important;color:#fff!important;border:1px solid #ff6674!important;flex:1 1 90px!important}
-#jtMenuBackdrop{z-index:10000!important}
-#app:not(.hidden) .app-shell>#jtMainNav{z-index:10010!important}
-@media(max-width:850px){header .smart-journey-banner{font-size:clamp(18px,4.8vw,34px)!important;white-space:normal!important;text-align:center!important}}
+body>header .smart-journey-banner .learn-daily-icon{font-size:.62em!important;flex:0 0 auto!important}
+@media(max-width:850px){
+ body>header .smart-journey-banner{
+  flex:1 0 100%!important;
+  order:3!important;
+  font-size:clamp(22px,5.5vw,42px)!important;
+  white-space:normal!important;
+  padding:5px 8px 8px!important;
+ }
+ body>header{flex-wrap:wrap!important}
+}
+@media(max-width:480px){
+ body>header .smart-journey-banner{font-size:clamp(19px,5.4vw,27px)!important}
+}
 </style>
+
+</body></html>
