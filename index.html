@@ -1546,73 +1546,6 @@ header .smart-journey-banner .learn-daily-icon{font-size:.65em!important;}
 #paymentQr img{display:block!important}
 #applyCouponBtn:disabled{opacity:.75!important;cursor:wait!important}
 </style>
-
-<style id="golden-large-header-override">
-/* Make THE JOURNAL TRADE golden */
-header .brand-header h1,
-.brand-header h1 {
-  background: linear-gradient(100deg, #fff3a1 0%, #ffd700 35%, #d4af37 70%, #b8860b 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.45)) !important;
-}
-
-/* Make the center banner text larger, full-width between brand and right side, and golden */
-header .smart-journey-banner,
-header .learn-daily-banner {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  padding: 4px 12px !important;
-  margin: 0 !important;
-  font-size: clamp(24px, 4.8vw, 92px) !important;
-  line-height: 1.05 !important;
-  white-space: nowrap !important;
-  letter-spacing: 0.03em !important;
-}
-
-header .smart-journey-banner > span:first-child,
-header .learn-daily-banner > span:first-child {
-  font-size: inherit !important;
-  font-weight: 900 !important;
-  background: linear-gradient(100deg, #fff3a1 0%, #ffd700 35%, #d4af37 70%, #b8860b 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)) !important;
-}
-
-header .smart-journey-banner .learn-daily-icon,
-header .learn-daily-banner .learn-daily-icon {
-  color: #ffd700 !important;
-  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)) !important;
-}
-
-@media (max-width: 850px) {
-  header .smart-journey-banner,
-  header .learn-daily-banner {
-    flex: 1 0 100% !important;
-    font-size: clamp(22px, 6.2vw, 52px) !important;
-    white-space: normal !important;
-  }
-}
-
-@media (max-width: 480px) {
-  header .smart-journey-banner,
-  header .learn-daily-banner {
-    font-size: clamp(18px, 5.8vw, 30px) !important;
-  }
-}
-</style>
-
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" poster="/login-bull-bear-bg.webp" aria-hidden="true">
@@ -3618,6 +3551,18 @@ body:not(:has(#app:not(.hidden))) #jtMenuToggle,body:has(#authBox:not(.hidden)) 
   busy=true;const original=button.textContent;button.disabled=true;button.textContent='Please Wait...';
   try{
    // Yield to paint the loading state before updating local storage.
+
+
+
+
+
+
+
+
+
+
+
+
 
    const previous=alertState.unread;
    alertState.unread=previous.filter(id=>!ids.includes(id));
