@@ -1538,6 +1538,14 @@ header .smart-journey-banner .learn-daily-icon{font-size:.65em!important;}
 .sidebar-trading-art{display:none!important;}
 @media(max-width:680px){#page-subscription .tj-payment-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;}#page-subscription .tj-qr-wrap{border:0!important;border-bottom:1px solid rgba(230,187,73,.45)!important;padding:0 0 14px!important;}#page-subscription .tj-payment-instructions{text-align:center!important;}#page-subscription .tj-upi-row{justify-content:center!important;}}
 </style>
+
+<style id="tj-qr-scan-note-style">
+.tj-qr-scan-note{margin:0 auto 10px!important;padding:0 8px!important;text-align:center!important;color:#f5f8ff!important;font-size:14px!important;font-weight:700!important;line-height:1.4!important;max-width:280px!important}
+.tj-qr-wrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important}
+#paymentQr{background:#fff!important;padding:8px!important;border-radius:8px!important}
+#paymentQr img{display:block!important}
+#applyCouponBtn:disabled{opacity:.75!important;cursor:wait!important}
+</style>
 </head>
 <body>
 <video id="loginVideoBackground" class="login-video-background" autoplay muted loop playsinline preload="metadata" poster="/login-bull-bear-bg.webp" aria-hidden="true">
@@ -1712,7 +1720,7 @@ Apna poora trade logic yahan detail mein likhein..."></textarea><small class="mu
  <div class="tj-payment-panel">
   <div class="tj-payment-heading">▣ UPI PAYMENT</div>
   <div class="tj-payment-grid">
-   <div class="tj-qr-wrap"><div id="paymentQr"></div></div>
+   <div class="tj-qr-wrap"><p class="tj-qr-scan-note">Scan this QR code with any UPI app to make your payment.</p><div id="paymentQr"></div></div>
    <div class="tj-payment-instructions"><h3>🛡️ Pay via any UPI App</h3><p>(Google Pay, PhonePe, Paytm, etc.)</p><div class="tj-upi-row"><b>UPI ID:</b> <span id="paymentUpiId">achchelal.kumar79@kotak</span><button type="button" id="copyUpiBtn" class="secondary upi-copy-btn">Copy UPI ID</button></div><span id="upiCopyMessage" class="muted" aria-live="polite"></span><div class="tj-coupon"><label for="couponCodeInput">ⓘ COUPON CODE (OPTIONAL)</label><div class="actions"><input id="couponCodeInput" placeholder="Enter coupon code"><button type="button" id="applyCouponBtn">Apply Coupon</button></div><div id="couponMessage" class="muted" aria-live="polite"></div><div id="couponPriceInfo" class="muted"></div></div>
    </div>
 
@@ -2310,7 +2318,31 @@ function refreshPaymentQr(){
  $('couponPriceInfo').textContent=appliedCoupon?`Original: ₹${p.amount} | Discount: ${appliedCoupon.discount_percent}% | Payable: ₹${amount}`:`Plan amount: ₹${amount}`;
 }
 function choosePaymentPlan(code){const p=SUBSCRIPTION_PLANS[code];if(!p)return;selectedPaymentPlan={code,...p};appliedCoupon=null;$('couponCodeInput').value='';$('couponMessage').textContent='';refreshPaymentQr();$('paymentSubmitForm').dataset.plan=code;}
-async function applySubscriptionCoupon(){if(!selectedPaymentPlan){$('couponMessage').textContent='Pehle subscription plan select karein.';return;}const code=$('couponCodeInput').value.trim().toUpperCase().replace(/\\s+/g,'');if(!code){appliedCoupon=null;$('couponMessage').textContent='Coupon code daalein.';refreshPaymentQr();return;}const {data,error}=await client.from('subscription_coupons').select('code,discount_percent,is_active,plan_code').eq('code',code).eq('plan_code',selectedPaymentPlan.code).eq('is_active',true).maybeSingle();if(error){$('couponMessage').textContent='Coupon check nahi hua. Database setup check karein.';return;}if(!data){appliedCoupon=null;$('couponMessage').textContent='Is plan ke liye coupon invalid ya inactive hai.';refreshPaymentQr();return;}appliedCoupon={code:data.code,discount_percent:Number(data.discount_percent),plan_code:data.plan_code};$('couponMessage').textContent=`Coupon applied! ${data.discount_percent}% discount mil gaya.`;refreshPaymentQr();}
+async function applySubscriptionCoupon(){
+ const btn=$('applyCouponBtn');
+ const originalText=btn.dataset.originalText||btn.textContent||'Apply Coupon';
+ if(!selectedPaymentPlan){$('couponMessage').textContent='Please select a subscription plan first.';return;}
+ const code=$('couponCodeInput').value.trim().toUpperCase().replace(/\s+/g,'');
+ if(!code){appliedCoupon=null;$('couponMessage').textContent='Please enter a coupon code.';refreshPaymentQr();return;}
+ if(btn.disabled)return;
+ btn.dataset.originalText=originalText;
+ btn.disabled=true;
+ btn.textContent='Please wait...';
+ $('couponMessage').textContent='Please wait while we verify your coupon...';
+ try{
+  const {data,error}=await client.from('subscription_coupons').select('code,discount_percent,is_active,plan_code').eq('code',code).eq('plan_code',selectedPaymentPlan.code).eq('is_active',true).maybeSingle();
+  if(error){$('couponMessage').textContent='Coupon could not be checked. Please try again.';return;}
+  if(!data){appliedCoupon=null;$('couponMessage').textContent='This coupon is invalid or inactive for the selected plan.';refreshPaymentQr();return;}
+  appliedCoupon={code:data.code,discount_percent:Number(data.discount_percent),plan_code:data.plan_code};
+  $('couponMessage').textContent=`Coupon applied! ${data.discount_percent}% discount added.`;
+  refreshPaymentQr();
+ }catch(err){
+  $('couponMessage').textContent='Something went wrong while checking the coupon. Please try again.';
+ }finally{
+  btn.disabled=false;
+  btn.textContent=originalText;
+ }
+}
 
 async function loadSubscriptionStatus(){if(!currentUser)return;isSiteAdmin=isAdminUser();document.body.classList.toggle('jt-is-admin',isSiteAdmin);{const menu=$('adminNav');menu.classList.toggle('hidden',!isSiteAdmin);menu.classList.toggle('jt-owner-menu',isSiteAdmin);menu.hidden=!isSiteAdmin;menu.style.setProperty('display',isSiteAdmin?'flex':'none','important');}if(isSiteAdmin){subscriptionActive=true;$('mySubscriptionStatus').textContent='Admin account — unlimited access.';return;}const {data,error}=await client.from('user_subscriptions').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){subscriptionActive=false;$('mySubscriptionStatus').textContent='Status load nahi hua: '+error.message;return;}subscriptionActive=!!(data?.expires_at&&new Date(data.expires_at)>new Date());$('mySubscriptionStatus').innerHTML=data?`<b class="${subscriptionActive?'status-approved':'status-rejected'}">${subscriptionActive?'Active':'Expired'}</b><br>Plan: ${esc(data.plan_code)}<br>Valid until: ${new Date(data.expires_at).toLocaleString('en-IN')}`:'No active plan. Access unlock karne ke liye payment karein.';}
 async function loadMyPayments(){if(!currentUser)return;const {data,error}=await client.from('subscription_payments').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);if(error){$('myPaymentHistory').textContent=error.message;return;}$('myPaymentHistory').innerHTML=(data||[]).map(p=>`<div class="statline"><span>${esc(p.plan_code)} · ₹${p.amount} · ${new Date(p.created_at).toLocaleDateString('en-IN')}</span><b class="status-${esc(p.status)}">${esc(p.status.toUpperCase())}</b></div>`).join('')||'No payment requests yet.';}
