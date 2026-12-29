@@ -3674,56 +3674,90 @@ html body > header #userBar button,
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix,{once:true});else fix();
 })();
 </script>
+<style id="jt-sticky-header-and-smart-journey-title">
+/* Keep the complete brand header visible while the page scrolls. */
+html{scroll-padding-top:120px!important}
+body>header{
+  position:sticky!important;
+  top:0!important;
+  z-index:12000!important;
+  isolation:isolate!important;
+  width:100%!important;
+}
+/* Large, bold, uppercase headline; keep it centered and visible on desktop/mobile. */
+body>header .smart-journey-banner{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:1 1 320px!important;
+  min-width:0!important;
+  max-width:none!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  font-size:clamp(24px,4.2vw,72px)!important;
+  line-height:1.05!important;
+  letter-spacing:.035em!important;
+  font-weight:900!important;
+  text-transform:uppercase!important;
+}
+body>header .smart-journey-banner>span{
+  display:block!important;
+  font-size:inherit!important;
+  font-weight:900!important;
+  text-transform:uppercase!important;
+}
+@media(max-width:850px){
+  body>header .smart-journey-banner{
+    flex:1 0 100%!important;
+    font-size:clamp(22px,5.5vw,42px)!important;
+    white-space:normal!important;
+    order:3!important;
+  }
+}
+</style>
 
 
-<style id="jt-menu-account-clickability-fix">
-/* Keep account actions above drawer decorations and make them receive taps/clicks. */
-#jtMainNav #jtDrawerAccount,
-#jtMainNav #userBar,
-#jtMainNav #userBar .profile-info,
-#jtMainNav #userBar #journalWhatsAppSupport,
-#jtMainNav #userBar #logout {
-  position:relative!important;
-  z-index:10040!important;
+<style id="jt-payment-menu-overlay-layer-fix">
+/* The dim backdrop must sit inside the same stacking context as the drawer.
+   Otherwise the payment page's body stacking layer can put the backdrop
+   above the drawer and block Logout / WhatsApp clicks. */
+#app .app-shell > #jtMenuBackdrop{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10000!important;
+  pointer-events:auto;
+}
+#app .app-shell > #jtMainNav{
+  z-index:10010!important;
   pointer-events:auto!important;
 }
-#jtMainNav #userBar #journalWhatsAppSupport,
-#jtMainNav #userBar #logout {
-  cursor:pointer!important;
-  touch-action:manipulation!important;
+#app .app-shell > #jtMainNav.jt-drawer-open{
+  visibility:visible!important;
+  pointer-events:auto!important;
 }
-#jtMainNav #userBar #journalWhatsAppSupport {display:inline-flex!important;}
-#jtMainNav #userBar #logout {display:block!important;}
 </style>
-<script id="jt-menu-account-actions-fix">
+<script id="jt-payment-menu-overlay-layer-fix-script">
 (function(){
-  function install(){
+  function placeBackdrop(){
+    const app=document.getElementById('app');
+    const shell=app && app.querySelector('.app-shell');
     const nav=document.getElementById('jtMainNav');
-    if(!nav || nav.dataset.accountActionsFixed==='1') return;
-    nav.dataset.accountActionsFixed='1';
-
-    /* Explicitly open the support chat from a real user click inside the drawer. */
-    nav.addEventListener('click', function(ev){
-      const support=ev.target && ev.target.closest ? ev.target.closest('#journalWhatsAppSupport') : null;
-      if(support){
-        ev.preventDefault();
-        ev.stopPropagation();
-        const url='https://wa.me/918405998601?text=Hello%2C%20I%20need%20help%20with%20THE%20JOURNAL%20TRADE.';
-        window.open(url,'_blank','noopener,noreferrer');
-        return;
-      }
-      const logout=ev.target && ev.target.closest ? ev.target.closest('#logout') : null;
-      if(logout){
-        ev.preventDefault();
-        ev.stopPropagation();
-        ev.stopImmediatePropagation();
-        if(typeof logout.onclick==='function') logout.onclick.call(logout,ev);
-      }
-    }, true);
+    const backdrop=document.getElementById('jtMenuBackdrop');
+    if(!shell || !nav || !backdrop) return;
+    /* Put the backdrop beside the drawer, not as a body-level sibling above
+       the whole app/payment page. */
+    if(backdrop.parentElement!==shell) shell.insertBefore(backdrop,nav);
+    backdrop.style.zIndex='10000';
+    nav.style.zIndex='10010';
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',install,{once:true});
-  else install();
-  /* The navigation drawer may be created after this script on some load paths. */
-  window.addEventListener('load',install,{once:true});
+  function init(){
+    placeBackdrop();
+    const observer=new MutationObserver(placeBackdrop);
+    observer.observe(document.body,{childList:true,subtree:true});
+    window.addEventListener('load',placeBackdrop,{once:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 </script>
