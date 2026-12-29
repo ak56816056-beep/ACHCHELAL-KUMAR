@@ -2362,7 +2362,8 @@ function refreshPaymentQr(){
  img.height=240;
  img.decoding='sync';
  img.style.cssText='display:block;width:240px;height:240px;max-width:100%;object-fit:contain;background:#fff;border:0;padding:0;margin:0 auto;';
- img.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACh0lEQVR4nO2azW7DMAyDyaHv/8rcgZLtbKcCTicvyoZuqb8DIQiy/ii88Xy9AzfddNNNN30j/QIA+n8RokBAIBQnytOblTyDfgFA2lakQMVXzJO0fCXdp9K2t33ajx1cmKafp3V0n0q/1hcOB6co2KnXhLGO7v9B29SgHZq/cvOquo+jpbQtRciXpCB79zgtp/s42vEkUhCIIhxN/HM5raT7VPoFXEM0GEkgw7nX0zq6T6V9LfqGxEi2I4zPRDBe6ug+lZ75ICJ8jFw86x//0d1KHkbLgQQCaGe2rxPUiOAFdR9JU85KQPg3bC8KEpQWr6b7PDrLGmVxwwzeI8Asn3V0n00LICWM1MQ5uEiSGWk+ouQRtOsbQrKVlcmJZp3Z9+VOmhJE0Fcl4T4KgezOdn9wI+1OrKMIXL4v3Sr+oO9U8u/pvAzzesxhA7OszDqo48k+OhreDuGAO1V0+i1EXvgRJQ+hNbLtqDRHNr5Gk3q6z6Nz3pDVe4aSvCFzrMaeX26hsx8rMtol9vbw9KiBok9bSPfRtJRJn0hGc4o5LI6u1UeUPIMmBEgiGK2StDSyX9j9k4103IwcBSXA2RgHc65WTfeB9OxXXabDhDIpj286nmyhY57mcodrCIlJfSSJ7d976LF/YpPa3Qlx2QCKxaublTyIZowuXePMziDn1KfzwT30NWpHxM7xseYkQj1v2EKPtTVknZOWHqOesYdSSfep9Ej7lg2ICOZs/76NJqN6p69LAHZygeO9oO7j6Mt+rGJy6XG9gNG+6v3Be2jbOJNDYPh81ztb6diAJeO2XF17ji/r6T6OvuzHRkEZW+Br5zsKnjq6T6V/79T/lZKmm2666abfeb4B5tE44wCwkWYAAAAASUVORK5CYII=';
+ const upiUri=`upi://pay?pa=achchelal.kumar79@kotak&pn=${encodeURIComponent('THE JOURNAL TRADE')}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(p.name+' Subscription')}`;
+ img.src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(upiUri);
  qr.appendChild(img);
  const qrNote=qr.parentElement?.querySelector('.tj-qr-scan-note');
  if(qrNote) qrNote.textContent=`Scan QR, then enter ₹${amount} in your UPI app and complete payment.`;
@@ -3761,3 +3762,51 @@ body>header .smart-journey-banner>span{
   else init();
 })();
 </script>
+
+<style id="jt-sticky-golden-brand-and-journey">
+/* Keep the full brand row, SMART TRADING JOURNEY headline and menu visible. */
+#app > header, body > header, header:has(#jtMenuToggle){
+ position:sticky!important;
+ top:0!important;
+ z-index:12000!important;
+ isolation:isolate!important;
+ width:100%!important;
+ background:linear-gradient(110deg,#071522 0%,#10283a 48%,#211b10 100%)!important;
+ border-bottom:2px solid rgba(224,178,76,.9)!important;
+ box-shadow:0 5px 20px rgba(0,0,0,.34)!important;
+}
+header .brand-header h1{
+ color:#f2c66d!important;
+ font-weight:950!important;
+ text-shadow:none!important;
+}
+header .smart-journey-banner{
+ flex:1 1 auto!important;
+ min-width:0!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ font-size:clamp(28px,5vw,88px)!important;
+ font-weight:950!important;
+ letter-spacing:.035em!important;
+ line-height:1.04!important;
+ color:#f5c85f!important;
+ text-shadow:none!important;
+ white-space:nowrap!important;
+}
+header .smart-journey-banner span{
+ background:linear-gradient(100deg,#f5d477 0%,#e8ad45 42%,#72d8d0 100%)!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ font-weight:950!important;
+}
+@media(max-width:760px){
+ header .smart-journey-banner{
+  order:3!important;flex:1 0 100%!important;
+  white-space:normal!important;text-align:center!important;
+  font-size:clamp(23px,6.3vw,42px)!important;
+  padding:5px 8px!important;
+ }
+}
+</style>
