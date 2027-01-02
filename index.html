@@ -3682,4 +3682,20 @@ body > header #jtSmartJourney .jt-journey-title .jt-word-journey { color: #e879f
 (function(){const b=document.getElementById('aiCoachDemoBtn');if(!b)return;b.addEventListener('click',function(){const m=document.getElementById('demoModal');document.getElementById('demoModalTitle').textContent='🤖 AI Coach';document.getElementById('demoModalText').textContent='अपने पुराने ट्रेड्स से सीखें। AI Coach आपके चुने हुए दिन और मार्केट के रिकॉर्ड के आधार पर सेटअप की तुलना, फॉलो करने वाले नियम और बार-बार होने वाली गलतियाँ दिखाता है। यह लाइव मार्केट भविष्यवाणी या प्रॉफिट की गारंटी नहीं है।';m.classList.add('active','show','open');m.style.display='flex';});document.getElementById('demoModalClose').addEventListener('click',function(){const m=document.getElementById('demoModal');m.style.removeProperty('display');m.classList.remove('active','show','open');});})();
 </script>
 
+<style id="mobile-setup-asset-layout-fix">
+/* Responsive setup and asset manager: keep controls inside their cards. */
+#page-setups > .grid > .panel, #page-setups .field { min-width:0; }
+#page-setups .field input, #page-setups .field select { width:100%; max-width:100%; min-width:0; }
+#page-setups .grid .grid { grid-template-columns:minmax(0,1fr); }
+#page-setups #mySetupList .statline { flex-wrap:wrap; align-items:center; }
+#page-setups #mySetupList .statline > span { min-width:0; overflow-wrap:anywhere; }
+#page-setups #mySetupList .statline > span:last-child { flex-wrap:wrap; }
+@media (max-width:760px) {
+ #app #page-setups > .grid { grid-template-columns:minmax(0,1fr)!important; gap:14px!important; }
+ #app #page-setups > .grid > .panel { width:100%!important; max-width:100%!important; padding:16px!important; }
+ #app #page-setups .panel .grid { grid-template-columns:minmax(0,1fr)!important; gap:10px!important; }
+ #app #page-setups #mySetupList .statline { gap:8px; }
+ #app #page-setups #mySetupList .statline button { white-space:normal; }
+}
+</style>
 </body></html>
